@@ -1160,6 +1160,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; Markdown only.
 
+## 96. 2026-12-14 — A readme in each folder that holds more than one part
+
+**Decision:** Each folder that holds more than one part gets a readme as `FORM.md` § 2 says: what belongs in it and its rules, then the principle's word for it, what that word is relative to, what holds it and what it holds. `docs/03-architecture.md` § 1 keeps the top level. A readme is written with the Step that tidies its folder (`TODO.md` 86, 91, 96 and 98 name `project/accounts/`, `backend/project/`, `app/ui/` and `app/`), not all at once. Reopens #95's choice of a readme only where one is needed. `TODO.md` 90.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** #95's rule, a readme only where a folder has something its `__init__.py` docstring and § 1 do not say (fewer files, but the form of each folder a level down is then written nowhere, and the folders without Python, such as `app/` and `app/ui/`, have no docstring to carry it); every readme written now, before the folders are tidied (each would describe a layout about to change).
+
+**Why this choice:** Going through the codebase a level deeper (`TODO.md` 90) showed that most misfits sit inside the sixes, where § 1 does not reach. A readme per folder puts the form where the folder is changed, and writing it with the tidying Step means it describes the layout that stays.
+
+**Reversible?** Yes; Markdown only.
+
 ## See also
 
 - [[03-architecture]]
