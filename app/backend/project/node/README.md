@@ -6,10 +6,6 @@ it is identified, or which rules apply to it, update this file in the
 same change. Project-wide state lives in `workflow/docs/04-current-state.md`;
 the reasoning behind each rule lives in `workflow/docs/05-decisions.md`.
 
-Not to be confused with the pipeline Nodes (Node 1 Interface, Node 2
-Parser, Node 3 Decision) in `workflow/docs/03-architecture.md`. Those are system
-responsibilities; a project node is one position in a project's tree.
-
 ## What a node is
 
 One position in a project's tree, with a parent and children. The same

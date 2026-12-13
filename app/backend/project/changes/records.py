@@ -1,9 +1,10 @@
 """
 Change records: what one map edit did, saved with it in events.jsonl so
-the edit can be replayed, reversed, or described in full (workflow/TODO.md 54).
-A record names nodes by id and holds whole nodes, never only labels.
+the edit can be replayed, reversed, or described in full
+(workflow/docs/05-decisions.md #80). A record names nodes by id and holds
+whole nodes, never only labels.
 
-Every record has its own `id` (a `change_…` id from backend/identity/),
+Every record has its own `id` (from `new_change_id()` in backend/identity/),
 so an undo can name the change it reverses. Shapes, by `op`:
 - add: `parent` (its id, None at the top), `index` (place of the first
   node among its siblings), `nodes` (every node added, whole, with ids).

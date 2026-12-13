@@ -27,6 +27,6 @@ PORT = int(os.environ.get("PORT", "8000"))
 
 
 if __name__ == "__main__":
-    print(f"web prototype - http://{HOST}:{PORT}/")
+    print(f"Running at http://{HOST}:{PORT}/")
     # No access log: the terminal is for debug lines, as before.
     uvicorn.run(app, host=HOST, port=PORT, access_log=False)

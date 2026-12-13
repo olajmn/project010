@@ -2,7 +2,8 @@
 Replay: the tree rebuilt from empty by applying a project's change
 records (records.py) in log order, and the check that this gives
 exactly the tree in current.json. The log is the account of what
-happened; current.json is its quick answer (workflow/TODO.md 54).
+happened; current.json is its quick answer
+(workflow/docs/05-decisions.md #83).
 
 Run from app/ to check every project under a data folder:
     python -m backend.project.changes.replay data

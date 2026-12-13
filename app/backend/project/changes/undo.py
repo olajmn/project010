@@ -2,7 +2,8 @@
 Undo and redo, read from the log as a stack. Each undo reverses the
 latest change not yet undone and is saved as a new record (`undoes`);
 each redo does the latest undone change again (`redoes`). A new edit
-ends what can be redone. Nothing in the log is erased (workflow/TODO.md 54).
+ends what can be redone. Nothing in the log is erased
+(workflow/docs/05-decisions.md #84).
 
 Undo reaches only lines after `since`: the log's last line number when
 the project was opened in the page, so a visit undoes its own changes.

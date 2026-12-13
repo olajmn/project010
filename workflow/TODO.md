@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 94 — Stale text in the backend
 - 89 — `foundation/`: taken out or put to use
 - 88 — The replay check out of the hall
 - 86 — API reaches Storage only through the hall
@@ -184,21 +183,6 @@ waits until it is chosen.
     `seed/build.py` `_use_clock()` swaps `now_utc` in every module that
     imported it. Done when one clock, held by the hall or given to it,
     serves all of them and the seed sets it in one place. Touches 76.
-
-94. **Stale text in the backend**
-    - Kind: Step
-    - Status: raised
-    - From: 90 (i. g., ii. e., iv. d.)
-
-    Text that no longer says what is true: `project/__init__.py`
-    ("co-build and maintain a project mental map") does not say
-    [[03-architecture]] § 1's center; `project/node/README.md` refers
-    to pipeline Nodes no longer in [[03-architecture]]; six docstrings
-    cite `workflow/TODO.md` items that have left the file;
-    `model/__init__.py` and `storage/__init__.py` speak of "Faculty";
-    `storage/__init__.py` lists three of its seven files;
-    `app/server.py` prints "web prototype". Done when each says what is
-    true now.
 
 95. **The folder dialog in the server process**
     - Kind: Question
@@ -442,6 +426,18 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 94 — 2026-12-14 — Stale text in the backend. `project/__init__.py`
+  says [[03-architecture]] § 1's center; the pipeline Nodes paragraph
+  out of `project/node/README.md`; the references to `TODO.md` 54 in
+  `project/changes/` and `identity/README.md` point to #80, #83, #84
+  and #85, and the one to 62 is dropped, as the line already names
+  #87; `records.py` no longer calls a change id `change_…`;
+  `model/__init__.py` and `storage/__init__.py` name their portico
+  instead of "Faculty", and Storage lists all seven files;
+  `app/server.py` prints `Running at http://…/`. Text only. Checked
+  with `workflow.tools.project_check` (no problems), 218 tests passed,
+  `docs_lint` clean; the review found nothing. The `panes/` line in
+  `project/__init__.py` is left for 91.
 - 97 — 2026-12-14 — Dead node status and the map's CSS in the chat's
   file. The map's `status` field taken out end to end:
   `api/answers_to_browser.py` (`map_tree()`, `_node()`), `MapNode` in
