@@ -11,13 +11,144 @@ at the end.
 
 One item at a time.
 
+90. **A plan to bring the codebase into Stellata's form**
+    - Kind: Question
+    - Status: agreed
+    - From: 84 ([[03-architecture]] § 1, [[05-decisions]] #95)
+    - Open: none. Where form is kept was answered 2026-12-14: both,
+      [[03-architecture]] § 1 for the top level and a readme in each
+      folder that holds more than one part (`FORM.md` § 2), written
+      with the Step that tidies that folder. This reopens #95's
+      deferral; the decision is written in v.
+
+    § 1 Form describes the top level of `app/backend/` only. Go through
+    the codebase a level deeper, the folders in `backend/project/`,
+    `app/ui/src/` and the rest of `app/`, with the method's three
+    questions and `FORM.md` § 3's rules, and note what to tidy on the
+    way: dead code, duplicates, files that do two jobs. Done when the
+    findings are written down and turned into ordered Steps of their
+    own, with 86 to 89 among them; the plan moves no code itself.
+
+    i. `backend/project/`: `changes/`, `current_state/`, `node/`,
+       `panes/`, `saved_trees/` and `timeline.py`, each asked its
+       center, what holds it and what it holds, and checked against
+       `FORM.md` § 3. Findings noted under this item. Done; no module
+       outside the tests lacks an inbound import. Findings:
+       a. `panes/` names the browser's layout: its docstring says it
+          "mirrors the three columns on the Projects page
+          (ui/index.html)". The center names a side (The front); what
+          it holds is hall work: tree edits, project records, the chat
+          turn.
+       b. `panes/canvas/edit_map.py` is the one write path for the
+          tree, used by chat (`commands/add.py`), `saved_trees/`,
+          `panes/canvas/undo.py`, `seed/` and API. Being in canvas,
+          its users reach across into a sibling (A portico).
+       c. `panes/create/resolver.py` reads project history for
+          `timeline.py`, chat, `lifecycle.py`, `rename.py` and
+          `project_account.py`: the same pattern as b.
+       d. `panes/canvas/add_folder/choose.py` opens a macOS dialog in
+          the server process: a setting inside the hall (The front).
+       e. Undo is split: `changes/undo.py` picks the change,
+          `panes/canvas/undo.py` applies and saves it. Not a
+          duplicate, but undo is a log operation, not a canvas one.
+       f. Accounts are held in the hall (`panes/create/account_log.py`,
+          `project_account.py`), although an account holds projects,
+          a level above one. Tied to 77.
+       g. Stale text: `project/__init__.py` ("co-build and maintain a
+          project mental map") does not say § 1's center;
+          `node/README.md` refers to pipeline Nodes in
+          [[03-architecture]] that are no longer there; six docstrings
+          cite `workflow/TODO.md` items that have left the file.
+    ii. The other parts of `app/backend/` a level deeper: `api/`,
+        `storage/`, `model/`, `identity/`, and the tools `seed/` and
+        `foundation/`. Done. Findings, besides those already in 86 to
+        89:
+        a. Accounts have no code in the hall: `api/app.py` § 7 calls
+           `storage/accounts_persistence.py` directly to make, rename,
+           archive, restore and delete them. 86 named the imports; the
+           missing hall part is the larger finding, and tied to i. f.
+        b. Hall and Model import each other: `panes/chat/reply.py`
+           uses `model/brief/`, and `model/brief/conversation.py` reads
+           `project/current_state/` and `project/node/`. What the model
+           is sent is built from the project, so the brief is hall work
+           held in a portico, or the portico reaches into the hall.
+        c. The clock lives in Storage: `storage/paths.py` `now_utc()` is
+           imported by the hall (`reply.py`, `account_log.py`), while
+           `current_state/` calls `datetime.now()` itself. `seed/build.py`
+           `_use_clock()` swaps `now_utc` in every module that imported
+           it. One clock, held by the hall or given to it, would serve
+           both.
+        d. `api/app.py` (592 lines) holds every route; its sections
+           follow the hall's parts (projects, map, saved trees, chat,
+           accounts). One job, but a candidate for a file per section
+           when the hall's parts are settled.
+        e. Stale words: `model/__init__.py` and `storage/__init__.py`
+           speak of "Faculty", the word of `foundation/` (89);
+           `storage/__init__.py` lists three of its seven files.
+        f. `seed/build.py` writes through the hall but also through
+           Storage (`save_account`, `load_current`, `sandboxes`) and
+           `changes/replay.py` `mismatch()` (88).
+    iii. `app/ui/src/` and its `css/` mirror ([[ui]]), as the part
+         beyond the API portico. Done; every TS file opens with a
+         comment, every CSS file is linked, and the five files nothing
+         imports are page entry points. Findings:
+         a. The UI's `panes/` and the hall's `panes/` share names, so
+            the hall's layout follows the screen's (i. a.).
+         b. Shared pieces sit inside one pane: `canvas/openPopover.ts`
+            and `canvas/confirmPopover.ts` are used by
+            `create/accounts/` and `settings/`; `create/projectOrder.ts`
+            and `create/defaultNames.ts` by canvas and `settings/`.
+            They belong with `shell/` or a shared folder.
+         c. `canvas/mapPane.ts` imports from `chat/` (`chatPane.ts`,
+            `focusPath.ts`) and `create/` (`renameProject.ts`): the
+            map pane wires the other panes, a job of `index.ts`.
+         d. Node status has a dead branch: `dataShapes.ts` allows
+            `"current"`, which `answers_to_browser.py` never sends, and
+            `"done"` comes from `resolved`, which nothing sets; the
+            rules `.node-current` and `.node-done` in
+            `css/panes/chat/conversation.css` serve only that.
+         e. `css/panes/chat/conversation.css` holds the map's node
+            classes and `.plan-busy`, both used by canvas, in a chat
+            file that tells the reader to prefer `agent-chat.css`.
+         f. `api.ts` (543 lines, 35 exports) is one job, one function
+            per route; it follows `api/app.py` (ii. d.).
+    iv. The rest of `app/`: `server.py`, `Dockerfile`, `fly.toml`,
+        `ui/settings/`, `index.html`, `login.html`, `data/`,
+        `demo_seed/`. Done. Findings:
+        a. The demo's deployment (`Dockerfile`, `fly.toml`,
+           `.dockerignore`) sits loose in `app/` beside the parts. § 1
+           names `server.py` as the setting, but not these; they are
+           the demo's setting, and could be kept together and named
+           as such.
+        b. `app/` and `app/ui/` each hold more than one part, and
+           neither has a readme that says what belongs in it
+           (`FORM.md` § 2). `app/README.md` holds only how to run it.
+           The Open question above decides this.
+        c. The pages are split: `index.html` and `login.html` in
+           `ui/`, four in `ui/settings/`. `login.html` serves the demo
+           only, like `src/demo/`.
+        d. `server.py` prints "web prototype", a name the app no
+           longer uses.
+        e. `data/` and `demo_seed/` have the same shape and are both
+           beyond Storage, as § 1 says; nothing to tidy.
+    v. The findings turned into Steps in Queue, each with its files,
+       and 86 to 89 checked against them (kept, merged or reworded);
+       an order proposed to the user for Priority. The Open question
+       answered, and any choice written to [[05-decisions]].
+    vi. Checks (`workflow.tools.project_check`) and the review
+        (`REVIEW.md`).
+
+    Reused: `project_check.py`'s report of modules with no inbound
+    import (candidates for dead code), and the read-only review in
+    `/full-check`.
+
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 90 — A plan to bring the codebase into Stellata's form
+- 90 — A plan to bring the codebase into Stellata's form (active)
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -58,20 +189,6 @@ waits until it is chosen.
        sentence saying every thing keeps its id for good.
 
 ### Backend and code
-
-90. **A plan to bring the codebase into Stellata's form**
-    - Kind: Question
-    - Status: raised
-    - From: 84 ([[03-architecture]] § 1, [[05-decisions]] #95)
-
-    § 1 Form describes the top level of `app/backend/` only. Go through
-    the codebase a level deeper, the folders in `backend/project/`,
-    `app/ui/src/` and the rest of `app/`, with the method's three
-    questions and `FORM.md` § 3's rules, and note what to tidy on the
-    way: dead code, duplicates, files that do two jobs. Done when the
-    findings are written down and turned into ordered Steps of their
-    own, with 86 to 89 among them; the plan moves no code itself. To be
-    started in a new session.
 
 86. **API reaches Storage only through the hall**
     - Kind: Step
