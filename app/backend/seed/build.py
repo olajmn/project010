@@ -2,7 +2,11 @@
 Build a data folder (accounts, projects, saved trees) from story.py by
 running each action through the app's own functions, with a clock set to
 the action's time. Every map edit therefore saves the same change record
-it would in use, and the log replays to each tree (changes/replay.py).
+it would in use, and the log replays to each tree (replay_check.py).
+
+As a tool, it also calls Storage itself where the hall has no code to
+call: it saves the account, reads each project back, and points
+storage at the folder it builds.
 
 Dates move forward by whole weeks so the story ends on the last working
 day before today; rerun it when they grow old. Ids are new on every run.
@@ -30,7 +34,6 @@ Run from app/, into a folder that does not exist yet:
 
 import random
 import re
-import secrets
 import shutil
 import sys
 import tempfile
@@ -39,7 +42,6 @@ from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from backend.project.changes.replay import mismatch
 from backend.project.node import nodes_of
 from backend.project.panes.canvas.edit_map import (
     add_map_node,
@@ -52,6 +54,7 @@ from backend.project.panes.chat.reply import save_chat_turn
 from backend.project.panes.create.lifecycle import create_project
 from backend.project.saved_trees.saved_trees import save_tree_from_node
 from backend.seed import story
+from backend.seed.replay_check import mismatch
 from backend.storage import paths, sandboxes
 from backend.storage.accounts_persistence import save_account
 from backend.storage.project_persistence import load_current
@@ -105,26 +108,21 @@ def build(out: Path, today: date) -> None:
     clock = Clock(timedelta(weeks=(today - WRITTEN_FOR).days // 7))
     restore_clock = _use_clock(clock)
 
-    # Storage writes wherever the current sandbox points (sandboxes.py).
-    real_root = sandboxes.ROOT
-    sandboxes.ROOT = Path(tempfile.mkdtemp(prefix="project010-seed-"))
-    build_id = secrets.token_hex(8)
-    folder = sandboxes.ROOT / build_id
-    folder.mkdir()
-    sandboxes.use(build_id)
+    # Storage writes into the temporary folder until it is moved to `out`.
+    folder = Path(tempfile.mkdtemp(prefix="project010-seed-"))
+    sandboxes.use_folder(folder)
     try:
         clock.set(clock.day(story.PROJECTS[0][1][0][0]), time(8, 20))
         account_id = save_account(story.ACCOUNT)["id"]
         for name, days in story.PROJECTS:
             project_id = _run_project(name, days, account_id, clock)
-            why = mismatch(folder / "projects" / project_id)
+            why = mismatch(project_id)
             if why:
                 raise ValueError(f"{name}: {why}")
         shutil.move(str(folder), str(out))
     finally:
-        sandboxes.use(None)
-        shutil.rmtree(sandboxes.ROOT, ignore_errors=True)
-        sandboxes.ROOT = real_root
+        sandboxes.use_folder(None)
+        shutil.rmtree(folder, ignore_errors=True)
         restore_clock()
 
 

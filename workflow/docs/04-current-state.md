@@ -113,8 +113,10 @@ Everything lives in `app/data/` as plain JSON:
 - `app/data/` is a copy of that build since 2026-10-24; the data before
   it is archived outside the repository. Every log line of a map edit
   has its `change` record, and replaying a project's log from empty
-  gives exactly its `current.json` (`project/changes/replay.py`;
-  checked by `tools/project_check.py` for `data/` and `demo_seed/`).
+  gives exactly its `current.json` (`project/changes/replay.py`). The
+  tool `backend/seed/replay_check.py` checks this through Storage; the
+  build runs it on each project, and `tools/project_check.py` on
+  `data/` and `demo_seed/`.
 - Undo and redo are new lines (`undone`, `redone`) whose record
   reverses or repeats an earlier one (`undoes`, `redoes`); they reach
   only changes after the log line the page opened at (`since`,

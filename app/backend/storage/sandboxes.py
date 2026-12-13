@@ -1,12 +1,14 @@
 """
-The public demo's sandboxes (workflow/docs/05-decisions.md #70,
-workflow/docs/demo.md): one folder per visitor session,
-holding a fresh copy of the demo seed.
+Which folder storage uses: data/, a demo visitor's sandbox, or a folder
+a tool names. The public demo's sandboxes (workflow/docs/05-decisions.md
+#70, workflow/docs/demo.md) are one folder per visitor session, holding
+a fresh copy of the demo seed.
 
 While a request runs in demo mode, current() is that visitor's folder,
 and the storage modules read and write there instead of data/.
 Outside demo mode nothing calls use(), so current() is None and storage
-uses data/ as always.
+uses data/ as always. The seed tools point it at the folder they build
+or check with use_folder().
 
 Each server thread answers one request at a time and backend/api/demo/
 calls use() at the start of every demo request, so the value never
@@ -18,7 +20,7 @@ carries over to another visitor's request.
 #      - SEED_DIR, ROOT
 #
 #  2. The current sandbox
-#      - current(), use()
+#      - current(), use(), use_folder()
 #
 #  3. Making and removing sandboxes
 #      - create(), remove(), clear_all()
@@ -66,6 +68,13 @@ def use(sandbox_id: str | None) -> None:
     if sandbox_id is not None and not _ID.match(sandbox_id):
         raise ValueError("not a sandbox id")
     _current.set(ROOT / sandbox_id if sandbox_id else None)
+
+
+def use_folder(folder: Path | None) -> None:
+    """Point storage at any data folder (None: data/). For the tools in
+    backend/seed/, which build or check a data folder by path; the
+    server only calls use()."""
+    _current.set(folder)
 
 
 # ============================================================

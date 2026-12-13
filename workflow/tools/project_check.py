@@ -283,12 +283,12 @@ REPLAY_DATA = ["data", "demo_seed"]
 
 def replay_check() -> list[str]:
     """Projects whose log does not rebuild their current.json
-    (backend/project/changes/replay.py), per data folder that exists."""
+    (backend/seed/replay_check.py), per data folder that exists."""
     problems = []
     for folder in REPLAY_DATA:
         if not (APP_ROOT / folder / "projects").is_dir():
             continue
-        code, output = _run([str(PYTHON), "-m", "backend.project.changes.replay", folder])
+        code, output = _run([str(PYTHON), "-m", "backend.seed.replay_check", folder])
         if code != 0:
             problems += [f"{folder}/projects/{line.strip()}" for line in output.splitlines()]
     return problems

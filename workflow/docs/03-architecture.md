@@ -23,11 +23,11 @@ Levels are relative to `app/backend/`, the nine; each file in a six is a three r
 
 Not parts of the backend:
 
-- `backend/seed/` is a tool: it builds the demo's data through the hall, run by hand ([[05-decisions]] #83).
+- `backend/seed/` holds tools: `build.py` builds the demo's data through the hall, run by hand, and `replay_check.py` checks that each project's log replays to its tree ([[05-decisions]] #83). As tools, both call Storage directly where the hall has no code for them, and point it at the folder they work on (`use_folder()` in `storage/sandboxes.py`).
 - `app/ui/` lies beyond the API portico, `data/` and `demo_seed/` beyond Storage, Ollama and OpenRouter beyond Model.
 - `app/server.py` starts the process and picks its host (localhost unless `HOST` is set): the setting, not a part.
 
-Where the code does not fit yet is `TODO.md` 86 to 88, 91 to 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+Where the code does not fit yet is `TODO.md` 86, 87, 91 to 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
 
 ## 2. The layers
 

@@ -1,6 +1,6 @@
 """
-Checks docs/*.md and code comments/docstrings under current/ and
-app/ for personal-narrative language (see CONVENTIONS.md's
+Checks docs/*.md and code comments/docstrings under app/ for
+personal-narrative language (see CONVENTIONS.md's
 "Documentation neutrality" rule).
 
 Two confidence tiers: CONFIRMED patterns are unambiguous regardless of
@@ -46,15 +46,12 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 
 # Default scan targets - same scope CONVENTIONS.md's rule names, and
 # the same curated-areas reasoning as tools/docs_check.py's
-# REFERENCE_SCAN_TARGETS (avoids walking into current/.venv,
-# app/.venv, and app/ui/node_modules).
+# REFERENCE_SCAN_TARGETS (avoids walking into app/.venv and
+# app/ui/node_modules).
 DEFAULT_TARGETS = [
     "workflow/docs",
     "workflow/CONVENTIONS.md",
     "workflow/COLLABORATION.md",
-    "current/backend",
-    "current/frontend",
-    "current/SESSION-TODO.md",
     "app/backend",
     "app/server.py",
     "app/ui/src",
@@ -144,7 +141,7 @@ def main() -> int:
         "paths",
         nargs="*",
         default=DEFAULT_TARGETS,
-        help="Files/directories to scan, relative to the project root (default: docs/, current/ and app/ backend/frontend, CONVENTIONS.md, COLLABORATION.md)",
+        help="Files/directories to scan, relative to the project root (default: docs/, app/backend, app/server.py, app/ui/src, CONVENTIONS.md, COLLABORATION.md)",
     )
     parser.add_argument(
         "--strict",

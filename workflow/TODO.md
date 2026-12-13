@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 88 — The replay check out of the hall
 - 86 — API reaches Storage only through the hall
 - 87 — API reads Model's settings directly
 - 91 — The hall's parts named for what they do, not for the screen
@@ -110,21 +109,6 @@ waits until it is chosen.
     from `backend/model/client.py`, one portico reading another. Done
     when they reach the API through the hall, or the reason they should
     not is a decision.
-
-88. **The replay check out of the hall**
-    - Kind: Step
-    - Status: raised
-    - From: 84 ([[03-architecture]] § 1), 90 (ii. f.)
-
-    `project/changes/replay.py` holds both the replay the hall uses
-    (`replay()`, `apply_change()`) and a check run by hand and by
-    `seed/build.py` (`mismatch()`, `main()`) that reads `current.json`
-    and `events.jsonl` itself, although only Storage touches `data/`.
-    `seed/build.py` also calls Storage directly (`save_account`,
-    `load_current`, `sandboxes`) beside writing through the hall.
-    Done when the check reads through Storage and is named as a tool,
-    and the seed's direct Storage calls go through the hall or are
-    named as a tool's.
 
 91. **The hall's parts named for what they do, not for the screen**
     - Kind: Step
@@ -413,6 +397,21 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 88 — 2026-12-14 — The replay check out of the hall. The check
+  (`mismatch()`, `main()`) moved from `project/changes/replay.py` to
+  the tool `backend/seed/replay_check.py` and reads through Storage;
+  Storage points at any data folder with `use_folder()` in
+  `storage/sandboxes.py`, which `seed/build.py` now uses in place of
+  swapping `sandboxes.ROOT`. The seed's direct Storage calls are named
+  as a tool's (its docstring, `backend/seed/README.md`,
+  [[03-architecture]] § 1). `project_check.py`,
+  [[04-current-state]] and `changes/__init__.py` follow. Checked with
+  `workflow.tools.project_check` (no problems), 185 tests passed, and
+  by hand: the check fails on a copy with one node renamed. The
+  whole-project look gave `seed/__init__.py` its new first line and
+  took the old `current/` targets out of `tools/docs_lint.py`; the
+  other outgrown first lines it found are in 80, 86, 91, 93 and 95.
+  The account calls go through the hall with 86.
 - 89 — 2026-12-14 — `foundation/`: taken out or put to use. Answered:
   moved to the branch `parked/foundation` (at 486c897) and removed
   from the code ([[05-decisions]] #97). Its 14 files out of

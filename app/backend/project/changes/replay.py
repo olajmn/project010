@@ -1,20 +1,14 @@
 """
 Replay: the tree rebuilt from empty by applying a project's change
-records (records.py) in log order, and the check that this gives
-exactly the tree in current.json. The log is the account of what
+records (records.py) in log order. The log is the account of what
 happened; current.json is its quick answer
-(workflow/docs/05-decisions.md #83).
-
-Run from app/ to check every project under a data folder:
-    python -m backend.project.changes.replay data
+(workflow/docs/05-decisions.md #83). The check that the two agree is
+the tool backend/seed/replay_check.py.
 """
 
 import copy
-import json
-import sys
-from pathlib import Path
 
-from backend.project.node import find_path, nodes_of
+from backend.project.node import find_path
 
 # Log lines that change the map; each carries a `change` record.
 MAP_EDITS = {
@@ -43,24 +37,6 @@ def replay(events: list[dict]) -> list[dict]:
             continue
         apply_change(tree, change)
     return tree
-
-
-def mismatch(project_dir: Path) -> str | None:
-    """Why replaying this project's log does not give its current.json,
-    or None when it does."""
-    current = json.loads((project_dir / "current.json").read_text(encoding="utf-8"))
-    events_file = project_dir / "events.jsonl"
-    lines = (
-        events_file.read_text(encoding="utf-8").splitlines()
-        if events_file.exists()
-        else []
-    )
-    try:
-        rebuilt = replay([json.loads(line) for line in lines if line.strip()])
-    except ValueError as err:
-        return str(err)
-    saved = nodes_of(current)
-    return None if rebuilt == saved else "replayed tree differs from current.json"
 
 
 def apply_change(tree: list[dict], change: dict) -> None:
@@ -114,21 +90,3 @@ def children_of(tree: list[dict], parent_id: str | None) -> list[dict]:
 
 def _at(siblings: list[dict], index: int, node_id: str) -> bool:
     return 0 <= index < len(siblings) and siblings[index].get("id") == node_id
-
-
-def main(data_root: Path) -> int:
-    """Print every project whose log does not replay to its current.json;
-    1 if any, 0 if none."""
-    problems = 0
-    for project_dir in sorted((data_root / "projects").iterdir()):
-        if not (project_dir / "current.json").exists():
-            continue
-        why = mismatch(project_dir)
-        if why:
-            problems += 1
-            print(f"  {project_dir.name}: {why}")
-    return 1 if problems else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else "data")))
