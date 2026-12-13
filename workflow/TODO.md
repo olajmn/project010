@@ -28,7 +28,7 @@ waits until it is chosen.
 ### Workflow
 
 84. **Stellata: the principle, answered for this project** (Step)
-    - Status: proposed
+    - Status: agreed
     - From: 83, left out of it ([[05-decisions]] #93)
     - Open: `FORM.md` § 2 gives a readme to every folder that holds
       more than one part; today only `project/node/` and
