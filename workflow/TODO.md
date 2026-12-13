@@ -17,6 +17,7 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
+- 90 — A plan to bring the codebase into Stellata's form
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -57,6 +58,20 @@ waits until it is chosen.
        sentence saying every thing keeps its id for good.
 
 ### Backend and code
+
+90. **A plan to bring the codebase into Stellata's form**
+    - Kind: Question
+    - Status: raised
+    - From: 84 ([[03-architecture]] § 1, [[05-decisions]] #95)
+
+    § 1 Form describes the top level of `app/backend/` only. Go through
+    the codebase a level deeper, the folders in `backend/project/`,
+    `app/ui/src/` and the rest of `app/`, with the method's three
+    questions and `FORM.md` § 3's rules, and note what to tidy on the
+    way: dead code, duplicates, files that do two jobs. Done when the
+    findings are written down and turned into ordered Steps of their
+    own, with 86 to 89 among them; the plan moves no code itself. To be
+    started in a new session.
 
 86. **API reaches Storage only through the hall**
     - Kind: Step
