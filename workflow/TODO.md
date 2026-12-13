@@ -389,6 +389,14 @@ choice.
   examples out of the imported files, and remove what is said twice
   (`COLLABORATION.md` vs `AI_COLLABORATION_GUIDE.md`). A rule that is
   not loaded is not followed, so what must always hold stays imported.
+- **First lines that have outgrown their files** — found by 88's
+  whole-project look, in no item yet: `model/client.py` says "every
+  local-model call" but also picks OpenRouter (P8);
+  `ui/src/settings/rows.ts` has a § 2 Formatting (`shortDate()`,
+  `madeAndChanged()`, `projectState()`) beside the rows, likely for 80;
+  `project/node/tree_as_text.py` holds the lookups `find_path()` and
+  `find_node()`, likely for 91; `ui/src/user/activeAccount.ts` also
+  keeps the last project opened per account.
 
 ## Done
 
