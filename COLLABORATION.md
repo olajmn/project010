@@ -8,6 +8,7 @@ This is the project-specific instance of `global-standards/AI_COLLABORATION_GUID
 
 - Docs
 - Tools
+- Working style
 - Before finishing
 - Documentation tooling
 - Meta-coherence
@@ -51,7 +52,21 @@ Before renaming, moving, or deleting anything another file might reference, grep
 
 Re-run `tools/project_check.py` before a consequential change, or once meaningful time or changes have passed since it last ran — it's cheap enough that this is rarely the wrong call.
 
+`tools/before_writing.py`, run by a hook in `.claude/settings.json` before each Write and Edit, gives the session the folder readme and the writing or code guide a file needs before its first write of that kind. It is a help, not what the rules stand on.
+
+`/review-step` (`.claude/commands/review-step.md`) reviews the latest changes as `REVIEW.md` says: findings only, no fixes until asked.
+
+## Working style
+
+- A small fix, in one existing file, with no new behaviour and no new file, is shown in the conversation and made without an Active item. Everything else follows the steps below.
+- A step starts as the Active item in `TODO.md` before the work starts: what changes, which files and folders, and which existing code it reuses. The plan is shown in the conversation and agreed first.
+- Steps are planned one at a time. Before a step's work starts, it is split into small steps, in order, each naming the files it creates or changes.
+- When a step's work is done, it is checked against the plan; a difference is either fixed or written into the plan with its reason.
+- New decisions and conventions are shown in the conversation before they are written to a file.
+
 ## Before finishing
+
+A step's last small step, after its checks, is the review in `global-standards/AI_COLLABORATION_GUIDE.md` §10, over every file the step created or changed; `REVIEW.md` says how. When a Queue item is done, its last review also takes the whole-project look (`REVIEW.md` § 3).
 
 If your changes alter what's true about the project, update
 `docs/04-current-state.md` before ending the session (see

@@ -1,15 +1,30 @@
 # TODO
 
-What is being worked on (**Active**), what is still open (**Queue**),
-ideas not yet decided (**Ideas**), and dual code (**Parallel paths**).
-What is true now is in `docs/04-current-state.md`; done items leave
-this file, and their history is in `docs/05-decisions.md` and git.
-
-Numbers are stable ids, not rank. Each item says its kind: **Bug**,
-**Step**, or **Question**. An item moves to Active only when chosen as
-next.
+What is being worked on (**Active**), what the user has chosen to come
+next (**Priority**), what is decided but not started (**Queue**), what is
+not decided (**Ideas**), the last finished items (**Done**), and dual
+code (**Parallel paths**). What is true now is in
+`docs/04-current-state.md`. How an item moves and how it is written is
+at the end.
 
 ## Active
+
+One item at a time.
+
+## Priority
+
+What the user has chosen to come next, one line each, in order: the
+first is taken next. Only the user puts an item here. The item in Active
+is marked `(active)`; when it is done, its line is taken out.
+
+- 80 — Settings: rows, Archive, and details pages
+
+## Queue
+
+Every item that is decided, grouped by area. An item not in Priority
+waits until it is chosen.
+
+### Interface
 
 80. **Settings: rows, Archive, and details pages** (Step) — third part
     of the user-experience pass: where things sit and how one moves
@@ -40,8 +55,6 @@ next.
        the badge staying put through a rename or a Send…, and telling
        two same-named things apart; the full id on hover or copy; one
        sentence saying every thing keeps its id for good.
-
-## Queue
 
 ### Backend and code
 
@@ -240,17 +253,28 @@ choice.
   only, apart from Archive (which lists things to act on). #88 removed
   the last such feed (All activity) so each log is read through the
   account or project it belongs to; bringing one back reopens that.
-- **Smaller always-loaded instructions** — `CLAUDE.md` imports all four
-  `global-standards/` guides plus `CONVENTIONS.md` and
-  `COLLABORATION.md`, so every request carries them
-  (`WRITING_STYLE_GUIDE.md` alone about 2k tokens). From safest to
-  largest effect: move the Weak/Better examples out of the imported
-  files; remove what is said twice (`COLLABORATION.md` vs
-  `AI_COLLABORATION_GUIDE.md`, the code and writing guides on facts vs
-  assumptions); load the writing and code rules only for matching
-  paths. Assumption: Claude Code supports path-scoped rule files; not
-  checked. A rule that is not loaded is not followed, so what must
-  always hold stays imported.
+- **Smaller always-loaded instructions** — `CLAUDE.md` imports
+  `AI_COLLABORATION_GUIDE.md`, `CONVENTIONS.md` and `COLLABORATION.md`,
+  so every request carries them; the writing and code guides are given
+  by the hook before a write instead (83). Left: move the Weak/Better
+  examples out of the imported files, and remove what is said twice
+  (`COLLABORATION.md` vs `AI_COLLABORATION_GUIDE.md`). A rule that is
+  not loaded is not followed, so what must always hold stays imported.
+
+## Done
+
+Newest first. The ten newest lines give the context of what was just
+done; when a line is added, the oldest leaves, and older lines are found
+in git. Items finished before 2026-12-13 left this file without a Done
+line; their history is in `docs/05-decisions.md` and git.
+
+- 83 — 2026-12-13 — Adopt the wf-workflow way of working. The
+  template's §10 and code-style lines, `REVIEW.md` and `/review-step`,
+  `COLLABORATION.md` § Working style, this file's Priority, Done and
+  item rules, and the hook `tools/before_writing.py`; files kept at the
+  root ([[05-decisions]] #93). Checked with `tools.project_check` and the
+  hook live in a session. Stellata and `_CODE_STRUCTURE.md` left out,
+  not yet an item.
 
 ## Parallel paths
 
@@ -267,3 +291,58 @@ when a path is deleted, rewired, or reclassified.
 | P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `backend/model/client.py` `send_chat()` picks one by `TALK_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
 | P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/ui/` (`index.html`, `login.html`, `settings/*.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
 | P10 | Short id for display: Python vs TypeScript | Deliberate, one per side | `backend/identity/ids.py` `short_id()` (the `/id` command) and `ui/src/ids.ts` `shortId()` (the map, Settings) both drop the kind and keep 8 characters (`SHORT_LENGTH`); the page shows ids without asking the server. A change to the length or form goes in both |
+
+## How an item moves
+
+Ideas → Queue → Active → Done. An item can also go back (Queue → Ideas),
+be split in two, or be taken into another. Each move is a deliberate
+choice.
+
+An idea has no number; it is named by its name. It gets a number when it
+moves to Queue: one higher than every number used before, in this file
+or in its git history. Numbers are ids, not rank, and are never used
+twice. An item that is dropped without being done gets a Done line that
+says so, so its number is never lost.
+
+An item in Queue is put in Priority, as `- N — Name`, when the user
+chooses it. The item in Active stays in Priority, marked `(active)`,
+until it is done.
+
+A Question is done when it is answered. A choice goes to
+`docs/05-decisions.md`, a finding to `docs/01-research.md`, and the
+Steps it leads to become items of their own.
+
+## How an item is written
+
+An item in Queue or Active has three parts, in this order: its fields
+(the state), a short paragraph on what it is and when it is done (the
+content), and its steps (the plan). Items written
+before 2026-12-13 keep their older form (kind in brackets, numbered
+points) until they are next worked on.
+
+**The fields.** Kind and Status are always written; the others only
+when they have something in them.
+
+- **Kind:** Bug, Question (something to work out) or Step (something to
+  build or change).
+- **Status:** *Raised*: noticed. *Proposed*: a way forward is suggested,
+  not agreed. *Agreed*: the user has said yes.
+- **From:** where the item was raised.
+- **After:** what must be finished first.
+- **Open:** the questions still left inside the item.
+
+**The plan.** A step is planned in small steps when it is taken; until
+then it is one line. When a step is done, it shrinks to one line: what
+was done, and where. Why a choice was made goes in
+`docs/05-decisions.md`, named by its number (#3). A Step's last steps
+are its checks and its review.
+
+**The numbering.** Only the item number is a number. Inside an item,
+the steps are `i.`, `ii.`, `iii.`, and the small steps inside a step
+`a.`, `b.`, `c.`, each level indented 3 spaces
+(`global-standards/_CONTENT_HIERARCHY.md`). A place is then named in
+full, such as "83 ii. b.". A step that needs a fourth level has become
+an item of its own.
+
+**A Done line** is `- N — date — Name`, then what changed, where, how it
+was checked, and what was left open and where it went.

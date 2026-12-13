@@ -14,7 +14,11 @@ From `app/`, with its own `.venv/` (`ollama` is only installed there):
 | Lint, format, types | `.venv/bin/ruff check`, `.venv/bin/ruff format`, `.venv/bin/mypy` (settings in `pyproject.toml`) |
 | Project checks | from the root: `app/.venv/bin/python3 -m tools.project_check` (runs the three above too) |
 
-`/full-check` runs the checks and the tests in one go.
+`/full-check` runs the checks and the tests in one go. `/review-step` reviews
+the latest changes (`REVIEW.md`). A hook in `.claude/settings.json` runs
+`tools/before_writing.py` before each Write and Edit in Claude Code: the
+first write of a kind in a session is refused once, with the nearest folder
+readme and the writing or code guide it needs.
 
 `HOST` (default `localhost`) and `PORT` (default `8000`) can be set in the
 environment; locally neither is needed.

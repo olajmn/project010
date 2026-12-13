@@ -1122,6 +1122,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; nothing saved changes shape, and the switcher, the list, and the button are separate files.
 
+## 93. 2026-12-13 — The wf-workflow way of working, kept at the root
+
+**Decision:** The project takes in the newer version of its own way of working from the `wf-workflow` template: §10 of `global-standards/AI_COLLABORATION_GUIDE.md` (reviewing finished work) and the template's `CODE_STYLE_GUIDE.md`; `REVIEW.md` with `/review-step`; `COLLABORATION.md` § Working style; `TODO.md` with Priority, Done, and rules for how an item moves and is written; and the hook `tools/before_writing.py`, run before each Write and Edit (`.claude/settings.json`), which gives a write its folder readme and its writing or code guide. `CLAUDE.md` now always loads only `AI_COLLABORATION_GUIDE.md` of the standards. The files stay at the repository root, not in the template's `workflow/` folder. `TODO.md` 83.
+
+**Date:** 2026-12-13
+
+**Alternatives considered:** moving the workflow files into `workflow/` as the template does (216 references in 56 files, and `tools/project_check.py`, `tools/docs_check.py` and `/full-check` rewritten, for no change in how the work is done); copying the template in whole (it would overwrite this project's own conventions and decisions).
+
+**Why this choice:** The template is a later form of this project's own files, so its content fits without its layout. Stellata (`STELLATA.md`, `STELLATA_DEFINITIONS.md`, `FORM.md`) and `_CODE_STRUCTURE.md` are left out: using them means architecture work and a Contents block in every source file, each a step of its own. The hook gives only documents that exist, so it works without them.
+
+**Reversible?** Yes; the hook is one entry in `.claude/settings.json`, and the other changes are Markdown.
+
 ## See also
 
 - [[03-architecture]]

@@ -34,11 +34,12 @@ a language model through Ollama locally or OpenRouter in the demo.
 |---|---|
 | `app/` | The application: Python backend, TypeScript UI, local data |
 | `docs/` | The project's documentation (Markdown; `[[name]]` links follow Obsidian's style) |
-| `tools/` | Checks for the repository and the docs |
+| `tools/` | Checks for the repository and the docs, and the hook that gives a write its guides |
 | `global-standards/` | General, project-independent style and collaboration guides |
-| `TODO.md` | What is being worked on, what is open, and ideas |
+| `TODO.md` | What is being worked on, what comes next, what is open, ideas, and what was just done |
 | `CONVENTIONS.md` | This project's technical conventions |
-| `COLLABORATION.md` | How to work in this project: which doc answers what, which checks to run |
+| `COLLABORATION.md` | How to work in this project: which doc answers what, which checks to run, how a step goes |
+| `REVIEW.md` | How a finished step is reviewed (`/review-step`) |
 
 ## Docs
 
