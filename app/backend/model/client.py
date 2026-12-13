@@ -3,17 +3,17 @@ The one boundary every local-model call passes through: a whole chat in,
 raw text out. Callers interpret that text; this module does not.
 
 MODEL is the only place the concrete model is named, so a swap is a
-one-line change here (see docs/05-decisions.md). TEMPERATURE is likewise
+one-line change here (see workflow/docs/05-decisions.md). TEMPERATURE is likewise
 set once here for every call — not per call site.
 
 think=False is unconditional, not a qwen-specific branch. Some
 models expose a separate thinking channel; left on, it has taken 3+
 minutes and returned empty `content` because the trace consumed the
-response (docs/05-decisions.md #21). Models without that channel
+response (workflow/docs/05-decisions.md #21). Models without that channel
 ignore the flag.
 
 PROVIDER is Ollama unless CHAT_PROVIDER=openrouter is set: the hosted
-model is for the public demo only (docs/05-decisions.md #70), so it is
+model is for the public demo only (workflow/docs/05-decisions.md #70), so it is
 never chosen by default.
 """
 
@@ -35,7 +35,7 @@ TEMPERATURE = 0.2
 # Context the local model is asked for; Ollama's own default is 4,096
 # tokens and drops the oldest turns of a longer prompt without saying so.
 # 32,768 costs about 0.6 GB more memory than the default (measured
-# 2026-10-24, docs/05-decisions.md #77).
+# 2026-10-24, workflow/docs/05-decisions.md #77).
 CONTEXT_TOKENS = 32_768
 # What a prompt may use, leaving room for the reply (model/brief/budget.py).
 PROMPT_TOKENS = CONTEXT_TOKENS - 2_048

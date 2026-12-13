@@ -1,6 +1,6 @@
 """
 Change records: what one map edit did, saved with it in events.jsonl so
-the edit can be replayed, reversed, or described in full (TODO.md 54).
+the edit can be replayed, reversed, or described in full (workflow/TODO.md 54).
 A record names nodes by id and holds whole nodes, never only labels.
 
 Every record has its own `id` (a `change_…` id from backend/identity/),

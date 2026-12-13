@@ -1,7 +1,7 @@
 # What never goes into the demo image. `fly deploy` sends this folder
 # from disk, not from Git, so git-ignored files would be sent too.
 
-# Personal data: never on the host (docs/05-decisions.md #70).
+# Personal data: never on the host (workflow/docs/05-decisions.md #70).
 data/
 *.bak
 

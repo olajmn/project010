@@ -1,5 +1,5 @@
 // The sidebar's "Log out" link (ui/index.html): logs out in the public
-// demo (docs/demo.md); outside it the link is a placeholder that does
+// demo (workflow/docs/demo.md); outside it the link is a placeholder that does
 // nothing.
 
 import { logOut } from "../api.js";

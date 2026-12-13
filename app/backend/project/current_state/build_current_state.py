@@ -6,7 +6,7 @@ saved — so it can never disagree with the tape.
 
 Shown in the UI as the **Current state** panel (`build_current_state()`) and
 given to the chat's model (`current_state_text()`, `changes_text()`,
-`changes_on_day_text()` when a day is selected). docs/05-decisions.md #36–37, #41.
+`changes_on_day_text()` when a day is selected). workflow/docs/05-decisions.md #36–37, #41.
 """
 
 # Contents
@@ -90,7 +90,7 @@ def changes_text(history: list[dict], now: datetime | None = None) -> str:
     """Every non-chat change as plain text, newest first, for the chat's
     model: the whole record, not the latest few. It is never cut; a
     prompt that would not fit even without past turns is reported
-    (model/brief/budget.py; TODO.md 63). Empty when there are none. Chat
+    (model/brief/budget.py; workflow/TODO.md 63). Empty when there are none. Chat
     turns are left out: the model already gets them as the conversation."""
     now = now or datetime.now().astimezone()
     work = _work_events(history)

@@ -18,7 +18,7 @@ than duplicating their logic.
 
 Run from the project root, but against app/'s own venv (this is the
 only project this script's backend/import checks target):
-    app/.venv/bin/python3 -m tools.project_check
+    app/.venv/bin/python3 -m workflow.tools.project_check
 
 Exit code 0 if docs_check.py, docs_lint.py, Ruff, mypy, the import
 smoke test, and the replay check all pass; 1 if any of them found something. Every other
@@ -55,15 +55,14 @@ from pathlib import Path
 
 # 1. Configuration
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent  # project010/ - tools/ lives directly under it
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent  # project010/ - tools/ is in workflow/
 APP_ROOT = PROJECT_ROOT / "app"
-DOCS_ROOT = PROJECT_ROOT / "docs"
+DOCS_ROOT = PROJECT_ROOT / "workflow" / "docs"
 CURRENT_STATE = DOCS_ROOT / "04-current-state.md"
 PYTHON = APP_ROOT / ".venv" / "bin" / "python3"
 
 # Areas docs/04-current-state.md actually describes, each an absolute
-# path since docs/ is shared at the project root while backend/ lives
-# under app/ itself.
+# path since docs/ lives in workflow/ while backend/ lives under app/.
 RELEVANT_AREAS = [APP_ROOT / "backend", DOCS_ROOT]
 
 # .py corpus for stale-path and orphan-import scanning: backend/
@@ -165,7 +164,7 @@ def import_smoke_test() -> list[str]:
 def run_tool(module: str) -> tuple[int, str]:
     """Run another script in this same tools/ package as a subprocess
     (docs_check.py, docs_lint.py)."""
-    return _run([str(PYTHON), "-m", f"tools.{module}"], cwd=PROJECT_ROOT)
+    return _run([str(PYTHON), "-m", f"workflow.tools.{module}"], cwd=PROJECT_ROOT)
 
 
 def run_ruff() -> tuple[int, str]:

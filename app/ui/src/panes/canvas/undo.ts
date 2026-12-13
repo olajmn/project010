@@ -1,6 +1,6 @@
 // Undo and redo on the map: the arrow buttons in the map's top bar and
 // Ctrl+Z / Ctrl+Shift+Z (Cmd on a Mac). They reach only changes made
-// since the project was opened in this page (docs/05-decisions.md #84):
+// since the project was opened in this page (workflow/docs/05-decisions.md #84):
 // the log's last line at that moment is sent as `since`. Opening another
 // project, or reloading, starts again.
 

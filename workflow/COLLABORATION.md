@@ -1,6 +1,6 @@
 # Collaboration
 
-How an AI coding session should work with this project — not what the project is (see `docs/00-project-brief.md`) or how code should look (see `CONVENTIONS.md`).
+How an AI coding session should work with this project — not what the project is (see `docs/00-brief.md`) or how code should look (see `CONVENTIONS.md`).
 
 This is the project-specific instance of `global-standards/AI_COLLABORATION_GUIDE.md`'s general model.
 
@@ -19,7 +19,7 @@ Different questions about this project are answered by different documents, with
 
 | Question | Start with | Role |
 |---|---|---|
-| What is the project trying to be? | `docs/00-project-brief.md` | Identity/vision — stable, rarely revisited |
+| What is the project trying to be? | `docs/00-brief.md` | Identity/vision — stable, rarely revisited |
 | What's known from outside the project? | `docs/01-research.md` | External evidence — informs product/architecture, not settled itself |
 | What is the product, concretely? | `docs/02-product.md` | Scope/intent — what's being built, not how |
 | How is it built? | `docs/03-architecture.md` | Layers and boundary rules — verify against the code when it matters |
@@ -42,7 +42,7 @@ Three scripts keep the mapping above honest — against itself and against the a
 
 At the start of a session, run (from the project root, against `app/`'s own venv - the only project this script's code checks target):
 
-    app/.venv/bin/python3 -m tools.project_check
+    app/.venv/bin/python3 -m workflow.tools.project_check
 
 then read `docs/04-current-state.md`. The output is what's mechanically observable right now, not proof the project is verified — each script only reports what it actually checks (see `global-standards/AI_COLLABORATION_GUIDE.md` §1).
 
@@ -74,7 +74,7 @@ If your changes alter what's true about the project, update
 worse than none).
 
 If the session added or leaned on a **second path** beside an old one
-(two ways of doing the same thing), also update root `TODO.md`
+(two ways of doing the same thing), also update `TODO.md`
 § Parallel paths — dual code is fine; unnamed dual code is how the base
 turns into a mess.
 

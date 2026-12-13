@@ -1,5 +1,5 @@
 """
-The demo-mode check in front of every request (docs/demo.md).
+The demo-mode check in front of every request (workflow/docs/demo.md).
 middleware.py calls guard() first, with a handler-shaped view of the
 request; when it returns True, the request has been answered here
 (login, logout, 401, 403, 413, 429, or a redirect to the login page)

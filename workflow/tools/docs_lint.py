@@ -7,14 +7,13 @@ Two confidence tiers: CONFIRMED patterns are unambiguous regardless of
 context and fail the run; REVIEW patterns are genuinely ambiguous,
 always printed, but never fail on their own.
 
-Lives at the project root, not under current/ or app/, same reasoning
-as tools/docs_check.py: docs/ and CONVENTIONS.md are shared resources
-spanning both projects, not owned by either one.
+Lives in workflow/ beside docs/ and CONVENTIONS.md, not under app/,
+same as tools/docs_check.py.
 
 Run from the project root (stdlib only, no venv required):
-    python3 tools/docs_lint.py
-    python3 tools/docs_lint.py --strict   # REVIEW also fails
-    python3 tools/docs_lint.py docs/03-architecture.md
+    python3 workflow/tools/docs_lint.py
+    python3 workflow/tools/docs_lint.py --strict   # REVIEW also fails
+    python3 workflow/tools/docs_lint.py workflow/docs/03-architecture.md
 
 Exit code 0 if no CONFIRMED hits (REVIEW alone doesn't fail unless
 --strict); 1 if any CONFIRMED hit is found.
@@ -43,16 +42,16 @@ from pathlib import Path
 
 # 1. Configuration
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 # Default scan targets - same scope CONVENTIONS.md's rule names, and
 # the same curated-areas reasoning as tools/docs_check.py's
 # REFERENCE_SCAN_TARGETS (avoids walking into current/.venv,
 # app/.venv, and app/ui/node_modules).
 DEFAULT_TARGETS = [
-    "docs",
-    "CONVENTIONS.md",
-    "COLLABORATION.md",
+    "workflow/docs",
+    "workflow/CONVENTIONS.md",
+    "workflow/COLLABORATION.md",
     "current/backend",
     "current/frontend",
     "current/SESSION-TODO.md",
@@ -63,7 +62,7 @@ DEFAULT_TARGETS = [
 
 # Not walked: optional and unmaintained, same as tools/docs_check.py's
 # ARCHIVE. A file in it passed explicitly is still scanned.
-ARCHIVE = ROOT / "docs" / "archive"
+ARCHIVE = ROOT / "workflow" / "docs" / "archive"
 
 # Extensions scanned inside a directory target.
 SCANNED_SUFFIXES = {".md", ".py", ".ts"}

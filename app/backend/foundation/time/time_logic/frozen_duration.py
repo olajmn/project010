@@ -128,7 +128,7 @@ def duration_progress(frozen: dict | None) -> dict | None:
 # length, checked broadest to narrowest - first threshold cleared
 # wins. Deliberately coarse buckets (a "month" ~= 30 days); code
 # decides the boundary rather than the model guessing it - see
-# docs/05-decisions.md.
+# workflow/docs/05-decisions.md.
 _HORIZON_LENGTH_THRESHOLDS = (
     ("year", 300),
     ("month", 25),

@@ -1,5 +1,5 @@
 # Settings for the development tools that read app/: pytest, Ruff, and
-# mypy (docs/05-decisions.md #72, #74). Not packaging metadata.
+# mypy (workflow/docs/05-decisions.md #72, #74). Not packaging metadata.
 
 [tool.pytest.ini_options]
 testpaths = ["backend"]
@@ -19,5 +19,5 @@ python_version = "3.14"
 ignore_missing_imports = true
 files = ["backend", "server.py"]
 # The app's own code: not the tests (they pass stand-ins on purpose), and
-# not the parked Time code that nothing in the product uses (TODO.md 66).
+# not the parked Time code that nothing in the product uses (workflow/TODO.md 66).
 exclude = ["^backend/foundation/", "test_[^/]*\\.py$", "conftest\\.py$"]

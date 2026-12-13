@@ -2,7 +2,7 @@
 // one account: its kind, full id, and dates, and its log (a project's
 // saved changes, or what an account has and has had).
 // The kind comes from what the page was opened for, not from the id
-// (docs/05-decisions.md #87).
+// (workflow/docs/05-decisions.md #87).
 
 // Contents
 //  1. Entry

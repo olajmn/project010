@@ -3,11 +3,11 @@
 What a project node is, and what is true about it today. This is the
 node's own current state: when a change here alters what a node is, how
 it is identified, or which rules apply to it, update this file in the
-same change. Project-wide state lives in `docs/04-current-state.md`;
-the reasoning behind each rule lives in `docs/05-decisions.md`.
+same change. Project-wide state lives in `workflow/docs/04-current-state.md`;
+the reasoning behind each rule lives in `workflow/docs/05-decisions.md`.
 
 Not to be confused with the pipeline Nodes (Node 1 Interface, Node 2
-Parser, Node 3 Decision) in `docs/03-architecture.md`. Those are system
+Parser, Node 3 Decision) in `workflow/docs/03-architecture.md`. Those are system
 responsibilities; a project node is one position in a project's tree.
 
 ## What a node is
@@ -34,7 +34,7 @@ render time and is never stored.
 
 ## Identity: id, label, name path
 
-Three different things (`docs/05-decisions.md` #52):
+Three different things (`workflow/docs/05-decisions.md` #52):
 
 - **`id`** is the identity. Every backend write finds a node by id
   (`find_node()`, `remove_map_node()`, `parent_id`), the UI selects by id,
@@ -59,7 +59,7 @@ Node ids, like every id in the app, are made in `backend/identity/`
 - **Sibling labels stay unique**, as an addressing and readability rule,
   not an identity rule. A user-written clash (+, paste, folder, `/add`)
   is numbered: `Taco`, `Taco (2)`, `Taco (3)`
-  (`unique_sibling_label()`, `docs/05-decisions.md` #53).
+  (`unique_sibling_label()`, `workflow/docs/05-decisions.md` #53).
 
 ## Where nodes live
 
@@ -72,7 +72,7 @@ indented labels for the model.
 
 ## Related and open
 
-- Saved trees (`../saved_trees/`, `docs/05-decisions.md` #54) copy a
+- Saved trees (`../saved_trees/`, `workflow/docs/05-decisions.md` #54) copy a
   node's structure without its identity. `structure_of()` in `node.py`
   decides what counts as structure:
 

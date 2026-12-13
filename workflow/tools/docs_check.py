@@ -13,13 +13,11 @@ Deterministic only - no semantic judgment about where content belongs
 (see COLLABORATION.md), no automatic rewriting. Companion to
 docs_lint.py, which checks prose style rather than structure/references.
 
-Lives at the project root, not under current/ or app/, because docs/
-itself is now a shared resource spanning both projects (see README.md)
-- one checker, one docs/ vault to be true against, rather than a
-separate copy per project drifting out of sync with the other.
+Lives in workflow/ beside docs/, not under app/: one checker, one
+docs/ vault to be true against.
 
 Run from the project root (stdlib only, no venv required):
-    python3 -m tools.docs_check
+    python3 -m workflow.tools.docs_check
 
 Exit code 0 if nothing found, 1 if any problem is reported.
 """
@@ -49,14 +47,14 @@ from pathlib import Path
 
 # 1. Configuration
 
-ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
+ROOT = Path(__file__).resolve().parent.parent.parent
+DOCS = ROOT / "workflow" / "docs"
 ARCHIVE = DOCS / "archive"
 
 # The vault's fixed shape - update this list deliberately when a doc
 # is genuinely added/renamed, never just to silence a real finding.
 EXPECTED_DOCS = [
-    "00-project-brief.md",
+    "00-brief.md",
     "01-research.md",
     "02-product.md",
     "03-architecture.md",
@@ -84,10 +82,8 @@ EXPECTED_DOCS = [
 # (app/ui) node_modules/, which would otherwise flood this with
 # irrelevant .py hits from third-party packages.
 REFERENCE_SCAN_TARGETS = [
-    "docs",
-    "tools",
-    "CONVENTIONS.md",
-    "COLLABORATION.md",
+    "workflow",
+    "CLAUDE.md",
     "README.md",
     "current/backend",
     "current/frontend",

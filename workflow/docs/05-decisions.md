@@ -638,7 +638,7 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 ## 57. 2026-09-27 — Short living docs, history in `docs/archive/`
 
 **Decision:** The living docs describe only what is true and intended now, briefly; everything else moves to `docs/archive/`.
-- `00-project-brief`, `01-research`, `02-product`, `03-architecture`, `04-current-state` rewritten short (48–114 lines each, from up to 419). Each old version is kept as `archive/<name>-v1.md`.
+- `00-brief`, `01-research`, `02-product`, `03-architecture`, `04-current-state` rewritten short (48–114 lines each, from up to 419). Each old version is kept as `archive/<name>-v1.md`.
 - Also archived: `06-development` (closed log), `goal-to-project-migration` (done), `v4-migration-decision`, `visual-reset` (done).
 - The brief centres on the node as an object with identity and state; the conversation works on the structure. The NFT direction is not in 00 or 02; it was parked in a temporary salvage file until placed.
 - `02-product` splits into the foundation (node model, principles) and the app (screen, every feature).
@@ -1133,6 +1133,20 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 **Why this choice:** The template is a later form of this project's own files, so its content fits without its layout. Stellata (`STELLATA.md`, `STELLATA_DEFINITIONS.md`, `FORM.md`) and `_CODE_STRUCTURE.md` are left out: using them means architecture work and a Contents block in every source file, each a step of its own. The hook gives only documents that exist, so it works without them.
 
 **Reversible?** Yes; the hook is one entry in `.claude/settings.json`, and the other changes are Markdown.
+
+**Reopened:** the files' place, by #94 the same day.
+
+## 94. 2026-12-13 — The way of working lives in `workflow/`
+
+**Decision:** `COLLABORATION.md`, `CONVENTIONS.md`, `REVIEW.md`, `TODO.md`, `docs/`, `global-standards/` and `tools/` move from the root into `workflow/`, laid out as in the solidopals project and the `wf-workflow` template. The root keeps `app/`, `README.md`, `CLAUDE.md`, `.claude/` and the git files. Inside `workflow/`, a path to another workflow file is read from `workflow/`; a path to anything else from the root. The project brief is renamed `docs/00-brief.md`, the template's name. The checks run as `app/.venv/bin/python3 -m workflow.tools.project_check`. Replaces #93's choice to keep the files at the root. `TODO.md` 85.
+
+**Date:** 2026-12-13
+
+**Alternatives considered:** keeping the root layout (#93: fewer changes, but a root where the way of working and the application sit side by side, and paths that differ from every other project using the template).
+
+**Why this choice:** One layout across projects: the template and the other projects can be compared and updated folder against folder, and the root shows the application and one folder for how it is worked on.
+
+**Reversible?** Yes; a move with `git mv` and a path prefix, checked by `tools/docs_check.py`.
 
 ## See also
 

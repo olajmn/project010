@@ -17,12 +17,40 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
+- 84 — Stellata: the principle, answered for this project
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
 
 Every item that is decided, grouped by area. An item not in Priority
 waits until it is chosen.
+
+### Workflow
+
+84. **Stellata: the principle, answered for this project** (Step)
+    - Status: proposed
+    - From: 83, left out of it ([[05-decisions]] #93)
+    - Open: `FORM.md` § 2 gives a readme to every folder that holds
+      more than one part; today only `project/node/` and
+      `backend/identity/` have one, as foundational concepts.
+
+    Take in the principle from the `wf-workflow` template and write how
+    this project answers it. It describes the structure that exists; it
+    moves no code. A place where the code does not fit the principle
+    becomes an item of its own. Done when `docs/03-architecture.md`
+    names the hall, the porticos and each top-level part with its level
+    and folder, and the files below are in.
+
+    i. The standards: `STELLATA.md`, `STELLATA_DEFINITIONS.md` and
+       `FORM.md` into `global-standards/` unchanged; `CLAUDE.md` loads
+       them; `COLLABORATION.md` § Docs gets the template's two rows.
+    ii. The answer: a section in `docs/03-architecture.md`, worked out
+       in the conversation one question at a time (the hall, the
+       porticos, the front, each part's level and folder).
+    iii. Readmes: settle the Open field, then write the readmes it
+       leads to.
+    iv. Check.
+    v. Review.
 
 ### Interface
 
@@ -231,7 +259,7 @@ choice.
 - **Node types and fields** — a node could carry a type and structured
   fields, not only a label and children (cf. Tana; `docs/01-research.md`).
 - **More than one parent** — the tree would become a graph; the node
-  model stays, the relation rule changes (`docs/00-project-brief.md` § 2).
+  model stays, the relation rule changes (`docs/00-brief.md` § 2).
 - **`/suggest`** — the model proposes children in the chat and the user
   adds them (model-proposed children were removed, [[05-decisions]] #60,
   #63; was 12).
@@ -268,6 +296,12 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 85 — 2026-12-13 — The workflow in `workflow/`, as in solidopals.
+  Everything about the way of working moved into `workflow/`; the
+  brief renamed `docs/00-brief.md`; tools, hook, references and
+  `CLAUDE.md` follow ([[05-decisions]] #94, reopening #93). Checked with
+  `workflow.tools.project_check` (exit 0), 218 tests passed, `tsc`
+  clean, the hook live from its new path.
 - 83 — 2026-12-13 — Adopt the wf-workflow way of working. The
   template's §10 and code-style lines, `REVIEW.md` and `/review-step`,
   `COLLABORATION.md` § Working style, this file's Priority, Done and

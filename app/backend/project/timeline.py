@@ -6,7 +6,7 @@ Every change is already saved as one timestamped line in
 data/projects/{id}/events.jsonl (storage/project_persistence.py). This file only reads
 those lines back as events; it writes nothing. Used by the project
 timeline address (/api/projects/<id>/timeline), which a project's
-Details page in Settings shows. See docs/04-current-state.md § 2.
+Details page in Settings shows. See workflow/docs/04-current-state.md § 2.
 """
 
 # Contents

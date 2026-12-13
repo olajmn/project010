@@ -3,4 +3,4 @@ description: Review the latest changes against this project's standards; finding
 argument-hint: "[N commits, a time such as \"today\", or \"all\"; default: the latest changes]"
 ---
 
-Follow `REVIEW.md`, with the scope = $ARGUMENTS (none given: nothing asked for).
+Follow `workflow/REVIEW.md`, with the scope = $ARGUMENTS (none given: nothing asked for).

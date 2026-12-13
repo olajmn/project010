@@ -90,7 +90,7 @@ def unique_sibling_label(siblings: list, label: str) -> str:
     sibling at this level already uses. Accepts Node objects or dict
     nodes.
 
-    Identity is the id (docs/05-decisions.md #52); unique sibling labels
+    Identity is the id (workflow/docs/05-decisions.md #52); unique sibling labels
     only keep name paths (`/add`, `/select`) unambiguous and let people
     and the model tell siblings apart. So a clash is resolved, not
     refused. A label that already ends in ` (N)` counts on from N.
@@ -111,7 +111,7 @@ def structure_of(node: dict) -> dict:
     """A stored node dict as bare structure: label, order, children.
 
     Deliberately drops `id` (identity stays with the original node —
-    docs/05-decisions.md #52), `resolved` (state, not structure; a copy
+    workflow/docs/05-decisions.md #52), `resolved` (state, not structure; a copy
     starts unresolved), and `path` (points at one file on one disk).
     The result is the same {"label", "children"} forest shape Paste
     imports, plus `ordered`.

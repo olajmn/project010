@@ -71,7 +71,7 @@
 
   /* 5. Surfaces — the plane under the columns ("desk") and the panels
    * floating on it. *-rgb values are "r, g, b" so rgba() can add an
-   * alpha. (Frosted glass was tried and parked: TODO.md § Ideas.) */
+   * alpha. (Frosted glass was tried and parked: workflow/TODO.md § Ideas.) */
   /* Space between the floating block and the window edge. */
   --panel-gap: 10px;
   /* Height of the strips at the top of every column and at the foot of

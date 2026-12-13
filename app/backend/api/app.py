@@ -2,7 +2,7 @@
 The HTTP API as a FastAPI app: which address runs what, and the JSON
 that goes in and out. Each route only reads the request (its body shape
 from request_bodies.py), calls Project or Storage, and answers with
-answers_to_browser.py's views (docs/03-architecture.md § 3).
+answers_to_browser.py's views (workflow/docs/03-architecture.md § 3).
 
 Errors are plain text with the reason as the body, because the UI shows
 it as-is. The interactive reference of every route is at /docs.
@@ -123,7 +123,7 @@ app = FastAPI(
 
 @app.middleware("http")
 async def _demo_mode(request: Request, call_next):
-    """The demo checks in front of every request (docs/demo.md); off
+    """The demo checks in front of every request (workflow/docs/demo.md); off
     unless DEMO_MODE is set."""
     if not demo.ENABLED:
         return await call_next(request)

@@ -13,7 +13,7 @@ http://localhost:8000/docs.
 
 HOST is localhost unless set: only this machine can connect. A host
 running the public demo sets HOST=0.0.0.0 behind its HTTPS proxy, and
-PORT (docs/demo.md).
+PORT (workflow/docs/demo.md).
 """
 
 import os

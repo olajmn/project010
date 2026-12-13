@@ -6,7 +6,7 @@ top of it.
 ## 1. The foundation
 
 What the product delivers underneath any screen: a node model that holds
-up on its own ([[00-project-brief]] § 2).
+up on its own ([[00-brief]] § 2).
 
 - **Nodes as objects:** each node has a stable identity and its own
   state; its name does not identify it ([[05-decisions]] #52).
@@ -131,7 +131,7 @@ its own.
 
 ## See also
 
-- [[00-project-brief]]
+- [[00-brief]]
 - [[ui]] — the screen: columns, canvas layout, look
 - [[04-current-state]]
 - [[03-architecture]]

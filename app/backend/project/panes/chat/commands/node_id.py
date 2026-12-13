@@ -4,7 +4,7 @@ With a node selected: reply with that node's short id (its first
 characters, backend/identity/) and label path.
 Without one: tell the browser to switch the whole map between showing
 ids and labels (a display toggle only; nothing about the tree changes,
-and the tree is not dumped into the thread — docs/05-decisions.md #48).
+and the tree is not dumped into the thread — workflow/docs/05-decisions.md #48).
 No model.
 """
 

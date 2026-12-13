@@ -1,7 +1,7 @@
 """
 Each change record as a line the chat's model can read: what happened,
 by node names and their path in the tree at that moment, never ids
-(TODO.md 54). The log is replayed as it goes, so a path is where the
+(workflow/TODO.md 54). The log is replayed as it goes, so a path is where the
 node was when the change was made. A long list of names is cut with a
 note. Logs keeps its own short sentences (timeline.py).
 """

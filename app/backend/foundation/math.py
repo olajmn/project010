@@ -5,9 +5,9 @@ Math
 Deterministic, LLM-free arithmetic - so a real numeric computation is
 always done in code, never guessed by the model (same "code decides,
 the model is told" reasoning as foundation/time/, see
-docs/03-architecture.md). A Faculty - quantitative reasoning, the same
+workflow/docs/03-architecture.md). A Faculty - quantitative reasoning, the same
 principled status as foundation/time/'s temporal understanding (see
-docs/03-architecture.md § Math and docs/05-decisions.md, "Faculty
+workflow/docs/03-architecture.md § Math and workflow/docs/05-decisions.md, "Faculty
 categorization") - other parts of the system can use these instead of
 writing their own small numeric operations.
 

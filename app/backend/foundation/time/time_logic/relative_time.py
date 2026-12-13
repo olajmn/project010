@@ -1,7 +1,7 @@
 """
 A duration has no fixed meaning as "long" or "short" on its own - only
 relative to another duration it's measured against (see
-docs/03-architecture.md). "15 minutes" is short next to a full day,
+workflow/docs/03-architecture.md). "15 minutes" is short next to a full day,
 long next to a single minute.
 
 This module answers only "is this span long or short compared to that

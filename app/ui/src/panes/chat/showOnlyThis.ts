@@ -2,9 +2,9 @@
 // filters to one focus (a node, or a day of changes); leaving isolation
 // restores scroll. A node's frame follows its id, not its label, and is
 // headed by the node's current name, so a rename does not split it
-// (docs/05-decisions.md #71).
+// (workflow/docs/05-decisions.md #71).
 // The frame the chat is about now is marked; redrawing the same thread
-// keeps the scroll, a new message goes to the end (docs/chat.md).
+// keeps the scroll, a new message goes to the end (workflow/docs/chat.md).
 // Framing (About "…") and filter live here — message rows in messageRow.ts.
 
 // Contents

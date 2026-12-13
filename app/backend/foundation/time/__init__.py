@@ -4,7 +4,7 @@ Understanding "when" a plan should span - free text like "evening",
 calendar date range where the code can actually know one, honest about
 what it can't. Also a first, narrow sense of what a duration MEANS,
 relative to another duration (relative_time.py) - see
-docs/03-architecture.md.
+workflow/docs/03-architecture.md.
 
 A season ("this summer", "next winter") is recognized the same way,
 but is a relative, context-dependent concept, not a universal date
@@ -48,7 +48,7 @@ needs to know its internal shape - `from backend.foundation.time import
 resolve_duration` works regardless of which time_logic/time_data/ file actually
 defines it.
 
-Not used by the app today (TODO.md Queue 66).
+Not used by the app today (workflow/TODO.md Queue 66).
 """
 
 from backend.foundation.time.time_logic import now

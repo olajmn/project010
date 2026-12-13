@@ -27,7 +27,7 @@ Technical standards for this codebase. Applies going forward.
 
 - Code comments, docstrings, and `docs/` files state the reasoning or consequence itself, not the personal narrative of how/when/by whom it was noticed — "X breaks without Y", not the story of the screenshot that revealed it; "the goal was X", not X framed as something personally wanted. Dated entries where the date is the point (the "Date:" field in `docs/05-decisions.md`) keep their dates; only the voice around them stays neutral.
 - "The user" as a term still refers to the *product's* end-user where that's the actual subject (e.g. "the data stays on the user's machine") — this rule is about not narrating this project's own build process as a personal story, not about avoiding the word.
-- The exact, checkable patterns this rule means are defined once, in `tools/docs_lint.py` (`_CONFIRMED_PATTERNS`/`REVIEW_PATTERN`) — not restated here. Run it (`python3 tools/docs_lint.py`, from the project root — stdlib only, no `.venv/` needed) rather than checking by eye; update the patterns there, not this paragraph, when a new case turns up.
+- The exact, checkable patterns this rule means are defined once, in `tools/docs_lint.py` (`_CONFIRMED_PATTERNS`/`REVIEW_PATTERN`) — not restated here. Run it (`python3 workflow/tools/docs_lint.py`, from the project root — stdlib only, no `.venv/` needed) rather than checking by eye; update the patterns there, not this paragraph, when a new case turns up.
 
 ## New code placement
 
@@ -40,7 +40,7 @@ Technical standards for this codebase. Applies going forward.
 
 ## Project structure
 
-Root only holds shared resources spanning every project here (`docs/`, `tools/`, `CONVENTIONS.md`, `COLLABORATION.md`, `.gitignore` — these stay at root because Git/the tooling that reads them expect that, or because they're genuinely shared, not owned by one project) plus each self-contained project as its own top-level folder (currently `app/` only — see root `README.md`). A project's own runtime — `.venv/`, `requirements.txt`, `data/` — lives inside that project's own folder, never at the repository root; there is no root-level `.venv/` or `requirements.txt`. New source code belongs inside the relevant project's own subdirectory; source files must not be placed loose at the repository root.
+The root holds `workflow/` (the way of working: these files, `docs/`, `tools/`, `global-standards/`), the files Git and Claude Code read from the root (`README.md`, `CLAUDE.md`, `.claude/`, `.gitignore`), and each self-contained project as its own top-level folder (currently `app/` only — see the root `README.md`). Inside `workflow/`, a path to another workflow file is read from `workflow/`; a path to anything else from the root. A project's own runtime — `.venv/`, `requirements.txt`, `data/` — lives inside that project's own folder, never at the repository root; there is no root-level `.venv/` or `requirements.txt`. New source code belongs inside the relevant project's own subdirectory; source files must not be placed loose at the repository root.
 
 See `docs/04-current-state.md` for which directories actually exist today and what's in each.
 

@@ -16,7 +16,7 @@ starting from scratch.
 
 **Live demo:** https://demo-one.fly.dev — ask me for the password. Each
 visitor gets their own copy of two example projects. How the demo works:
-`docs/demo.md`.
+`workflow/docs/demo.md`.
 
 **Built with:** Python (FastAPI; checked with pytest, Ruff, and mypy),
 TypeScript (no framework, no bundler), plain JSON files for storage, and
@@ -24,35 +24,37 @@ a language model through Ollama locally or OpenRouter in the demo.
 
 ## Where to start reading
 
-1. `docs/00-project-brief.md` — what the project is
-2. `docs/03-architecture.md` — how it is built
-3. `docs/05-decisions.md` — what was decided, and why
+1. `workflow/docs/00-brief.md` — what the project is
+2. `workflow/docs/03-architecture.md` — how it is built
+3. `workflow/docs/05-decisions.md` — what was decided, and why
 
 ## What is where
 
 | Path | What |
 |---|---|
 | `app/` | The application: Python backend, TypeScript UI, local data |
-| `docs/` | The project's documentation (Markdown; `[[name]]` links follow Obsidian's style) |
-| `tools/` | Checks for the repository and the docs, and the hook that gives a write its guides |
-| `global-standards/` | General, project-independent style and collaboration guides |
-| `TODO.md` | What is being worked on, what comes next, what is open, ideas, and what was just done |
-| `CONVENTIONS.md` | This project's technical conventions |
-| `COLLABORATION.md` | How to work in this project: which doc answers what, which checks to run, how a step goes |
-| `REVIEW.md` | How a finished step is reviewed (`/review-step`) |
+| `workflow/` | How the project is worked on: everything below |
+| `workflow/docs/` | The project's documentation (Markdown; `[[name]]` links follow Obsidian's style) |
+| `workflow/tools/` | Checks for the repository and the docs, and the hook that gives a write its guides |
+| `workflow/global-standards/` | General, project-independent style and collaboration guides |
+| `workflow/TODO.md` | What is being worked on, what comes next, what is open, ideas, and what was just done |
+| `workflow/CONVENTIONS.md` | This project's technical conventions |
+| `workflow/COLLABORATION.md` | How to work in this project: which doc answers what, which checks to run, how a step goes |
+| `workflow/REVIEW.md` | How a finished step is reviewed (`/review-step`) |
+| `CLAUDE.md` | What Claude Code loads at the start of every session |
 
 ## Docs
 
 | Doc | Answers |
 |---|---|
-| `docs/00-project-brief.md` | What the project is |
-| `docs/01-research.md` | What to look for outside it |
-| `docs/02-product.md` | The foundation and the app |
-| `docs/03-architecture.md` | How it is built |
-| `docs/04-current-state.md` | What is true now |
-| `docs/05-decisions.md` | What was decided, and why |
-| `docs/ui.md` | The screen, and where UI code lives |
-| `docs/demo.md` | The public demo: how it works and how to deploy it |
+| `workflow/docs/00-brief.md` | What the project is |
+| `workflow/docs/01-research.md` | What to look for outside it |
+| `workflow/docs/02-product.md` | The foundation and the app |
+| `workflow/docs/03-architecture.md` | How it is built |
+| `workflow/docs/04-current-state.md` | What is true now |
+| `workflow/docs/05-decisions.md` | What was decided, and why |
+| `workflow/docs/ui.md` | The screen, and where UI code lives |
+| `workflow/docs/demo.md` | The public demo: how it works and how to deploy it |
 
 ## Run it
 
@@ -72,4 +74,4 @@ Then, from `app/`:
 ```
 
 and open http://localhost:8000/. Tests, checks, and the UI build:
-`docs/04-current-state.md` § 1, or `/full-check` in Claude Code.
+`workflow/docs/04-current-state.md` § 1, or `/full-check` in Claude Code.

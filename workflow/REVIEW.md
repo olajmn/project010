@@ -24,7 +24,7 @@ The scope is what changed:
 
 From the project root:
 
-- `app/.venv/bin/python3 -m tools.project_check`
+- `app/.venv/bin/python3 -m workflow.tools.project_check`
 - From `app/`: `.venv/bin/python -m pytest -q`, when Python under `app/` changed
 - From `app/ui/`: `npx tsc --noEmit`, when TypeScript under `app/ui/` changed
 

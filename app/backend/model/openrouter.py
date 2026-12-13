@@ -1,6 +1,6 @@
 """
 OpenRouter's chat API, the hosted model for the public demo only
-(docs/05-decisions.md #70). Same contract as model.client.send_chat():
+(workflow/docs/05-decisions.md #70). Same contract as model.client.send_chat():
 a whole chat in, raw reply text out. model.client decides whether this
 is used and which model it asks for.
 

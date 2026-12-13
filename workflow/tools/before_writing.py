@@ -100,8 +100,8 @@ def part(key, document):
 
 # 2. What a Write Needs
 
-PROJECT = Path(__file__).resolve().parent.parent
-STANDARDS = PROJECT / "global-standards"
+PROJECT = Path(__file__).resolve().parent.parent.parent
+STANDARDS = PROJECT / "workflow" / "global-standards"
 
 DEFINITIONS = STANDARDS / "STELLATA_DEFINITIONS.md"
 

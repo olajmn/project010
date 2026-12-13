@@ -13,7 +13,7 @@ The rest of the app treats an id as an opaque string. Nothing reads meaning from
 | For | Made by | Where it is kept | Who reads it |
 |---|---|---|---|
 | `node` | `new_node_id()`, called by `project/panes/canvas/edit_map.py` for every new node | each node's `id` in `current.json`; `focus_node_id` on log lines; `source.node_id` of saved trees | the map, the chat, saved trees |
-| `change` | `new_change_id()`, called by `project/changes/records.py` | `change.id` on a map edit's line in `events.jsonl` | undo (`TODO.md` 54) |
+| `change` | `new_change_id()`, called by `project/changes/records.py` | `change.id` on a map edit's line in `events.jsonl` | undo (`workflow/TODO.md` 54) |
 | `project` | `new_project_id()`, called by `save_project()` in `storage/project_persistence.py` for a new project | the folder name `data/projects/{id}/`; `project_id` in `current.json` and on log lines; the map's top row | API paths (`/api/projects/{id}/…`), the UI, logs |
 | `account` | `new_account_id()`, called by `storage/accounts_persistence.py` | `accounts.json`; `account_id` on projects, log lines, and saved trees | the UI, Settings, saved trees |
 
@@ -28,4 +28,4 @@ Projects are listed by `created_at`, not by id.
 
 ## Older ids
 
-Node ids were `p1`, `p2`, … until 2026-10-24. The same day ids briefly carried their kind in front (`node_…`, `project_…`), and the saved data was then converted to bare UUIDs (`TODO.md` 62). Projects and accounts had counters (`project_id` 1, 2, …, and a per-account `account_n` shown as #1, #2) until 2026-10-24. Decisions: `docs/05-decisions.md` #78, #81, #82, #87.
+Node ids were `p1`, `p2`, … until 2026-10-24. The same day ids briefly carried their kind in front (`node_…`, `project_…`), and the saved data was then converted to bare UUIDs (`workflow/TODO.md` 62). Projects and accounts had counters (`project_id` 1, 2, …, and a per-account `account_n` shown as #1, #2) until 2026-10-24. Decisions: `workflow/docs/05-decisions.md` #78, #81, #82, #87.

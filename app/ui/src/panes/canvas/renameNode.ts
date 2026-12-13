@@ -1,6 +1,6 @@
 // ⋯ Rename: the node's name becomes a text field in place; Enter or
 // leaving the field saves, Escape cancels. The node keeps its id, so its
-// chat turns stay attached (docs/05-decisions.md #52, #71). Same editing
+// chat turns stay attached (workflow/docs/05-decisions.md #52, #71). Same editing
 // idiom as the project title (panes/create/renameProject.ts).
 
 import type { ProjectView } from "../../dataShapes.js";

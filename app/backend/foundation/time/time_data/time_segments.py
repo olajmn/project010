@@ -114,7 +114,7 @@ DAY_FRACTIONS = {
 
 # Named day segments as local clock ranges, both hours in [0, 24).
 # "night" wraps past midnight (23 -> 6) - handled specially in
-# time_logic.resolve_duration(). English only (see CONVENTIONS.md) -
+# time_logic.resolve_duration(). English only (see workflow/CONVENTIONS.md) -
 # a duration typed in another language still flows into the model
 # prompt, so silent mixed-language recognition isn't worth the risk.
 DAY_SEGMENTS = {

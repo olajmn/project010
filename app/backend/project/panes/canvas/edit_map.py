@@ -11,7 +11,7 @@ remove_map_node() — drop a node by id (no LLM).
 move_map_node() — swap a node with the sibling above or below it,
 keeping its id and everything under it (no LLM).
 rename_map_node() — give a node a new label, keeping its id, so chat
-turns about it stay attached (docs/05-decisions.md #52, #71).
+turns about it stay attached (workflow/docs/05-decisions.md #52, #71).
 
 New nodes get their ids from backend/identity/. Undo and redo are
 undo.py, saved through the same save_map_edit().

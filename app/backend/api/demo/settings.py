@@ -1,6 +1,6 @@
 """
 Demo-mode settings, read once from the environment when the server
-starts (docs/demo.md). None of them matter unless
+starts (workflow/docs/demo.md). None of them matter unless
 DEMO_MODE is set.
 """
 
