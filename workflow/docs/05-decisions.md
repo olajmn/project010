@@ -1134,7 +1134,7 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; the hook is one entry in `.claude/settings.json`, and the other changes are Markdown.
 
-**Reopened:** the files' place, by #94 the same day.
+**Reopened:** the files' place, by #94 the same day; Stellata, by #95 on 2026-12-14.
 
 ## 94. 2026-12-13 — The way of working lives in `workflow/`
 
@@ -1147,6 +1147,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 **Why this choice:** One layout across projects: the template and the other projects can be compared and updated folder against folder, and the root shows the application and one folder for how it is worked on.
 
 **Reversible?** Yes; a move with `git mv` and a path prefix, checked by `tools/docs_check.py`.
+
+## 95. 2026-12-14 — Stellata taken in; a readme only where one is needed
+
+**Decision:** `STELLATA.md`, `STELLATA_DEFINITIONS.md` and `FORM.md` from the `wf-workflow` template are in `global-standards/`, unchanged, and `CLAUDE.md` loads them. `docs/03-architecture.md` § 1 Form answers them for this project: the hall is `backend/project/`, the porticos are API, Storage and Model, the hall has no front, and each top-level part has its level relative to `app/backend/`. It describes the structure that exists; the places where the code does not fit are `TODO.md` 86 to 89. `FORM.md` § 2's readme in every folder that holds more than one part is not followed: a folder gets a readme only when it has something that neither its `__init__.py` docstring nor § 1 says, such as a concept's fields, rules and open questions. Today that is `project/node/` and `identity/`. Reopens #93's choice to leave Stellata out. `TODO.md` 84.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** a readme in each folder that holds more than one part, as `FORM.md` § 2 says (about ten files, most repeating § 1 and the docstrings); a readme for each of the four sixes, `project/`, `api/`, `storage/` and `model/` (their `__init__.py` docstrings already say what each holds and its rules); `project010-rust-core`'s full § 1, a heading for every word of the principle (rules already in § 4 and `CONVENTIONS.md`, written again).
+
+**Why this choice:** The principle gives the project's parts names that can be checked, and one place to read them, at the cost of one section. A readme that repeats a docstring is one more file to keep in step with the code; one is written when it says something the code and § 1 do not.
+
+**Reversible?** Yes; Markdown only.
 
 ## See also
 

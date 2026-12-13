@@ -7,6 +7,9 @@ work in this project. They are general and project-independent — see
 `workflow/global-standards/` for the standalone copies.
 
 @workflow/global-standards/AI_COLLABORATION_GUIDE.md
+@workflow/global-standards/STELLATA.md
+@workflow/global-standards/STELLATA_DEFINITIONS.md
+@workflow/global-standards/FORM.md
 
 The other three standards are not loaded here. With the hook in
 `.claude/settings.json`, each is given before the first write of its kind in

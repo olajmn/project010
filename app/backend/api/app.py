@@ -2,7 +2,7 @@
 The HTTP API as a FastAPI app: which address runs what, and the JSON
 that goes in and out. Each route only reads the request (its body shape
 from request_bodies.py), calls Project or Storage, and answers with
-answers_to_browser.py's views (workflow/docs/03-architecture.md § 3).
+answers_to_browser.py's views (workflow/docs/03-architecture.md § 4).
 
 Errors are plain text with the reason as the body, because the UI shows
 it as-is. The interactive reference of every route is at /docs.

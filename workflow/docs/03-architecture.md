@@ -2,7 +2,35 @@
 
 How the system is put together, and the rules that keep its parts apart.
 
-## 1. The layers
+## 1. Form
+
+How this project answers the principle in `global-standards/STELLATA.md`, in its words as `global-standards/STELLATA_DEFINITIONS.md` defines them.
+
+- **The hall** is `backend/project/`: a project kept as a persistent tree of parts, which can be read and changed.
+- **The porticos** are API, Storage and Model, each facing one thing outside: the browser, `data/`, and the language model.
+- **The front:** the hall has none. It names no setting: the public demo lives in `api/demo/` and `storage/sandboxes.py`, the provider in `backend/model/`, and the hall is the same locally and in the demo.
+
+Levels are relative to `app/backend/`, the nine; each file in a six is a three relative to it.
+
+| Part | Folder | Word | Role | Holds |
+|---|---|---|---|---|
+| Backend | `app/backend/` | nine | the whole | the sixes below |
+| Project | `backend/project/` | six | the hall | the parts in § 3 |
+| Identity | `backend/identity/` | six | part of the hall; Storage uses it too, a relation across | `ids.py` |
+| API | `backend/api/` | six | portico to the browser | the routes, the answers, `demo/` |
+| Storage | `backend/storage/` | six | portico to `data/` | one file for each kind of record |
+| Model | `backend/model/` | six | portico to the language model | `client.py`, the providers, `brief/` |
+
+Not parts of the backend:
+
+- `backend/seed/` is a tool: it builds the demo's data through the hall, run by hand ([[05-decisions]] #83).
+- `backend/foundation/` (math, time) serves no part; nothing uses it.
+- `app/ui/` lies beyond the API portico, `data/` and `demo_seed/` beyond Storage, Ollama and OpenRouter beyond Model.
+- `app/server.py` starts the process and picks its host (localhost unless `HOST` is set): the setting, not a part.
+
+Where the code does not fit yet is `TODO.md` 86 to 89.
+
+## 2. The layers
 
 ```mermaid
 flowchart LR
@@ -24,10 +52,7 @@ Arrows show who calls whom; every answer returns the same way.
 | **Storage** | `backend/storage/` | The only code that reads or writes `data/` (plain JSON), or a visitor's sandbox copy of it in the public demo |
 | **Model** | `backend/model/` | Talks to the language model (local Ollama; OpenRouter in the public demo), and packs what it is given |
 
-`app/server.py` only starts the server (localhost unless `HOST` is set). `backend/seed/` builds the demo's data through the Project layer, run by hand ([[05-decisions]] #83). `backend/foundation/`
-(math, time) is not used by anything today.
-
-## 2. Inside Project
+## 3. Inside Project
 
 | Folder | What it holds |
 |---|---|
@@ -37,13 +62,13 @@ Arrows show who calls whom; every answer returns the same way.
 | `panes/create/` | Creating, naming, archiving projects; which account holds one, and the account's own log |
 | `panes/canvas/` | Changing the map: add, remove, paste, folder |
 | `panes/chat/` | A chat turn, slash commands, and the thread as shown |
-| `status/` | The Current state summary (shown to the user and the model) |
+| `current_state/` | The Current state summary (shown to the user and the model) |
 | `timeline.py` | A project's history, read from its saved events |
 
 `node/` sits above the panes: canvas and chat are two ways of showing and
 changing the same nodes; neither owns them.
 
-## 3. Rules at the boundaries
+## 4. Rules at the boundaries
 
 - **The UI decides nothing.** It shows data and sends requests; every
   decision about a project or its nodes is made in the backend.
@@ -57,7 +82,7 @@ changing the same nodes; neither owns them.
   answers are separate: the model is chosen in one place
   (`backend/model/client.py`) and can be swapped there.
 
-## 4. Where the model is used
+## 5. Where the model is used
 
 One place, behind `backend/model/client.py`:
 
@@ -68,7 +93,7 @@ One place, behind `backend/model/client.py`:
 Everything else — adding and removing nodes, paste, folders, saved
 trees, ids, `/add`, `/select`, `/id`, logs — is deterministic.
 
-## 5. Principles
+## 6. Principles
 
 - **Local-first:** the real copy of the data lives on the user's
   machine.

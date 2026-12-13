@@ -29,6 +29,8 @@ Different questions about this project are answered by different documents, with
 | Why was it done this way? | `docs/05-decisions.md` | Settled, unless explicitly flagged |
 | What happened, and when? | `docs/05-decisions.md` and git history | Accurate for its date — not for today |
 | What might happen? | `TODO.md` § Ideas | Not decided, not built |
+| Where does each part belong? | `global-standards/STELLATA.md`, `global-standards/STELLATA_DEFINITIONS.md` | The principle and the meaning of its words, with their tests and the method; the same for every project |
+| How is the principle answered here? | `docs/03-architecture.md` § 1 | The project's words translated to the principle's. Its form is in `global-standards/FORM.md`: also a readme in each folder that holds more than one part |
 
 Keep fact, hypothesis, decision, and open question separate (`global-standards/AI_COLLABORATION_GUIDE.md` §5). Only `docs/05-decisions.md` holds settled decisions. If one seems wrong, say why and flag it explicitly, rather than quietly working around it.
 

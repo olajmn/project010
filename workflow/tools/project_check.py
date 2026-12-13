@@ -323,7 +323,7 @@ def main() -> int:
         print("  touched file among the areas it describes")
 
     print()
-    print("=== app/backend/ tree (compare against docs/03-architecture.md § 2) ===")
+    print("=== app/backend/ tree (compare against docs/03-architecture.md § 1) ===")
     for line in directory_tree(APP_ROOT / "backend"):
         print(f"  {line}")
 

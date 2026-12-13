@@ -17,40 +17,12 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 84 — Stellata: the principle, answered for this project
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
 
 Every item that is decided, grouped by area. An item not in Priority
 waits until it is chosen.
-
-### Workflow
-
-84. **Stellata: the principle, answered for this project** (Step)
-    - Status: agreed
-    - From: 83, left out of it ([[05-decisions]] #93)
-    - Open: `FORM.md` § 2 gives a readme to every folder that holds
-      more than one part; today only `project/node/` and
-      `backend/identity/` have one, as foundational concepts.
-
-    Take in the principle from the `wf-workflow` template and write how
-    this project answers it. It describes the structure that exists; it
-    moves no code. A place where the code does not fit the principle
-    becomes an item of its own. Done when `docs/03-architecture.md`
-    names the hall, the porticos and each top-level part with its level
-    and folder, and the files below are in.
-
-    i. The standards: `STELLATA.md`, `STELLATA_DEFINITIONS.md` and
-       `FORM.md` into `global-standards/` unchanged; `CLAUDE.md` loads
-       them; `COLLABORATION.md` § Docs gets the template's two rows.
-    ii. The answer: a section in `docs/03-architecture.md`, worked out
-       in the conversation one question at a time (the hall, the
-       porticos, the front, each part's level and folder).
-    iii. Readmes: settle the Open field, then write the readmes it
-       leads to.
-    iv. Check.
-    v. Review.
 
 ### Interface
 
@@ -85,6 +57,46 @@ waits until it is chosen.
        sentence saying every thing keeps its id for good.
 
 ### Backend and code
+
+86. **API reaches Storage only through the hall**
+    - Kind: Step
+    - Status: raised
+    - From: 84 ([[03-architecture]] § 1)
+
+    Porticos meet only in the hall, but `api/app.py` (accounts, the
+    account log), `api/answers_to_browser.py` (`record_project_id`) and
+    `api/demo/check.py` (`sandboxes`) import from `backend/storage/`
+    directly. Done when each goes through `backend/project/`, or the
+    reason it should not is a decision.
+
+87. **API reads Model's settings directly**
+    - Kind: Step
+    - Status: raised
+    - From: 84 ([[03-architecture]] § 1)
+
+    `api/app.py` imports `MODEL_IN_USE`, `PROVIDER` and `TEMPERATURE`
+    from `backend/model/client.py`, one portico reading another. Done
+    when they reach the API through the hall, or the reason they should
+    not is a decision.
+
+88. **The replay check out of the hall**
+    - Kind: Step
+    - Status: raised
+    - From: 84 ([[03-architecture]] § 1)
+
+    `project/changes/replay.py` holds both the replay the hall uses
+    (`replay()`, `apply_change()`) and a check run by hand and by
+    `seed/build.py` (`mismatch()`, `main()`) that reads `current.json`
+    and `events.jsonl` itself, although only Storage touches `data/`.
+    Done when the check reads through Storage and is named as a tool.
+
+89. **`foundation/`: taken out or put to use**
+    - Kind: Question
+    - Status: raised
+    - From: 84 ([[03-architecture]] § 1)
+
+    `backend/foundation/` (math, time) is used by nothing, so it serves
+    no part of the hall. Done when it is removed or something uses it.
 
 77. **Everything is held, and projects are nodes** (Step, **parked**
     2026-10-26 for the user-experience pass; next large step) — a
@@ -134,8 +146,8 @@ waits until it is chosen.
        `current.json` (the project now) and an `events.jsonl` that only
        grows, and per account an `events.jsonl` of what it has had
        (TODO 77, part B). Only `backend/storage/` reads or writes them
-       ([[03-architecture]] § 3), and "no database until a real need
-       shows up" (§ 5).
+       ([[03-architecture]] § 4), and "no database until a real need
+       shows up" (§ 6).
     2. **What makes it needed:** several writers on one project at once
        (more users, or tabs; the files have no locking, so one save can
        overwrite another); questions across much data (every change in
@@ -296,6 +308,17 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 84 — 2026-12-14 — Stellata, answered for this project.
+  `STELLATA.md`, `STELLATA_DEFINITIONS.md` and `FORM.md` in
+  `global-standards/`, unchanged, loaded by `CLAUDE.md`, with two rows
+  in `COLLABORATION.md` § Docs; `docs/03-architecture.md` § 1 Form
+  names the hall (`backend/project/`), the porticos (API, Storage,
+  Model), no front, and each part's level relative to `app/backend/`;
+  later sections numbered one higher, references updated. No new
+  readmes ([[05-decisions]] #95, reopening #93). Checked with
+  `workflow.tools.project_check` (no problems), 218 tests passed, the
+  copies with `diff`; the whole-project review found no file grown past
+  its first line. The misfits found are 86 to 89.
 - 85 — 2026-12-13 — The workflow in `workflow/`, as in solidopals.
   Everything about the way of working moved into `workflow/`; the
   brief renamed `docs/00-brief.md`; tools, hook, references and

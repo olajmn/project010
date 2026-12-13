@@ -61,7 +61,7 @@ default, and then nothing changes. On:
 
 ## 2. Where things are
 
-The layers and their rules are in [[03-architecture]]. By feature:
+The parts in the principle's words (§ 1 Form), the layers and their rules are in [[03-architecture]]. By feature:
 
 | Feature | Backend | UI |
 |---|---|---|
