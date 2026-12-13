@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 89 — `foundation/`: taken out or put to use
 - 88 — The replay check out of the hall
 - 86 — API reaches Storage only through the hall
 - 87 — API reads Model's settings directly
@@ -126,18 +125,6 @@ waits until it is chosen.
     Done when the check reads through Storage and is named as a tool,
     and the seed's direct Storage calls go through the hall or are
     named as a tool's.
-
-89. **`foundation/`: taken out or put to use**
-    - Kind: Question
-    - Status: raised
-    - From: 84 ([[03-architecture]] § 1), 66
-
-    `backend/foundation/` (math, time; about 1,800 lines:
-    `week_windows()` / `day_windows()`, `step_plan`; Parallel paths P1,
-    P2) is used by nothing, so it serves no part of the hall. It was
-    kept on purpose as the parked home for a sense of time the chat may
-    need later (when things happened). Done when it is removed, moved
-    to a branch, or something uses it.
 
 91. **The hall's parts named for what they do, not for the screen**
     - Kind: Step
@@ -426,6 +413,16 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 89 — 2026-12-14 — `foundation/`: taken out or put to use. Answered:
+  moved to the branch `parked/foundation` (at 486c897) and removed
+  from the code ([[05-decisions]] #97). Its 14 files out of
+  `app/backend/`, its `exclude` entry out of `app/pyproject.toml`, its
+  lines out of `docs/03-architecture.md` § 1 and
+  `docs/04-current-state.md`, and Parallel paths P1 and P2 out. § 1's
+  list of open items also brought up to date after 94 and 97.
+  Checked with `workflow.tools.project_check` (no problems), 185 tests
+  passed (33 fewer, `foundation/`'s own), `docs_lint` clean; the
+  review found nothing more. The branch is local only.
 - 94 — 2026-12-14 — Stale text in the backend. `project/__init__.py`
   says [[03-architecture]] § 1's center; the pipeline Nodes paragraph
   out of `project/node/README.md`; the references to `TODO.md` 54 in
@@ -497,8 +494,6 @@ when a path is deleted, rewired, or reclassified.
 
 | # | Pair | Status | Where |
 |---|---|---|---|
-| P1 | Week grain vs session grain | Time Faculty only | `week_windows()` / `day_windows()`; nothing in the product calls them — Queue 89 |
-| P2 | Even-slice `step_plan` vs dates on the step | Time Faculty only | `frozen_duration.step_plan`; nothing in the product calls it — Queue 89 |
 | P4 | Tree as text: indented labels vs ASCII tree | Deliberate, one per side | `project/node/tree_as_text.py` (`tree_lines()`, for the model) vs `ui/src/panes/canvas/copyAsText.ts` (clipboard); same walk, the model side cannot run in the browser and the clipboard should not need a server round trip |
 | P5 | Event kind → word: Logs titles vs day tally | Deliberate, different grain | `project/timeline.py` `GROUPS` ("Map") vs `project/current_state/build_current_state.py` `_TALLY_WORDS` ("added", "removed", "imported"); a new event type goes in both, or it shows as Other / other |
 | P7 | Popover dismiss (close on outside click / Esc) | Shared helper exists, three copies left | `panes/canvas/openPopover.ts` `openPopover()` is used by the confirmation (`confirmPopover.ts`) and Send to (`settings/sendTo.ts`). The node ⋯ menu (`panes/canvas/drawNodes.ts`), the saved-tree picker (`savedTrees/insertTree.ts`), + Add (`addMenu.ts`) and the chat / menu (`panes/chat/commands/menu.ts`) still close themselves with their own code; each differs a little (scroll inside the picker, the menu's toggle) |

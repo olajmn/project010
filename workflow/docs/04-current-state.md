@@ -171,7 +171,6 @@ How a message is built and sent, and its rules: [[chat]].
 - Add folder opens a macOS dialog on the server's machine.
 - The API reference at `/docs` is generated from the routes: paths and
   body fields, without prose.
-- `backend/foundation/` (time, math) is not used by anything.
 - A node's `resolved` field is stored but nothing sets or shows it; the
   map has no node status.
 - The chat answers from the project's names and status only; it gives no

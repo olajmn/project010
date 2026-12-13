@@ -1172,6 +1172,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; Markdown only.
 
+## 97. 2026-12-14 — `foundation/` moved to a branch and removed
+
+**Decision:** `app/backend/foundation/` (time and math, about 1,850 lines with its tests) is kept on the branch `parked/foundation` and removed from the code, with its `exclude` entry in `app/pyproject.toml` and Parallel paths P1 and P2. Nothing in the app imported it. `TODO.md` 89.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** keeping it in the code as the parked home for a sense of time the chat may need (it serves no part of the hall, `docs/03-architecture.md` § 1, and is read and checked by every pass over the code); removing it with only git history to find it by (harder to bring back); putting it to use now (no feature needs it).
+
+**Why this choice:** A part that serves none of the hall is not part of it (`global-standards/FORM.md` § 3). A named branch keeps the code whole and easy to bring back when a feature needs it, at no cost to the code that runs.
+
+**Reversible?** Yes; the branch holds the folder as it was.
+
 ## See also
 
 - [[03-architecture]]
