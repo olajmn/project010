@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 97 — Dead node status and the map's CSS in the chat's file
 - 94 — Stale text in the backend
 - 89 — `foundation/`: taken out or put to use
 - 88 — The replay check out of the hall
@@ -83,19 +82,6 @@ waits until it is chosen.
     shared folder, with their CSS mirrored ([[ui]]), the wiring is in
     `index.ts`, `app/ui/` has its readme ([[05-decisions]] #96), and
     Parallel paths P7 follows the move.
-
-97. **Dead node status and the map's CSS in the chat's file**
-    - Kind: Step
-    - Status: raised
-    - From: 90 (iii. d., iii. e.)
-
-    `dataShapes.ts` allows the status `"current"`, which
-    `answers_to_browser.py` never sends, and `"done"` comes from
-    `resolved`, which nothing sets; `.node-current` and `.node-done`
-    serve only these. They sit in `css/panes/chat/conversation.css`
-    with the map's other node classes and `.plan-busy`, all used by
-    canvas. Done when the dead branch and its rules are gone and the
-    map's classes are in canvas's CSS.
 
 ### Backend and code
 
@@ -456,6 +442,19 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 97 — 2026-12-14 — Dead node status and the map's CSS in the chat's
+  file. The map's `status` field taken out end to end:
+  `api/answers_to_browser.py` (`map_tree()`, `_node()`), `MapNode` in
+  `src/dataShapes.ts`, `src/panes/canvas/nodeFamily.ts` and
+  `drawNodes.ts`; it comes back with whatever `resolved` is given to
+  drive. `.node-done`, `.node-current` and `.node-open` deleted from
+  `css/panes/chat/conversation.css`, `.plan-busy` moved to
+  `css/panes/canvas/map.css`. `.node-open` had overridden
+  `.progress-depth-row`'s muted colour, so `.progress-node-rename` now
+  sets the text colour itself and the map looks as before. Checked with
+  `workflow.tools.project_check` (no problems), 218 tests passed, `tsc`
+  passed; the review found nothing. The whole-project look was not
+  repeated: the step only removed code and moved one rule.
 - 90 — 2026-12-14 — A plan to bring the codebase into Stellata's
   form. `backend/project/`, the rest of `app/backend/`, `app/ui/src/`
   with its `css/`, and the rest of `app/` gone through a level deeper

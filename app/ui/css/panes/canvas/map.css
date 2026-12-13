@@ -3,7 +3,7 @@
  *
  * Contents
  *  1. Map surface & SVG spines
- *      - .progress-line / .progress-map-svg / .progress-spine
+ *      - .progress-line / .plan-busy / .progress-map-svg / .progress-spine
  *  2. Rows & indent
  *      - .progress-row / .progress-branch / .progress-trunk
  *  3. Paste outline (the bar itself is in frame.css)
@@ -21,6 +21,12 @@
   margin: 0.35rem 0 0.5rem;
   overflow: visible;
   padding: 0.35rem 0 0.5rem;
+}
+
+/* While a node is added or removed (mapPane.ts). */
+.plan-busy {
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .progress-map-svg {
@@ -259,7 +265,7 @@
 /* ⋯ Rename on a node (renameNode.ts): the name becomes this field. */
 .progress-node-rename {
   font: inherit;
-  color: inherit;
+  color: var(--color-text);
   background: var(--fill-control);
   border: none;
   border-radius: var(--radius-control);

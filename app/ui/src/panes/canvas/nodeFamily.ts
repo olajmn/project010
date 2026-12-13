@@ -9,7 +9,6 @@ import type { MapNode } from "../../dataShapes.js";
 export interface MapFamilyNode {
   id: string;
   label: string;
-  status: MapNode["status"];
   /** 0 = under project name; 1+ = nested. */
   depth: number;
   /** null = direct child of the project name. */
@@ -44,7 +43,6 @@ export function layoutFamily(
     const entry: MapFamilyNode = {
       id: node.id,
       label: node.label,
-      status: node.status,
       depth,
       parentId,
       siblingIndex: i,

@@ -300,7 +300,7 @@ function appendAsciiDepth(
     const isLast = i === children.length - 1;
     const layout = byId.get(child.id);
     const row = document.createElement("div");
-    row.className = `progress-row progress-depth-row node-${child.status}`;
+    row.className = "progress-row progress-depth-row";
     if (layout) {
       applyFamilyAttrs(row, layout);
     } else {
@@ -417,7 +417,7 @@ export function treeWordsElement(
     const nodeLayout = byId.get(node.id);
 
     const row = document.createElement("div");
-    row.className = `progress-row progress-bead node-${node.status}`;
+    row.className = "progress-row progress-bead";
     if (nodeLayout) {
       applyFamilyAttrs(row, nodeLayout);
     } else {

@@ -127,7 +127,7 @@ def saved_tree_view(saved: dict) -> dict:
 
 
 def map_tree(record: dict) -> dict | None:
-    """The map as the browser draws it: {id, label, status, children},
+    """The map as the browser draws it: {id, label, children},
     with the project as the root. None when the map is empty."""
     children = [_node(node) for node in nodes_of(record) if isinstance(node, dict)]
     if not children:
@@ -135,7 +135,6 @@ def map_tree(record: dict) -> dict | None:
     return {
         "id": record["project_id"],
         "label": record.get("name", ""),
-        "status": "open",
         "children": children,
     }
 
@@ -145,8 +144,6 @@ def _node(node: dict) -> dict:
     return {
         "id": str(node["id"]),
         "label": node.get("label") or "—",
-        # Nothing writes `resolved` today, so every node shows "open".
-        "status": "done" if node.get("resolved") else "open",
         "children": [
             _node(child)
             for child in node.get("children") or []

@@ -17,7 +17,6 @@
 export interface MapNode {
   id: string;
   label: string;
-  status: "open" | "current" | "done";
   children: MapNode[];
 }
 

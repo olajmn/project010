@@ -1,13 +1,7 @@
-/* Shared message rows, and node status / busy classes the map uses.
+/* Shared message rows (panes/chat/messageRow.ts).
  * Prefer css/panes/chat/agent-chat.css for the live chat pane.
  * Values from css/tokens.css.
- *
- * Contents
- *  1. Message
- *  2. Node status and busy state (panes/canvas/drawNodes.ts, mapPane.ts)
  */
-
-/* 1. Message */
 
 .message {
   display: flex;
@@ -24,22 +18,4 @@
 
 .message-agent .text {
   color: var(--color-text);
-}
-
-/* 2. Node status and busy state */
-
-.node-done {
-  color: var(--color-text-muted);
-  text-decoration: line-through;
-}
-.node-current {
-  font-weight: 600;
-}
-.node-open {
-  color: var(--color-text);
-}
-
-.plan-busy {
-  opacity: 0.6;
-  pointer-events: none;
 }
