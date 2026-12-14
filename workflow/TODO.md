@@ -11,13 +11,40 @@ at the end.
 
 One item at a time.
 
+96. **Shared UI pieces out of the panes**
+    - Kind: Step
+    - Status: agreed
+    - From: 90 (iii. b., iii. c.)
+
+    `panes/canvas/placePopover.ts`, `openPopover.ts` and
+    `confirmPopover.ts` are used by `create/accounts/` and `settings/`;
+    `panes/create/projectOrder.ts` and `defaultNames.ts` by canvas and
+    `settings/`. Done when they sit in a new area, `src/shared/` with
+    its CSS in `css/shared/` ([[ui]] § 4), `app/ui/` has its readme
+    ([[05-decisions]] #96), and Parallel paths P7 follows the move. The
+    panes' wiring in `mapPane.ts` is split off as 101.
+
+    i. `git mv` the five files to `src/shared/`; imports follow.
+    ii. CSS: `.progress-menu`, `.progress-menu-item` and
+       `.confirm-popover*` from `css/panes/canvas/map.css` to
+       `css/shared/popover.css` (the node ⋯ button stays);
+       `css/shared.css` to `css/shared/chrome.css`; `style.css`'s
+       imports follow.
+    iii. Text: `app/ui/README.md` (each area, and `shared/` imports no
+       pane), [[ui]] § 4, Parallel paths P7, [[04-current-state]],
+       comments naming the old paths.
+    iv. Checks: `npx tsc --noEmit`, `workflow.tools.project_check`;
+       in the running app, by the user: the node ⋯ menu, + Add, the
+       confirm box, the account switcher, Send….
+    v. Review (`REVIEW.md`).
+
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 96 — Shared UI pieces out of the panes
+- 96 — Shared UI pieces out of the panes (active)
 - 99 — The routes split by the hall's parts
 - 95 — The folder dialog in the server process
 - 98 — The demo's setting kept together, and `app/`'s readme
@@ -60,20 +87,17 @@ waits until it is chosen.
        two same-named things apart; the full id on hover or copy; one
        sentence saying every thing keeps its id for good.
 
-96. **Shared UI pieces out of the panes**
+101. **The panes wired together in `index.ts`**
     - Kind: Step
     - Status: raised
-    - From: 90 (iii. b., iii. c.)
+    - From: 96
 
-    `panes/canvas/openPopover.ts` and `confirmPopover.ts` are used by
-    `create/accounts/` and `settings/`; `panes/create/projectOrder.ts`
-    and `defaultNames.ts` by canvas and `settings/`; and
-    `canvas/mapPane.ts` imports from `chat/` (`chatPane.ts`,
-    `focusPath.ts`) and `create/` (`renameProject.ts`) to wire the
-    panes together. Done when the shared pieces sit in `shell/` or a
-    shared folder, with their CSS mirrored ([[ui]]), the wiring is in
-    `index.ts`, `app/ui/` has its readme ([[05-decisions]] #96), and
-    Parallel paths P7 follows the move.
+    `canvas/mapPane.ts` `render()` fills the chat
+    (`chatPane.fillProject()`, with callbacks into the map's rows), sets
+    the chat's placeholder from `chat/focusPath.ts`, and installs
+    `create/renameProject.ts` on the title. Done when each pane draws
+    only itself and `index.ts` wires them together. A redesign of
+    `render()`, not a move, so split from 96.
 
 ### Backend and code
 
