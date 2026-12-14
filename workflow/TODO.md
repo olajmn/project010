@@ -676,6 +676,28 @@ waits until it is chosen.
     `ui/src/api/` repeats the fetch and turns an error into a message
     in one of three ways (U1). Done when the guard answers as FastAPI
     does, and the UI has one fetch helper.
+113. **`_CODE_STRUCTURE.md` taken in**
+    - Kind: Step
+    - Status: agreed
+    - From: the conversation of 2026-12-14
+    - After: 107
+    - Open: whether the check is a script of its own, as solidopals'
+      `check_code_structure.py`, or a sub-check of `project_check.py`.
+
+    `global-standards/_CODE_STRUCTURE.md` is the one standard from the
+    `wf-workflow` template not in this project; [[05-decisions]] #93
+    left it out, since it means a Contents block in every source file.
+    Taking it in reopens that choice. `tools/before_writing.py` already
+    names it and gives it once the file exists. Done when every source
+    file in `app/backend/` and `app/ui/src/` follows it and a check
+    fails when one does not.
+
+    i. Done: the file copied unchanged from `wf-workflow`; `CLAUDE.md`
+       and `REVIEW.md` name it with the code guide, and
+       [[05-decisions]] #104 reopens #93.
+    ii. A check for Python and TypeScript, named in `CONVENTIONS.md`
+       and `COLLABORATION.md`.
+    iii. The files that fail it fixed, folder by folder.
 
 ### Map and nodes
 

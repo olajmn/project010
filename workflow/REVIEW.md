@@ -18,7 +18,7 @@ The scope is what changed:
 - Files git does not track, such as `glass-sketch.html`, are not reviewed.
 - The Active item in `TODO.md`, or the newest Done line, says what the changes were meant to do. It does not decide which files are reviewed.
 - Read each file in full where its first line, comments, Contents block or placement must be judged. Read unchanged files only to confirm a duplicate or a reference.
-- Before § 3, read the guides for the kinds of file that changed: `global-standards/WRITING_STYLE_GUIDE.md` and `global-standards/_CONTENT_HIERARCHY.md` for Markdown, `global-standards/CODE_STYLE_GUIDE.md` for source code.
+- Before § 3, read the guides for the kinds of file that changed: `global-standards/WRITING_STYLE_GUIDE.md` and `global-standards/_CONTENT_HIERARCHY.md` for Markdown, `global-standards/CODE_STYLE_GUIDE.md` and `global-standards/_CODE_STRUCTURE.md` for source code.
 
 ## 2. Checks
 
@@ -32,7 +32,7 @@ Report only the result, or the failure with its message. Retry a failing test on
 
 ## 3. Questions for each file
 
-- The seven questions in `global-standards/AI_COLLABORATION_GUIDE.md` §10. This project does not use `_CODE_STRUCTURE.md`, so the seventh does not apply.
+- The seven questions in `global-standards/AI_COLLABORATION_GUIDE.md` §10. Until the check named in `TODO.md` 113 exists, the seventh is answered by reading the file.
 - Does it follow `CONVENTIONS.md`?
 - Does it add a second way of doing something that already has one? If so, is it named in `TODO.md` § Parallel paths?
 

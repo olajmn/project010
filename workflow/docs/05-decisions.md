@@ -1134,7 +1134,7 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; the hook is one entry in `.claude/settings.json`, and the other changes are Markdown.
 
-**Reopened:** the files' place, by #94 the same day; Stellata, by #95 on 2026-12-14.
+**Reopened:** the files' place, by #94 the same day; Stellata, by #95 on 2026-12-14; `_CODE_STRUCTURE.md`, by #104 on 2026-12-14.
 
 ## 94. 2026-12-13 — The way of working lives in `workflow/`
 
@@ -1255,6 +1255,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 **Why this choice:** It follows the readmes of `project010-rust-core`, a short card for each folder that holds parts and a long readme only where the code does not show the behaviour, within this project's own `FORM.md` § 2. Counting parts, not files, keeps a readme where a reader needs to know what goes where, and none where a first line already says it.
 
 **Reversible?** Yes; readmes are added or removed, and the list in [[03-architecture]] § 1 follows.
+
+## 104. 2026-12-14 — `_CODE_STRUCTURE.md` taken in
+
+**Decision:** `global-standards/_CODE_STRUCTURE.md` from the `wf-workflow` template is in this project, unchanged. `CLAUDE.md` and `REVIEW.md` name it with `CODE_STYLE_GUIDE.md`, and `tools/before_writing.py` gives it before a write to source code. Every source file in `app/backend/` and `app/ui/src/` is to have a Contents block that matches its numbered sections. The check that `_CODE_STRUCTURE.md` § 4 asks for, and the files that do not yet follow it, are `TODO.md` 113. Reopens #93's choice to leave it out.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** leaving it out (#93: no work, but Contents blocks that are kept by hand and can drift from the code, as `TODO.md` 107 found).
+
+**Why this choice:** The same standards as the template and the other projects that use it, and a structure in each file that a check can hold to the code.
+
+**Reversible?** Yes; one Markdown file, and its name in `CLAUDE.md` and `REVIEW.md`.
 
 ## See also
 

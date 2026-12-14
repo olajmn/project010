@@ -17,7 +17,8 @@ a session. Read them when planning or reviewing a change to such a file:
 
 - `workflow/global-standards/WRITING_STYLE_GUIDE.md` and
   `workflow/global-standards/_CONTENT_HIERARCHY.md`, for Markdown
-- `workflow/global-standards/CODE_STYLE_GUIDE.md`, for source code
+- `workflow/global-standards/CODE_STYLE_GUIDE.md` and
+  `workflow/global-standards/_CODE_STRUCTURE.md`, for source code
 
 Files are written with Write and Edit, not in a shell (`sed -i`, `cat >`),
 so the hook sees every write.
