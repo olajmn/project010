@@ -150,8 +150,8 @@ def test_no_session(clock) -> None:
     for page in ("/", "/settings/details.html"):
         request = guarded(page, method="GET")
         assert request.status == 303
-        assert request.sent_headers["Location"] == "/login.html"
-    for public in ("/login.html", "/dist/demo/login.js", "/css/style.css"):
+        assert request.sent_headers["Location"] == "/demo/login.html"
+    for public in ("/demo/login.html", "/dist/demo/login.js", "/css/style.css"):
         assert g.guard(FakeRequest(public), "GET") is False
     assert guarded("/api/projects/1/map", b"{}").status == 401
 

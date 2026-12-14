@@ -13,7 +13,7 @@ The app at https://demo-one.fly.dev behind one shared password. Each login gets 
 | Login, sessions, blocked routes, limits | `app/backend/api/demo/` (`check.py`, `settings.py`) |
 | One data folder per visitor | `app/backend/storage/sandboxes.py` |
 | The chat via OpenRouter | `app/backend/model/openrouter.py`, switch in `client.py` |
-| Login page, Log out | `app/ui/login.html`, `app/ui/src/demo/` |
+| Login page, Log out | `app/ui/demo/login.html`, `app/ui/src/demo/` |
 | What every visitor starts with | `app/demo_seed/` |
 | Hosting | `app/Dockerfile`, `app/.dockerignore`, `app/fly.toml` |
 

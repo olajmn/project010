@@ -21,9 +21,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY server.py ./
 COPY backend ./backend
 COPY demo_seed ./demo_seed
-COPY ui/index.html ui/login.html ./ui/
+COPY ui/index.html ./ui/
 COPY ui/css ./ui/css
 COPY ui/settings ./ui/settings
+COPY ui/demo ./ui/demo
 COPY --from=ui /ui/dist ./ui/dist
 
 # The server only reads /app; sandboxes are written under /tmp.

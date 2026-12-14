@@ -17,8 +17,8 @@ def login(api, password="secret") -> int:
 def test_without_a_session(demo_api) -> None:
     assert demo_api.get("/api/projects") == (401, "Log in to continue.")
     status, _ = demo_api.get("/")
-    assert status == 303 and demo_api.headers["Location"] == "/login.html"
-    assert demo_api.get("/login.html")[0] == 200
+    assert status == 303 and demo_api.headers["Location"] == "/demo/login.html"
+    assert demo_api.get("/demo/login.html")[0] == 200
 
 
 def test_login(demo_api) -> None:

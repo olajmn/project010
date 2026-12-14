@@ -1,6 +1,6 @@
 # UI
 
-The app's pages in the browser: the workspace (`index.html`), Settings (`settings/*.html`) and the demo's login (`login.html`), written in TypeScript and built to `dist/` (`npm run build`).
+The app's pages in the browser: the workspace (`index.html`), Settings (`settings/*.html`) and the demo's login (`demo/login.html`), written in TypeScript and built to `dist/` (`npm run build`).
 
 ## What belongs here
 

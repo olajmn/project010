@@ -8,7 +8,7 @@
 export function fetch(input: string, init?: RequestInit): Promise<Response> {
   return globalThis.fetch(input, init).then((res) => {
     if (res.status === 401 && !input.startsWith("/api/login")) {
-      window.location.assign("/login.html");
+      window.location.assign("/demo/login.html");
     }
     return res;
   });

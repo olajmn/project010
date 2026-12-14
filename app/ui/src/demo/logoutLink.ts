@@ -9,6 +9,6 @@ export function wireLogoutLink(link: HTMLAnchorElement, demo: boolean): void {
     event.preventDefault();
     if (!demo) return;
     await logOut();
-    window.location.assign("/login.html");
+    window.location.assign("/demo/login.html");
   });
 }

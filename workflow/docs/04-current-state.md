@@ -36,7 +36,7 @@ default, and then nothing changes. On:
   demo the link is shown but does nothing), after
   30 minutes idle, or after 8 hours. A restart logs everyone out.
 - Without a session, `/api/*` answers 401 and pages redirect to
-  `ui/login.html`.
+  `ui/demo/login.html`.
 - Add folder and the folder chooser answer 403; bodies over 256 KB (chat
   8 KB) answer 413; the chat is limited per session, per IP, and per day
   (429); at most 50 sessions at once.
@@ -81,7 +81,7 @@ The parts in the principle's words (§ 1 Form), the layers and their rules are i
 | Archive (restore / delete; an archived account's projects listed under it, to send or delete; an account that holds projects is not deleted) | `project/record/lifecycle.py`, `project/accounts/` | `settings/archive/` |
 | Column widths: the sidebar keeps pixels, the chat a share of the window and lies over the map past the map's floor ([[ui]] § 1) | — | `shell/columnWidths.ts`, `shell/chatCurtain.ts`, `shell/collapseToRail.ts` |
 | Every HTTP route, one file per part of the hall | `api/app.py` (FastAPI), `api/routes/` | `api/` |
-| Demo mode: login, sessions, limits | `api/demo/` | `demo/`, `ui/login.html` |
+| Demo mode: login, sessions, limits | `api/demo/` | `demo/`, `ui/demo/login.html` |
 
 Backend paths are under `app/backend/`, UI paths under `app/ui/src/`.
 What more than one UI area uses (the popover box, project order,

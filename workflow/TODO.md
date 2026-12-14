@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 98 — The demo's setting kept together, and `app/`'s readme
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -234,21 +233,6 @@ waits until it is chosen.
     (`ui/src/demo/mapStartDepth.ts` already picks a depth), make
     drawing many nodes cheaper, or both.
 
-98. **The demo's setting kept together, and `app/`'s readme**
-    - Kind: Step
-    - Status: raised
-    - From: 90 (iv. a. to c.)
-
-    The demo's deployment (`Dockerfile`, `fly.toml`, `.dockerignore`)
-    sits loose in `app/` beside the parts; [[03-architecture]] § 1
-    names `app/server.py` as the setting, but not these. The pages are
-    split: `index.html` and `login.html` in `ui/`, four in
-    `ui/settings/`, and `login.html` serves the demo only, like
-    `src/demo/`. `app/README.md` says only how to run it. Done when the
-    demo's setting is kept together and named in § 1, `login.html` sits
-    with the demo or the reason it does not is written, and
-    `app/README.md` says what belongs in `app/` ([[05-decisions]] #96).
-
 ## Ideas (not decided)
 
 Not planned and not built. Moving one into the Queue is a deliberate
@@ -336,6 +320,20 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 98 — 2026-12-14 — The demo's setting kept together, and `app/`'s
+  readme. `Dockerfile`, `.dockerignore` and `fly.toml` stay at
+  `app/`'s root, since Docker and Fly.io read them from the root of the
+  build context; moving them could only be checked by a deploy of the
+  live demo. [[03-architecture]] § 1 names them with `server.py` as the
+  setting. `login.html` moved to `ui/demo/login.html` (address
+  `/demo/login.html`), with `LOGIN_PAGE`, the tests, `request.ts`,
+  `logoutLink.ts`, the Log out link, the `Dockerfile`'s `COPY`,
+  `ui/README.md`, [[demo]], [[04-current-state]] and P9 following.
+  `app/README.md` now says what belongs in `app/`, its rules and the
+  principle's words. Checked with `workflow.tools.project_check` (no
+  problems), 185 tests passed, `npm run build` clean; the review found
+  `pyproject.toml`'s pytest settings missing from the readme (added).
+  Not checked: the image build, until the next `fly deploy`.
 - 103 — 2026-12-14 — The folder dialog and the walk in the API. The
   dialog, the walk, its rules and its test moved from
   `project/tree/add_folder/` to `backend/api/folder/`, with its readme;
@@ -447,23 +445,6 @@ line; their history is in `docs/05-decisions.md` and git.
   `CHAT_PROVIDER`, which the code reads. Checked with
   `workflow.tools.project_check` (no problems) and `docs_lint.py`; 61
   API tests passed. The review found nothing beyond the moved comment.
-- 86 — 2026-12-14 — API reaches Storage only through the hall.
-  Accounts are a part of the hall, `project/accounts/` with its
-  readme: a new `accounts.py` (make, list, read, rename, archive,
-  restore, and `delete_account()`, which refuses while the account
-  holds projects and erases its log), and `account_log.py`,
-  `project_account.py` and its test moved there from `panes/create/`.
-  `api/app.py` § 7 calls it; `answers_to_browser.py` reads
-  `record["project_id"]`. `api/demo/check.py` keeps calling
-  `storage/sandboxes.py`, as the setting ([[05-decisions]] #98).
-  Beyond the plan: the seed also reads through the hall
-  (`get_latest_for_project()` and the rest of `resolver.py`), so it
-  calls Storage only for its folder and clock; `resolver.py` had the
-  functions already. [[03-architecture]] § 1 and § 3,
-  [[04-current-state]], and 91's and 93's text follow. Checked with
-  `workflow.tools.project_check` (no problems), 185 tests passed; the
-  review found a stale "Judgment" line in `project_account.py`
-  (removed), and the whole-project look nothing new.
 
 ## Parallel paths
 
@@ -476,7 +457,7 @@ when a path is deleted, rewired, or reclassified.
 | P5 | Event kind → word: Logs titles vs day tally | Deliberate, different grain | `project/timeline.py` `GROUPS` ("Map") vs `project/current_state/build_current_state.py` `_TALLY_WORDS` ("added", "removed", "imported"); a new event type goes in both, or it shows as Other / other |
 | P7 | Popover dismiss (close on outside click / Esc) | Shared helper exists, four copies left | `shared/openPopover.ts` `openPopover()` is used by the confirmation (`shared/confirmPopover.ts`), Send to (`settings/sendTo.ts`) and the account switcher (`panes/create/accounts/accountSwitcher.ts`). The node ⋯ menu (`panes/canvas/drawNodes.ts`), the saved-tree picker (`panes/canvas/savedTrees/insertTree.ts`), + Add (`panes/canvas/addMenu.ts`) and the chat / menu (`panes/chat/commands/menu.ts`) still close themselves with their own code; each differs a little (scroll inside the picker, the menu's toggle) |
 | P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `backend/model/client.py` `send_chat()` picks one by `CHAT_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
-| P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/ui/` (`index.html`, `login.html`, `settings/*.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
+| P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/ui/` (`index.html`, `settings/*.html`, `demo/login.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
 | P10 | Short id for display: Python vs TypeScript | Deliberate, one per side | `backend/identity/ids.py` `short_id()` (the `/id` command) and `ui/src/ids.ts` `shortId()` (the map, Settings) both drop the kind and keep 8 characters (`SHORT_LENGTH`); the page shows ids without asking the server. A change to the length or form goes in both |
 
 ## How an item moves

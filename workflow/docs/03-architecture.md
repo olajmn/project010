@@ -25,13 +25,13 @@ Not parts of the backend:
 
 - `backend/seed/` holds tools: `build.py` builds the demo's data through the hall, run by hand, and `replay_check.py` checks that each project's log replays to its tree ([[05-decisions]] #83). Both read and write through the hall, and call Storage only for the setting they run in: the folder (`use_folder()` in `storage/sandboxes.py`) and, for the build, the clock (`use()` in `storage/clock.py`, [[05-decisions]] #101).
 - `app/ui/` lies beyond the API portico, `data/` and `demo_seed/` beyond Storage, Ollama and OpenRouter beyond Model.
-- `app/server.py` starts the process and picks its host (localhost unless `HOST` is set): the setting, not a part.
+- The setting, not a part: `app/server.py` starts the process and picks its host (localhost unless `HOST` is set); `app/Dockerfile`, `app/.dockerignore` and `app/fly.toml` build and run the public demo ([[demo]]). The three stay at `app/`'s root because Docker and Fly.io read them from the root of the build context (`app/README.md`).
 
 The API reaches Storage only through the hall, except where it sets the demo's setting: `api/demo/check.py` points Storage at a visitor's sandbox ([[05-decisions]] #98). Likewise it reaches Model only through the hall, except where it reads the setting: `GET /api/model` shows the provider, model and temperature from `model/client.py` ([[05-decisions]] #99).
 
 What the model is sent is built in the hall (`project/chat/conversation.py`), and Model fits it to the context and sends it, so the hall imports Model and Model imports nothing of the hall ([[05-decisions]] #100).
 
-Where the code does not fit yet is `TODO.md` 98. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
 
 ## 2. The layers
 

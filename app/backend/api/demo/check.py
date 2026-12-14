@@ -60,7 +60,7 @@ class Handler(Protocol):
 
 
 COOKIE = "demo_session"
-LOGIN_PAGE = "/login.html"
+LOGIN_PAGE = "/demo/login.html"
 
 _CHAT = re.compile(r"^/api/projects/[^/]+/chat$")
 
