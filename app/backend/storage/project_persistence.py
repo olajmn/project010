@@ -23,8 +23,9 @@ from pathlib import Path
 
 from backend.identity import new_project_id
 from backend.storage import sandboxes
+from backend.storage.clock import now_utc
 from backend.storage.jsonl import append_jsonl, read_jsonl
-from backend.storage.paths import DATA_DIR, DEFAULT_USER_ID, now_utc
+from backend.storage.paths import DATA_DIR, DEFAULT_USER_ID
 
 PROJECTS_DIR = DATA_DIR / "projects"
 

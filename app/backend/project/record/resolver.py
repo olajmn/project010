@@ -30,7 +30,7 @@ from backend.storage.project_persistence import (
 
 def created_at_key(record: dict) -> datetime:
     """A record's `created_at` as a datetime, to sort by. Every record
-    holds UTC with its offset (paths.now_utc()). Public because
+    holds UTC with its offset (clock.now_utc()). Public because
     timeline.py and api/answers_to_browser.py sort by it."""
     return datetime.fromisoformat(record["created_at"])
 

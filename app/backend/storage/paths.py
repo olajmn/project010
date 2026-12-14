@@ -6,7 +6,6 @@ its own module (project_persistence / accounts_persistence). Paths and the
 stub operator id live here so neither module needs the other for them.
 """
 
-from datetime import UTC, datetime
 from pathlib import Path
 
 from backend.storage import sandboxes
@@ -28,10 +27,3 @@ def ensure_data_dir() -> None:
     """Create data/ (or the sandbox) if it doesn't exist yet. Safe to
     call repeatedly."""
     data_dir().mkdir(exist_ok=True)
-
-
-def now_utc() -> str:
-    """The current time as text, in UTC with its offset
-    ("2026-09-25T18:27:51.305+00:00"), so it means the same moment on any
-    machine."""
-    return datetime.now(UTC).isoformat(timespec="milliseconds")

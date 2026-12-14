@@ -18,12 +18,12 @@ Levels are relative to `app/backend/`, the nine; each file in a six is a three r
 | Project | `backend/project/` | six | the hall | the parts in § 3 |
 | Identity | `backend/identity/` | six | part of the hall; Storage uses it too, a relation across | `ids.py` |
 | API | `backend/api/` | six | portico to the browser | the routes, the answers, `demo/` |
-| Storage | `backend/storage/` | six | portico to `data/` | one file for each kind of record |
+| Storage | `backend/storage/` | six | portico to `data/` | one file for each kind of record, and the setting: `sandboxes.py` (the folder), `clock.py` (the time) |
 | Model | `backend/model/` | six | portico to the language model | `client.py`, the providers, `budget.py` |
 
 Not parts of the backend:
 
-- `backend/seed/` holds tools: `build.py` builds the demo's data through the hall, run by hand, and `replay_check.py` checks that each project's log replays to its tree ([[05-decisions]] #83). Both read and write through the hall, and call Storage only for the setting they run in: the folder (`use_folder()` in `storage/sandboxes.py`) and, for the build, the clock.
+- `backend/seed/` holds tools: `build.py` builds the demo's data through the hall, run by hand, and `replay_check.py` checks that each project's log replays to its tree ([[05-decisions]] #83). Both read and write through the hall, and call Storage only for the setting they run in: the folder (`use_folder()` in `storage/sandboxes.py`) and, for the build, the clock (`use()` in `storage/clock.py`, [[05-decisions]] #101).
 - `app/ui/` lies beyond the API portico, `data/` and `demo_seed/` beyond Storage, Ollama and OpenRouter beyond Model.
 - `app/server.py` starts the process and picks its host (localhost unless `HOST` is set): the setting, not a part.
 
@@ -31,7 +31,7 @@ The API reaches Storage only through the hall, except where it sets the demo's s
 
 What the model is sent is built in the hall (`project/chat/conversation.py`), and Model fits it to the context and sends it, so the hall imports Model and Model imports nothing of the hall ([[05-decisions]] #100).
 
-Where the code does not fit yet is `TODO.md` 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+Where the code does not fit yet is `TODO.md` 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
 
 ## 2. The layers
 

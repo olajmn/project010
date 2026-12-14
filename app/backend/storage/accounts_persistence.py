@@ -3,7 +3,7 @@ Accounts — data/accounts.json. An account's id comes from
 backend/identity/.
 
 Project current + events live in project_persistence.py. Shared roots
-(DATA_DIR, now_utc, …) live in paths.py.
+(DATA_DIR, …) live in paths.py, the time in clock.py.
 
 An account is a plain {id, text, created_at} record — no history of
 its own here; what it has had is its log (account_log_persistence.py).
@@ -29,12 +29,8 @@ from pathlib import Path
 
 from backend.identity import new_account_id
 from backend.storage import sandboxes
-from backend.storage.paths import (
-    DATA_DIR,
-    DEFAULT_USER_ID,
-    ensure_data_dir,
-    now_utc,
-)
+from backend.storage.clock import now_utc
+from backend.storage.paths import DATA_DIR, DEFAULT_USER_ID, ensure_data_dir
 
 ACCOUNTS_FILE = DATA_DIR / "accounts.json"
 

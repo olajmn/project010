@@ -11,48 +11,12 @@ at the end.
 
 One item at a time.
 
-93. **One clock**
-    - Kind: Step
-    - Status: agreed
-    - From: 90 (ii. c.)
-
-    `storage/paths.py` `now_utc()` is the clock for Storage and the hall
-    (`chat/reply.py`, `accounts/account_log.py`), while
-    `current_state/` calls `datetime.now()` itself, and
-    `seed/build.py` `_use_clock()` swaps `now_utc` in every module that
-    imported it. Done when one clock serves all of them and the seed
-    sets it in one place.
-
-    The clock is a setting, as the folder is, so it sits in Storage
-    beside it ([[05-decisions]] #101): Storage stamps its own times and
-    cannot import the hall, while the hall already imports Storage.
-    76 is not fixed here; its fix then touches one place.
-
-    i. `storage/clock.py`: `now()`, `now_utc()` (moved from
-       `paths.py`) and `use()`, a ContextVar as in
-       `sandboxes.use_folder()`.
-    ii. The callers read it: `project_persistence.py`,
-       `accounts_persistence.py`, `saved_trees_persistence.py`,
-       `chat/reply.py`, `accounts/account_log.py` call
-       `clock.now_utc()`; `build_current_state.py` calls `clock.now()`,
-       its `now=` kept for tests.
-    iii. `seed/build.py`: `_use_clock()` out, one `clock.use()`;
-       `Clock` gets `now()`; `seed/test_build.py` follows.
-    iv. Text: `paths.py`, `accounts_persistence.py`,
-       `record/resolver.py`, `seed/README.md`, [[03-architecture]] § 1
-       (93 out of the list), [[04-current-state]], [[05-decisions]]
-       #101.
-    v. Checks: `workflow.tools.project_check`, the full pytest run,
-       `docs_lint.py`.
-    vi. Review (`REVIEW.md`).
-
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 93 — One clock (active)
 - 96 — Shared UI pieces out of the panes
 - 99 — The routes split by the hall's parts
 - 95 — The folder dialog in the server process
@@ -382,6 +346,20 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 93 — 2026-12-14 — One clock. `storage/clock.py` holds `now()`,
+  `now_utc()` (out of `paths.py`) and `use()`, a ContextVar as with the
+  folder ([[05-decisions]] #101); the three Storage files that stamp
+  times, `chat/reply.py` and `accounts/account_log.py` read
+  `now_utc()` there, and `build_current_state.py` reads `clock.now()`
+  in place of `datetime.now()`. `seed/build.py` sets it with one
+  `use()` and its `_use_clock()` is gone; `test_build.py` checks the
+  real clock is back. Docstrings, `seed/README.md`,
+  [[03-architecture]] § 1, [[04-current-state]] follow. Checked with
+  `workflow.tools.project_check` (no problems), 185 tests passed,
+  `docs_lint.py`; the review found nothing to fix, and the
+  whole-project look found no outgrown first line beyond those in
+  § Ideas. 76 (the server's time zone) is left; its fix now touches
+  one place.
 - 100 — 2026-12-14 — What the model is sent moves into the hall.
   `conversation.py`, `chat_prompt.py` and `test_conversation.py` are in
   `project/chat/`, `budget.py` and its test in `model/`, and
@@ -494,18 +472,6 @@ line; their history is in `docs/05-decisions.md` and git.
   `workflow.tools.project_check` (no problems), 218 tests passed, `tsc`
   passed; the review found nothing. The whole-project look was not
   repeated: the step only removed code and moved one rule.
-- 90 — 2026-12-14 — A plan to bring the codebase into Stellata's
-  form. `backend/project/`, the rest of `app/backend/`, `app/ui/src/`
-  with its `css/`, and the rest of `app/` gone through a level deeper
-  with the method's three questions and `FORM.md` § 3; the findings
-  (written out in commit 9b5160e) became Queue 91 to 99,
-  86 and 88 widened, 66 taken into 89, and the order put in Priority.
-  A readme in each folder that holds more than one part, written with
-  the Step that tidies it ([[05-decisions]] #96, reopening #95);
-  `docs/03-architecture.md` § 1 names the items. Checked with
-  `workflow.tools.project_check` (no problems), 218 tests passed; the
-  whole-project look stands from 84, no code changed since but one
-  docstring. No code moved.
 ## Parallel paths
 
 Dual code is allowed; **unnamed** dual code is not. Update this table

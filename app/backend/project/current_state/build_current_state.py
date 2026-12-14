@@ -27,6 +27,7 @@ from datetime import date, datetime, timedelta
 from backend.project.changes.describe import describe_changes
 from backend.project.node import nodes_of
 from backend.project.timeline import to_event
+from backend.storage import clock
 
 # ============================================================
 # 1. Settings
@@ -65,7 +66,7 @@ def build_current_state(
     the last history line is used. `now` is only for tests."""
     if not history:
         return {"summary": [], "history": [], "earlier": 0}
-    now = now or datetime.now().astimezone()
+    now = now or clock.now().astimezone()
     latest = current if current is not None else history[-1]
     name = latest.get("name") or history[-1].get("name") or "untitled"
     events = [to_event(record, name) for record in history]
@@ -92,7 +93,7 @@ def changes_text(history: list[dict], now: datetime | None = None) -> str:
     prompt that would not fit even without past turns is reported
     (model/budget.py; workflow/TODO.md 63). Empty when there are none. Chat
     turns are left out: the model already gets them as the conversation."""
-    now = now or datetime.now().astimezone()
+    now = now or clock.now().astimezone()
     work = _work_events(history)
     if not work:
         return ""
@@ -109,7 +110,7 @@ def changes_on_day_text(
     """Every non-chat change on one local calendar day (`day` as
     YYYY-MM-DD, the `date` of a pulse row), newest first, for the chat's
     model when the user has selected that day."""
-    now = now or datetime.now().astimezone()
+    now = now or clock.now().astimezone()
     work = [
         e
         for e in _work_events(history)
@@ -132,7 +133,7 @@ def day_name(day: str, now: datetime | None = None) -> str:
     """ "27 Sep" for a YYYY-MM-DD day; the text itself when it is not one.
     Absolute on purpose: it is stored in the chat history, where "Today"
     would go stale."""
-    now = now or datetime.now().astimezone()
+    now = now or clock.now().astimezone()
     try:
         parsed = date.fromisoformat(day)
     except ValueError:

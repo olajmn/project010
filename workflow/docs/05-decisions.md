@@ -1220,6 +1220,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; two files and their imports move back.
 
+## 101. 2026-12-14 — One clock, in Storage
+
+**Decision:** Every saved time and every "Today" in text is read from `storage/clock.py`: `now()` and `now_utc()`. A tool sets it with `use()`, a ContextVar as with the folder in `storage/sandboxes.py`; the seed build sets it to the story's time in one call, and the server never sets it. `current_state/` reads it in place of `datetime.now()`, and the build no longer swaps `now_utc` in every module that imported it. `TODO.md` 93.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** a clock in the hall (Storage stamps `created_at` and `saved_at` itself and cannot import the hall); the hall passing every time down to Storage (each save would take one more argument, for a setting); keeping the swap in the build (it reached into every module, and missed `current_state/`).
+
+**Why this choice:** The time is the setting the hall runs in, as the folder is, not something the hall does. The center names no setting (`global-standards/FORM.md` § 3, The front), so the clock sits beside the folder in Storage, which the hall already imports, and is set from outside as the folder is (#98).
+
+**Reversible?** Yes; one file, and the callers' imports.
+
 ## See also
 
 - [[03-architecture]]

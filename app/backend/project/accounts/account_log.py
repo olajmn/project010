@@ -19,7 +19,8 @@ from backend.storage.account_log_persistence import (
     append_account_event,
     load_account_events,
 )
-from backend.storage.paths import DEFAULT_USER_ID, now_utc
+from backend.storage.clock import now_utc
+from backend.storage.paths import DEFAULT_USER_ID
 
 # ============================================================
 # 1. Writing

@@ -3,11 +3,11 @@ edits, each project's log replays to its tree, and dates shift by
 whole weeks."""
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 
 from backend.seed.build import WRITTEN_FOR, build
 from backend.seed.story import PROJECTS
-from backend.storage import paths
+from backend.storage import clock
 
 
 def test_the_story_builds_and_replays(tmp_path) -> None:
@@ -19,7 +19,8 @@ def test_the_story_builds_and_replays(tmp_path) -> None:
         for d in (out / "projects").iterdir()
     }
     assert names == {name for name, _ in PROJECTS}
-    assert paths.now_utc.__module__ == "backend.storage.paths"
+    # The real clock is back: the story's times are weeks in the past.
+    assert datetime.now(UTC) - clock.now() < timedelta(minutes=1)
 
 
 def test_dates_move_by_whole_weeks(tmp_path) -> None:

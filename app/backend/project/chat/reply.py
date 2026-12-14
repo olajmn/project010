@@ -22,7 +22,7 @@ from backend.project.current_state.build_current_state import (
 )
 from backend.project.node import find_node, nodes_of
 from backend.project.record.resolver import get_history_for_project
-from backend.storage.paths import now_utc
+from backend.storage.clock import now_utc
 from backend.storage.project_persistence import save_project
 
 

@@ -110,6 +110,10 @@ Everything lives in `app/data/` as plain JSON:
   last Friday, with its chat turns where they belong. Run from `app/`:
   `python -m backend.seed.build <new folder>`; dates shift by whole
   weeks to the day it runs, ids are new each time ([[05-decisions]] #83).
+- Every saved time and every "Today" in text is read from one clock,
+  `backend/storage/clock.py`; the build sets it to the story's time with
+  its `use()` ([[05-decisions]] #101). Times are saved in UTC; text made
+  on the server uses the server's time zone (`TODO.md` 76).
 - `app/data/` is a copy of that build since 2026-10-24; the data before
   it is archived outside the repository. Every log line of a map edit
   has its `change` record, and replaying a project's log from empty

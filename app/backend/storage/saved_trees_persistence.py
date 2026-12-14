@@ -20,7 +20,8 @@ import json
 from pathlib import Path
 
 from backend.storage import sandboxes
-from backend.storage.paths import DATA_DIR, ensure_data_dir, now_utc
+from backend.storage.clock import now_utc
+from backend.storage.paths import DATA_DIR, ensure_data_dir
 
 SAVED_TREES_FILE = DATA_DIR / "saved_trees.json"
 

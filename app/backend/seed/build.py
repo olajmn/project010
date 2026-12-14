@@ -6,8 +6,8 @@ it would in use, and the log replays to each tree (replay_check.py).
 
 Everything else goes through the hall too. As a tool, it touches
 Storage itself only for the setting it runs in: the folder storage
-writes to (sandboxes.use_folder()) and the clock its saves read
-(paths.now_utc).
+writes to (sandboxes.use_folder()) and the clock every reader reads
+(use() in storage/clock.py).
 
 Dates move forward by whole weeks so the story ends on the last working
 day before today; rerun it when they grow old. Ids are new on every run.
@@ -27,7 +27,6 @@ Run from app/, into a folder that does not exist yet:
 #      - _do()
 #
 #  3. Helpers
-#      - _use_clock()
 #      - _node_id()
 #
 #  4. Entry point
@@ -38,7 +37,6 @@ import re
 import shutil
 import sys
 import tempfile
-from collections.abc import Callable
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -58,7 +56,8 @@ from backend.project.tree.edit_map import (
 )
 from backend.seed import story
 from backend.seed.replay_check import mismatch
-from backend.storage import paths, sandboxes
+from backend.storage import sandboxes
+from backend.storage.clock import use as use_clock
 
 # ============================================================
 # 1. Time
@@ -74,8 +73,8 @@ _DATE_IN_TEXT = re.compile(r"\{date:(\d{4}-\d{2}-\d{2})\}")
 
 
 class Clock:
-    """The time every save reads (in place of paths.now_utc while a
-    build runs), moved forward by the story."""
+    """The time every reader reads while a build runs (use_clock()),
+    moved forward by the story."""
 
     def __init__(self, shift: timedelta) -> None:
         self.shift = shift
@@ -90,8 +89,8 @@ class Clock:
             raise ValueError(f"{day} {clock}: earlier than the action before it")
         self.moment = local.astimezone(UTC)
 
-    def now_utc(self) -> str:
-        return self.moment.isoformat(timespec="milliseconds")
+    def now(self) -> datetime:
+        return self.moment
 
     def at(self, moment: datetime) -> str:
         return moment.isoformat(timespec="milliseconds")
@@ -107,7 +106,7 @@ def build(out: Path, today: date) -> None:
     if out.exists():
         raise SystemExit(f"{out} already exists; build into a new folder")
     clock = Clock(timedelta(weeks=(today - WRITTEN_FOR).days // 7))
-    restore_clock = _use_clock(clock)
+    use_clock(clock.now)
 
     # Storage writes into the temporary folder until it is moved to `out`.
     folder = Path(tempfile.mkdtemp(prefix="project010-seed-"))
@@ -124,7 +123,7 @@ def build(out: Path, today: date) -> None:
     finally:
         sandboxes.use_folder(None)
         shutil.rmtree(folder, ignore_errors=True)
-        restore_clock()
+        use_clock(None)
 
 
 def _run_project(name: str, days: list, account_id: str, clock: Clock) -> str:
@@ -197,23 +196,6 @@ def _do(action: dict, latest: dict, clock: Clock) -> None:
 # ============================================================
 # 3. Helpers
 # ============================================================
-
-
-def _use_clock(clock: Clock) -> Callable[[], None]:
-    """Point every module that imported paths.now_utc at the clock;
-    returns what puts the real one back."""
-    real = paths.now_utc
-    patched = [
-        m for m in list(sys.modules.values()) if getattr(m, "now_utc", None) is real
-    ]
-    for module in patched:
-        module.now_utc = clock.now_utc  # type: ignore[attr-defined]
-
-    def restore() -> None:
-        for module in patched:
-            module.now_utc = real  # type: ignore[attr-defined]
-
-    return restore
 
 
 def _node_id(latest: dict, path: str) -> str:
