@@ -28,4 +28,14 @@ What it needs: the API (`app/backend/api/`), reached only through `src/api/`. Wh
 
 ## In the principle's words
 
-`app/ui/` lies beyond the API portico (`workflow/docs/03-architecture.md` § 1): not a part of the backend, but what the API's way in faces. Relative to itself it is a nine: it holds the areas above as sixes, and each area holds its files as threes. `panes/` is a six of sixes, holding the three columns. `api/` is a six, holding one three per route file. `index.ts`, `dataShapes.ts` and `ids.ts` are threes it holds directly, which the Nine test does not allow; they stay. `css/` is not a second part: it is the look of the same areas, in a mirror of `src/`.
+`app/ui/` lies beyond the API portico (`workflow/docs/03-architecture.md` § 1): not a part of the backend, but what the API's way in faces. Seen from itself:
+
+- **The hall** is `src/panes/`, wired by `index.ts`: one project shown as its map and its chat, for the user to read and change. Settings and the demo's login serve it: they choose which accounts and projects there are, and who may see them.
+- **The porticos** are two, each facing one thing outside: `src/api/` faces the server, and `src/user/` the browser's storage. The browser's storage is still also reached directly, for what the screen remembers (column widths, open panels, the map's view): from `shell/columnWidths.ts`, `shell/collapseToRail.ts`, `panes/chat/currentState/`, `panes/canvas/zoomAndPan/frameControls.ts` and `demo/login.ts`.
+- **The front:** none. The hall names no setting; the demo's parts are in `src/demo/`.
+
+- **Word:** a nine
+- **Relative to:** `app/ui/` itself
+- **Test:** it names its sixes, never a three directly (Nine)
+- **Held by:** `app/`
+- **Holds:** the areas above as sixes, each holding its files as threes. `panes/` is a six of sixes, holding the three columns; `api/` is a six, holding one three per route file. `index.ts`, `dataShapes.ts` and `ids.ts` are threes it holds directly, which the Nine test does not allow; they stay. `css/` is not a second part: it is the look of the same areas, in a mirror of `src/`.

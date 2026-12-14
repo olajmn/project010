@@ -36,9 +36,8 @@ import {
   settingsListRow,
   settingsRow,
   settingsSection,
-  madeAndChanged,
-  shortDate,
 } from "../rows.js";
+import { madeAndChanged, shortDate } from "../formatting.js";
 
 // 1. Helpers
 

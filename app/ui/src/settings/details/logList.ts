@@ -7,7 +7,8 @@
 //  2. logDaySections()
 
 import type { LogEntry } from "../../dataShapes.js";
-import { settingsGroup, settingsRow, settingsSection, shortDate } from "../rows.js";
+import { settingsGroup, settingsRow, settingsSection } from "../rows.js";
+import { shortDate } from "../formatting.js";
 
 // 1. Day labels
 

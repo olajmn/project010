@@ -1,0 +1,24 @@
+# Shared
+
+What more than one area uses, and none owns.
+
+## What belongs here
+
+- The popover box, a small box next to what it is about: `placePopover.ts` places it, `openPopover.ts` opens it, `confirmPopover.ts` asks "are you sure?" with it.
+- `projectOrder.ts`: an account's projects in order, and a project's short id for the map.
+- `defaultNames.ts`: how a default name ("New project N") is shown.
+
+What it needs: `ids.ts` and `dataShapes.ts`. What it gives: the above, to the areas.
+
+## Rules
+
+- It imports no area.
+- A file comes here when a second area needs it, not before.
+
+## In the principle's words
+
+- **Word:** a six; no role word fits: it serves the hall
+- **Relative to:** `app/ui/`
+- **Test:** the files it holds are made and checked without it (Six)
+- **Held by:** `app/ui/`
+- **Holds:** its files, as threes; the popover box is one part in three files

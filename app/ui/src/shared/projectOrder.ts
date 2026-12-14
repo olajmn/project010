@@ -1,4 +1,4 @@
-// Project order helpers under an account.
+// An account's projects in order, and a project's short id for the map.
 // project_id is the wire identity; the map chrome shows its short form.
 
 // Contents

@@ -33,9 +33,8 @@ import {
   settingsHint,
   settingsRow,
   settingsSection,
-  projectState,
-  shortDate,
 } from "../rows.js";
+import { projectState, shortDate } from "../formatting.js";
 
 // 1. Entry
 

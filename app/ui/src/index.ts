@@ -1,4 +1,4 @@
-// Project workspace — Notion-ish shell over Project records.
+// The workspace: starts it, and wires its three panes to the data.
 // Left (sidebar): account switcher, the active account's projects + create.
 // Center: open project map. Close lives in the map's own top bar.
 // Right: conversation for that project. Wire: project_id / /api/projects.

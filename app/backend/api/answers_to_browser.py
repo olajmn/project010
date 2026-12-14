@@ -25,7 +25,7 @@ from backend.project.record.resolver import (
 )
 
 # ============================================================
-# 1. Project, project list, user
+# 1. Project, project list, account
 # ============================================================
 
 

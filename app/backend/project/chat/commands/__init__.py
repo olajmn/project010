@@ -1,11 +1,4 @@
-"""Chat slash-commands.
-
-Route `/name` → a runner. What the model is sent is built in
-`chat/conversation.py`; this folder only decides which command ran and returns a CommandResult.
-Call sites (reply.py) save the turn and attach About-focus.
-
-Add a command: one module + one entry in `_COMMANDS` below.
-"""
+"""The chat's slash commands: finds the command a message names and runs it (README.md)."""
 
 from collections.abc import Callable
 

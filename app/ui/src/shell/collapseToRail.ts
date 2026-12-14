@@ -1,6 +1,5 @@
-// Column resize with TradingView-style snap to a collapsed width (the
-// chat collapses to 0 and is reopened from its show / hide button).
-// Used for chat now; same helper can drive the projects sidebar later.
+// Column resize that snaps a column shut when dragged past its minimum
+// (the chat collapses to 0 and is reopened from its show / hide button).
 // Hard min while open; edge-trigger collapse/expand so one drag can go both ways.
 
 // Contents

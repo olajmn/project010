@@ -1,4 +1,4 @@
-// Projects shell column widths — sidebar | map | chat.
+// The widths of the workspace's three columns, sidebar | map | chat, and their resize handles.
 //
 // Contents
 //  1. Three-column rules (edit here)

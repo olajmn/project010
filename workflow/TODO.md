@@ -55,10 +55,8 @@ waits until it is chosen.
        the badge staying put through a rename or a Send…, and telling
        two same-named things apart; the full id on hover or copy; one
        sentence saying every thing keeps its id for good.
-    4. **`settings/rows.ts` has two jobs.** Its first line says rows;
-       its § 2 formats dates and a project's state (`shortDate()`,
-       `madeAndChanged()`, `projectState()`). Whichever answer 1 to 3
-       get, § 2 moves to its own file or the first line names it.
+    4. Done (104 ii e): `settings/rows.ts` § 2, the dates and a
+       project's state, is now `settings/formatting.ts`.
 
 101. **The panes wired together in `index.ts`**
     - Kind: Step
@@ -84,6 +82,28 @@ waits until it is chosen.
     `accounts/projectList.ts`). Done when the sidebar lists only the
     active account's projects, or the reason it does not is written
     down.
+
+105. **The browser's storage reached only through `user/`**
+    - Kind: Step
+    - Status: raised
+    - From: 104
+
+    `ui/src/user/` is the UI's way in to the browser's storage
+    (`app/ui/README.md`), but five places outside it use the storage
+    directly, for what the screen remembers: `shell/columnWidths.ts`,
+    `shell/collapseToRail.ts`, `panes/chat/currentState/`,
+    `panes/canvas/zoomAndPan/frameControls.ts` and `demo/login.ts`.
+    Done when only `user/` uses the browser's storage.
+
+106. **The map does not import `demo/`**
+    - Kind: Step
+    - Status: raised
+    - From: 104
+
+    `panes/canvas/zoomAndPan/frameControls.ts` imports
+    `demo/mapStartDepth.ts`, so the hall names the setting it stands in
+    (The front). Done when `index.ts` passes the start depth in, or
+    another way is chosen and written down.
 
 ### Backend and code
 
@@ -299,23 +319,11 @@ choice.
   examples out of the imported files, and remove what is said twice
   (`COLLABORATION.md` vs `AI_COLLABORATION_GUIDE.md`). A rule that is
   not loaded is not followed, so what must always hold stays imported.
-- **First lines that have outgrown their files** — found by 88's
-  whole-project look, in no item yet: `model/client.py` says "every
-  local-model call" but also picks OpenRouter (P8);
-  `ui/src/settings/rows.ts` has a § 2 Formatting (`shortDate()`,
-  `madeAndChanged()`, `projectState()`) beside the rows, likely for 80;
+- **First lines that have outgrown their files** — found by 88's and
+  91's whole-project looks; the rest were fixed by 98, 99 and 104:
   `project/node/tree_as_text.py` holds the lookups `find_path()` and
-  `find_node()`, not taken by 91; `ui/src/user/activeAccount.ts` also
-  keeps the last project opened per account. From 91's whole-project
-  look: `api/answers_to_browser.py` says "a simulated user" but also
-  shapes accounts and saved trees, and its Contents says "account"
-  where its section says "user"; `ui/src/api.ts` says the routes are
-  those "server.py exposes", but they are in `api/app.py` (likely for
-  99).
-- **Readmes one level further down in the hall** — `chat/commands/`
-  holds more than one part, so [[05-decisions]] #96 asks for a readme;
-  91 left it to the readme of `chat/`. (`tree/add_folder/` left the hall
-  with 103.)
+  `find_node()`, not taken by 91; `api/answers_to_browser.py` says "a
+  simulated user" but also shapes accounts and saved trees.
 
 ## Done
 
@@ -324,6 +332,24 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 104 — 2026-12-14 — The whole codebase through the principle. Every
+  folder in `app/` asked the method's three questions; which folders
+  get a readme, and its form, settled as [[05-decisions]] #103.
+  Readmes added in `backend/`, `api/`, `api/routes/`, `api/demo/`,
+  `storage/`, `model/`, `project/chat/commands/` and twelve folders
+  under `ui/src/`, with the `__init__.py` docstrings cut to one line;
+  `app/ui/README.md` names the UI's hall (`src/panes/`) and its ways in
+  (`src/api/`, `src/user/`); [[03-architecture]] § 1 covers `app/ui/`
+  as it covers the backend and lists every readme. First lines fixed in
+  `index.ts`, `collapseToRail.ts`, `columnWidths.ts`, `projectOrder.ts`
+  and `model/client.py`; 80.4 done (`settings/formatting.ts`).
+  `record/resolver.py` and `project/timeline.py` judged two roles, not
+  one twice. Checked with `workflow.tools.project_check` (no problems),
+  185 tests passed, `tsc --noEmit` clean; the reviews found ten small
+  text faults (fixed). Not checked in the running app: Settings' dates
+  and states after the move. Raised: 105 (the browser's storage
+  reached outside `user/`) and 106 (the map imports `demo/`); 101 stays
+  its own item.
 - 98 — 2026-12-14 — The demo's setting kept together, and `app/`'s
   readme. `Dockerfile`, `.dockerignore` and `fly.toml` stay at
   `app/`'s root, since Docker and Fly.io read them from the root of the
@@ -443,15 +469,6 @@ line; their history is in `docs/05-decisions.md` and git.
   `lifecycle.py` and `chat_thread.py` (fixed); readmes for
   `tree/add_folder/` and `chat/commands/`, and two outgrown first
   lines, went to Ideas.
-- 87 — 2026-12-14 — API reads Model's settings directly. Settled as
-  a decision, not moved: `GET /api/model` reads the setting from
-  `model/client.py` ([[05-decisions]] #99), named in
-  [[03-architecture]] § 1. The comment naming #99 sits in `get_model()`
-  in `api/app.py`, not at the import as planned: ruff splits the
-  import block around a comment. Parallel paths P8 now names
-  `CHAT_PROVIDER`, which the code reads. Checked with
-  `workflow.tools.project_check` (no problems) and `docs_lint.py`; 61
-  API tests passed. The review found nothing beyond the moved comment.
 
 ## Parallel paths
 

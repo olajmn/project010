@@ -27,10 +27,8 @@ import {
   settingsHint,
   settingsListRow,
   settingsSection,
-  madeAndChanged,
-  projectState,
-  shortDate,
 } from "../rows.js";
+import { madeAndChanged, projectState, shortDate } from "../formatting.js";
 import { sendAction } from "../sendTo.js";
 
 // 1. Rows

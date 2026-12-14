@@ -1244,6 +1244,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; three files and a test move back, and `import_map_folder()` takes a path again.
 
+## 103. 2026-12-14 — Which folders get a readme, and how long it is
+
+**Decision:** A folder gets a readme when it holds more than one part (`global-standards/FORM.md` § 2), counted in parts, not files: a folder that is one part split into several files, such as `ui/src/panes/canvas/zoomAndPan/`, gets none. The readme is short: first what belongs in the folder and its rules, in plain words, then the principle's five fields, **Word**, **Relative to**, **Test**, **Held by** and **Holds**. A longer readme is written only for behaviour the code does not show. [[03-architecture]] § 1 lists every readme, so which ones should exist can be checked. `FORM.md` is not changed. `TODO.md` 104.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** a readme in every folder with more than one file (about fifteen more in `ui/src/` alone, most repeating `ui/README.md`); one readme for all of `ui/src/` (against `FORM.md` § 2); `project010-rust-core`'s `FORM.md`, whose role folders each have a card of the five fields (an older, rewritten version of the file: it differs from the `wf-workflow` template this project's copy matches, and would break the references to `FORM.md` § 2 and § 3).
+
+**Why this choice:** It follows the readmes of `project010-rust-core`, a short card for each folder that holds parts and a long readme only where the code does not show the behaviour, within this project's own `FORM.md` § 2. Counting parts, not files, keeps a readme where a reader needs to know what goes where, and none where a first line already says it.
+
+**Reversible?** Yes; readmes are added or removed, and the list in [[03-architecture]] § 1 follows.
+
 ## See also
 
 - [[03-architecture]]

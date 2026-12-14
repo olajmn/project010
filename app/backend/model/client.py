@@ -1,10 +1,12 @@
 """
-The one boundary every local-model call passes through: a whole chat in,
-raw text out. Callers interpret that text; this module does not.
+The one boundary every model call passes through, local or hosted: a
+whole chat in, raw text out. Callers interpret that text; this module does
+not.
 
-MODEL is the only place the concrete model is named, so a swap is a
-one-line change here (see workflow/docs/05-decisions.md). TEMPERATURE is likewise
-set once here for every call — not per call site.
+MODEL and OPENROUTER_MODEL are the only places the concrete model is
+named, so a swap is a one-line change here (see
+workflow/docs/05-decisions.md). TEMPERATURE is likewise set once here for
+every call — not per call site.
 
 think=False is unconditional, not a qwen-specific branch. Some
 models expose a separate thinking channel; left on, it has taken 3+

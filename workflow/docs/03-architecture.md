@@ -31,7 +31,34 @@ The API reaches Storage only through the hall, except where it sets the demo's s
 
 What the model is sent is built in the hall (`project/chat/conversation.py`), and Model fits it to the context and sends it, so the hall imports Model and Model imports nothing of the hall ([[05-decisions]] #100).
 
-A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+The UI, `app/ui/`, is a thing of its own beyond the API portico, asked the same questions (`app/ui/README.md`):
+
+- **The hall** is `ui/src/panes/`, wired by `ui/src/index.ts`: one project shown as its map and its chat, for the user to read and change.
+- **The porticos** are `ui/src/api/`, facing the server, and `ui/src/user/`, facing the browser's storage. Five places outside `user/` still reach the browser's storage directly (`TODO.md` 105).
+- **The front:** the hall names no setting; the demo's parts are in `ui/src/demo/`, except that `panes/canvas/zoomAndPan/frameControls.ts` imports `demo/mapStartDepth.ts` (`TODO.md` 106).
+
+Levels are relative to `app/ui/`, the nine. `index.ts`, `dataShapes.ts` and `ids.ts` are threes it holds directly, which the Nine test does not allow; they stay. `ui/css/` is the look of the same areas, in a mirror of `src/` ([[ui]] § 4), not a part of its own.
+
+| Part | Folder | Word | Role | Holds |
+|---|---|---|---|---|
+| UI | `app/ui/` | nine | the whole | the sixes below |
+| Panes | `ui/src/panes/` | six | the hall | `create/` (the sidebar), `canvas/` (the map), `chat/` (the chat) |
+| API calls | `ui/src/api/` | six | portico to the server | one file per route file, and `request.ts` |
+| User | `ui/src/user/` | six | portico to the browser's storage | the active account, the theme |
+| Settings | `ui/src/settings/` | six | serves the hall: which accounts and projects it shows | one folder per tab, the rows, Send… |
+| Shell | `ui/src/shell/` | six | serves the hall: the frame around the columns | widths, the chat curtain, tips, the busy button |
+| Shared | `ui/src/shared/` | six | serves the hall: what more than one area uses | the popover box, project order, default names |
+| Demo | `ui/src/demo/` | six | the setting, not a part of the hall | login, Log out, the map's start depth |
+
+### Readmes
+
+A folder that holds more than one part has a readme, counted in parts, not files ([[05-decisions]] #103). These exist:
+
+- `app/README.md`
+- `app/backend/README.md`
+- In `app/backend/`: `api/`, `api/demo/`, `api/folder/`, `api/routes/`, `identity/`, `model/`, `project/`, `project/accounts/`, `project/changes/`, `project/chat/`, `project/chat/commands/`, `project/node/`, `project/record/`, `project/tree/`, `seed/`, `storage/`
+- `app/ui/README.md`
+- In `app/ui/src/`: `api/`, `demo/`, `panes/`, `panes/canvas/`, `panes/canvas/savedTrees/`, `panes/chat/`, `panes/create/`, `panes/create/accounts/`, `settings/`, `shared/`, `shell/`, `user/`
 
 ## 2. The layers
 
