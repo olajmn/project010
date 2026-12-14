@@ -96,6 +96,7 @@ def create() -> str:
 
 
 def remove(sandbox_id: str | None) -> None:
+    """Delete a visitor's sandbox; an id that is missing or not one is ignored."""
     if sandbox_id and _ID.match(sandbox_id):
         shutil.rmtree(ROOT / sandbox_id, ignore_errors=True)
 

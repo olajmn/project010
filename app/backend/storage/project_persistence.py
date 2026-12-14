@@ -62,10 +62,12 @@ def project_dir(project_id: str) -> Path:
 
 
 def current_path(project_id: str) -> Path:
+    """The project now: its name, account and nodes."""
     return project_dir(project_id) / "current.json"
 
 
 def events_path(project_id: str) -> Path:
+    """The project's log, one saved line per change or chat turn."""
     return project_dir(project_id) / "events.jsonl"
 
 
@@ -172,8 +174,8 @@ def save_project(
     map (`nodes`, the top-level nodes with everything under them). The
     events tape stores event/feedback/times, not a copy of the map.
 
-    `map_focus` / `focus_step_id` mark this chat turn as about a selected
-    node (About frames + model history); `focus_step_id` alone marks a
+    `map_focus` / `focus_node_id` mark this chat turn as about a selected
+    node (About frames + model history); `focus_node_id` alone marks a
     map edit on one node (a rename), for that node's chat. They are not
     inherited from the previous current — pass them only when this save
     is focused.

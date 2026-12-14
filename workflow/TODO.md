@@ -64,9 +64,11 @@ One item at a time.
           `count_nodes()` and `_map_depth()`, and `_without_chat()`
           leaves chat lines out in one place (B25). pytest, type check
           and `project_check` pass.
-       f. Backend comments and docstrings that no longer match: B1, B2,
+       f. Done: backend comments and docstrings match the code (B1, B2,
           B8, B9, B11, B12, B13, B26, B38, and B15's line on
-          `timeline.py`.
+          `timeline.py`). "About frame" is kept, since the thread still
+          draws one (`showOnlyThis.ts`); "About-focus" now says it.
+          Comments only; pytest, Ruff, mypy and `project_check` pass.
        g. Backend first lines and Contents blocks: B4, B5, B15, B17's
           first lines, B19, B23, B30, B33, B34.
        h. Storage done twice: B3, B6, B7, B15's aliases, B16.

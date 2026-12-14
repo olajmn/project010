@@ -78,7 +78,7 @@ def add_saved_tree(
     source: dict | None = None,
 ) -> dict:
     """Store one structure and return its record. `source` records
-    where it was saved from ({project_id, step_id}); nothing links
+    where it was saved from ({project_id, node_id}); nothing links
     back to it."""
     data = _load()
     data["id_hi"] += 1
@@ -101,6 +101,7 @@ def load_saved_trees() -> list[dict]:
 
 
 def get_saved_tree(tree_id: str) -> dict | None:
+    """One saved structure by id, of any account; None when there is none."""
     return next((t for t in load_saved_trees() if t["id"] == tree_id), None)
 
 

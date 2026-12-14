@@ -1,9 +1,9 @@
 """
 Shared on-disk roots for storage.
 
-Project records and accounts both live under DATA_DIR; each has
-its own module (project_persistence / accounts_persistence). Paths and the
-stub operator id live here so neither module needs the other for them.
+Projects, accounts, each account's log and the saved trees all live
+under DATA_DIR, each read and written by its own module. Paths and the
+stub operator id live here so none of them needs another for them.
 """
 
 from pathlib import Path

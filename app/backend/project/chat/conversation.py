@@ -47,7 +47,7 @@ def build_messages(
     `focus_day` (YYYY-MM-DD) is a selected day of changes; that day's
     changes are read from `history`.
 
-    Only `focus_step_id` decides the selected part, and only when the
+    Only `focus_node_id` decides the selected part, and only when the
     part is in the tree now. `about_removed` is the one exception: the
     message was sent from a removed part's own conversation, so that
     part, named by `map_focus`, stays the subject, marked as removed."""

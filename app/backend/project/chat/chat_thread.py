@@ -25,7 +25,7 @@ def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]
     user line (the note) and one agent line (the reply).
 
     When a turn was map-focused (Talk about this / Looking at), both
-    lines carry `focus: "<node label>"` (and `focus_step_id` when known)
+    lines carry `focus: "<node label>"` (and `focus_node_id` when known)
     so the UI can frame that stretch, show where it ends, and re-select
     the node from the frame. A turn about a day of changes carries
     `focus_day` (YYYY-MM-DD) instead.
@@ -35,7 +35,7 @@ def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]
     since 2026-09-25), else `created_at`.
 
     A rename of a node that has chat turns becomes one `role: "note"`
-    line with that node's `focus_step_id` and its new label as `focus`.
+    line with that node's `focus_node_id` and its new label as `focus`.
 
     With `tree` (the tree now), both lines of a turn about a node that
     is no longer in it carry `removed: True`, and a turn about a node

@@ -52,7 +52,7 @@ def reply(
     commanded = try_command(latest, note, focus_node_id=focus_node_id)
     if commanded is not None:
         text = commanded.reply
-        # /select (or path /add with UI focus) frames About-focus.
+        # /select (or path /add with UI focus) sets the About frame.
         stamp_label = commanded.select_label or map_focus
         stamp_id = commanded.select_id or focus_node_id
         base = commanded.record if commanded.record is not None else latest

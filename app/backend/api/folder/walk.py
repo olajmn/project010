@@ -1,4 +1,4 @@
-"""Walk one folder into a tree of entities.
+"""Walk one folder into a forest of nodes.
 
 Each folder and each file is one node: label is the name, path is the
 absolute path, children are what that folder contains. The chosen

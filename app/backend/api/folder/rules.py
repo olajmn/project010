@@ -1,6 +1,6 @@
 """Add folder — what a walk of one folder is allowed to see.
 
-Not a prompt, and not Read map. No model call. `walk.py` applies
+Not a prompt. No model call. `walk.py` applies
 these and does nothing else: it does not read file contents, and it
 does not follow symlinks. There is no depth cap.
 """

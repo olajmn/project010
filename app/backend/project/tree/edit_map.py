@@ -90,7 +90,7 @@ def import_map_outline(
     event: str = "pasted",
 ) -> dict:
     """
-    Parse a pasted outline/ASCII tree (parse_outline.py — markdown
+    Parse a pasted outline/ASCII tree (text_to_tree.py — markdown
     bullets, numbered lists, this app's own box-drawing export, or
     plain lines) and append the whole result as new nodes — no model
     call, same append-not-replace shape as add_map_node().
@@ -98,15 +98,16 @@ def import_map_outline(
     parent_id is set but not found.
 
     `unwrap` (default True) matches parse_outline()'s own parameter -
-    the caller should offer this as a user choice (see server.py's
-    preview route) rather than always accepting the default guess.
+    the caller should offer this as a user choice (see
+    post_outline_preview() in api/routes/tree.py) rather than always
+    accepting the default guess.
 
     Exactly one of `text` or `forest` is used: `text` is parsed fresh
     (the chat-Send path, which has no preview to edit first);
     `forest` is an already-built {"label", "children"} tree the caller
     supplies directly - ui/'s preview builds one of these by toggling
-    individual nodes in/out (see outlinePreviewWithToggleableRoot() /
-    applyExclusions() in projects.ts), so what gets imported matches
+    individual nodes in/out (see applyExclusions() in
+    ui/src/panes/canvas/pasteForm.ts), so what gets imported matches
     exactly what the user saw and chose, not a fresh, unedited
     re-parse of the raw text. `unwrap`/`parse_outline()` do not apply
     to a supplied `forest` - it's already the user's final shape.
@@ -196,7 +197,7 @@ def remove_map_node(latest: dict, node_id: str) -> dict:
 
 def move_map_node(latest: dict, node_id: str, direction: str) -> dict:
     """
-    Move `step_id` one place up or down among its siblings (`direction`
+    Move `node_id` one place up or down among its siblings (`direction`
     is "up" or "down"). Same parent, same id, same children - only the
     order changes. No model call. Raises if the node is missing or
     already first/last.
@@ -233,13 +234,13 @@ def move_map_node(latest: dict, node_id: str, direction: str) -> dict:
 
 def rename_map_node(latest: dict, node_id: str, label: str) -> dict:
     """
-    Give `step_id` a new label. Its id, place, and children stay, so
+    Give `node_id` a new label. Its id, place, and children stay, so
     everything that points at the id (chat turns, selection) still finds
     it. No model call. Raises on an empty label, a missing node, or a
     label a sibling already uses: unlike add, a rename does not number
     itself, since the user chose that exact name.
 
-    The saved line carries the node's id (`focus_step_id`), so the chat
+    The saved line carries the node's id (`focus_node_id`), so the chat
     can show the rename inside that node's conversation.
     """
     text = (label or "").strip()
@@ -316,7 +317,8 @@ def _validate_forest(raw: list[dict]) -> list[dict]:
     preview, not this module's own parse_outline() output) gets the
     same shape check parse_outline() guarantees by construction -
     raises ValueError with a clear reason instead of a raw KeyError/
-    TypeError from build() once nesting is already underway."""
+    TypeError from from_nested_labels() once nesting is already
+    underway."""
     if not isinstance(raw, list):
         raise ValueError("forest must be a list of nodes")
     checked: list[dict] = []

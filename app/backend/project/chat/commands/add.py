@@ -2,7 +2,7 @@
 
 No model. Uses edit_map.add_map_node. Parse:
 
-- `/add child` + focus_step_id → under the selected node
+- `/add child` + focus_node_id → under the selected node
 - `/add Parent / Child` → under Parent (first label match)
 - `/add A / B / Child` → walk A → B, add Child under B
 """
