@@ -16,13 +16,12 @@ import {
   restoreProject,
 } from "../../api/record.js";
 import { askToConfirm } from "../../shared/confirmPopover.js";
-import { setButtonBusy } from "../../shell/busyButton.js";
+import { errorLine, showErrorLine } from "../../shared/errorLine.js";
 import { userLabel } from "../../user/activeAccount.js";
 import type { AccountView, ProjectView } from "../../dataShapes.js";
 import { detailsAction } from "../details/details.js";
 import {
   settingsAction,
-  settingsError,
   settingsGroup,
   settingsHint,
   settingsListRow,
@@ -30,29 +29,12 @@ import {
 } from "../rows.js";
 import { madeAndChanged, projectState, shortDate } from "../formatting.js";
 import { sendAction } from "../sendTo.js";
+import { runBusy, type Page } from "../busyAction.js";
 
 // 1. Rows
 
-/** What a row's actions need from the page: repaint after a change, and
- *  a place to show a failure. */
-type Page = {
-  repaint: () => Promise<void>;
-  showError: (message: string) => void;
-  accounts: AccountView[];
-};
-
-/** Run `work` with the button busy, then repaint; on failure the button
- *  comes back and the error shows. */
-async function busy(button: HTMLButtonElement, page: Page, work: () => Promise<unknown>): Promise<void> {
-  setButtonBusy(button, true);
-  try {
-    await work();
-    await page.repaint();
-  } catch (err) {
-    setButtonBusy(button, false);
-    page.showError((err as Error).message);
-  }
-}
+/** The page, and every account, for Send…. */
+type ArchivePage = Page & { accounts: AccountView[] };
 
 /** A red Delete that asks first; it cannot be undone. */
 function deleteAction(what: string, page: Page, onDelete: () => Promise<unknown>): HTMLButtonElement {
@@ -64,7 +46,7 @@ function deleteAction(what: string, page: Page, onDelete: () => Promise<unknown>
         `Delete ${what} for good? This cannot be undone.`,
         "Delete",
       );
-      if (ok) await busy(btn, page, onDelete);
+      if (ok) await runBusy(btn, page, onDelete);
     },
     true,
   );
@@ -82,7 +64,7 @@ function accountRow(account: AccountView, holds: number, page: Page, flat: boole
     ? ["account", `archived ${shortDate(account.archived_at)}`, holds ? `holds ${plural(holds, "project")}` : ""]
     : [holds ? `holds ${plural(holds, "project")}` : shortDate(account.created_at)];
   return settingsListRow(userLabel(account), details.filter(Boolean).join(" · "), [
-    settingsAction("Restore", (btn) => void busy(btn, page, () => restoreAccount(account.id))),
+    settingsAction("Restore", (btn) => void runBusy(btn, page, () => restoreAccount(account.id))),
     ...(holds === 0
       ? [deleteAction(`“${userLabel(account)}”`, page, () => deleteAccount(account.id))]
       : []),
@@ -94,7 +76,7 @@ function accountRow(account: AccountView, holds: number, page: Page, flat: boole
  *  elsewhere (keeping whether it is archived); otherwise it is a closed
  *  project of a live account and can be restored. `flat` adds what it is
  *  and who holds it. */
-function projectRow(project: ProjectView, page: Page, flat: boolean): HTMLElement {
+function projectRow(project: ProjectView, page: ArchivePage, flat: boolean): HTMLElement {
   const holder = page.accounts.find((a) => a.id === project.account_id);
   const details = [
     flat ? "project" : "",
@@ -102,10 +84,10 @@ function projectRow(project: ProjectView, page: Page, flat: boolean): HTMLElemen
     flat && holder ? `held by ${userLabel(holder)}` : "",
     madeAndChanged(project.started_at, project.created_at),
   ];
-  const send = holder?.archived ? sendAction(project, page.accounts, page.repaint, page.showError) : null;
+  const send = holder?.archived ? sendAction(project, page.accounts, page) : null;
   const restore = holder?.archived
     ? null
-    : settingsAction("Restore", (btn) => void busy(btn, page, () => restoreProject(project.project_id)));
+    : settingsAction("Restore", (btn) => void runBusy(btn, page, () => restoreProject(project.project_id)));
   return settingsListRow(project.name, details.filter(Boolean).join(" · "), [
     ...(send ? [send] : []),
     ...(restore ? [restore] : []),
@@ -115,7 +97,7 @@ function projectRow(project: ProjectView, page: Page, flat: boolean): HTMLElemen
 }
 
 /** One box: the account row, then the projects it still holds. */
-function accountBox(account: AccountView, held: ProjectView[], page: Page): HTMLElement {
+function accountBox(account: AccountView, held: ProjectView[], page: ArchivePage): HTMLElement {
   return settingsGroup([
     accountRow(account, held.length, page, false),
     ...held.map((p) => projectRow(p, page, false)),
@@ -157,7 +139,7 @@ export async function mountArchive(host: HTMLElement): Promise<void> {
   lists.className = "settings-lists";
   const empty = settingsHint("");
   empty.hidden = true;
-  const error = settingsError();
+  const error = errorLine();
   host.replaceChildren(hint, toolbar, lists, empty, error);
 
   // Survive repaints, so restore / send / delete keeps the current view.
@@ -185,11 +167,8 @@ export async function mountArchive(host: HTMLElement): Promise<void> {
     render();
   });
 
-  const showError = (message: string): void => {
-    error.hidden = false;
-    error.textContent = `(error: ${message})`;
-  };
-  const page: Page = { repaint: () => paint(), showError, accounts: [] };
+  const showError = (message: string): void => showErrorLine(error, message);
+  const page: ArchivePage = { repaint: () => paint(), showError, accounts: [] };
 
   const paint = async (): Promise<void> => {
     error.hidden = true;

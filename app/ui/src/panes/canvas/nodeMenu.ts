@@ -9,6 +9,7 @@
 import type { ProjectView } from "../../dataShapes.js";
 import type { NodeMenuActionId } from "./drawNodes.js";
 import { moveNode } from "../../api/tree.js";
+import { errorLine } from "../../shared/errorLine.js";
 import { saveTreeFromNode } from "./savedTrees/saveTree.js";
 import { openInsertTreePicker } from "./savedTrees/insertTree.js";
 import { startNodeRename } from "./renameNode.js";
@@ -61,10 +62,7 @@ export async function handleNodeMenuAction(
     try {
       ctx.onUpdated(await moveNode(ctx.project.project_id, nodeId, direction));
     } catch (err) {
-      const error = document.createElement("p");
-      error.className = "error";
-      error.textContent = `(error: ${(err as Error).message})`;
-      ctx.line.appendChild(error);
+      ctx.line.appendChild(errorLine((err as Error).message));
     }
     return;
   }

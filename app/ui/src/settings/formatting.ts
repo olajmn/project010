@@ -1,15 +1,14 @@
 // How the Settings pages write a date and a project's state in a row.
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+import { dateText } from "../shared/dateText.js";
 
-/** "28 Sep 2026" — dates in Settings rows, the same shape as Current
- *  state (backend/project/current_state/build_current_state.py). Spelled out here
- *  rather than toLocaleDateString, which gives "Sept" in some browsers. */
+/** "28 Sep 2026" for a saved time, or "" when there is none — the same
+ *  shape as Current state (backend/project/current_state/build_current_state.py). */
 export function shortDate(iso: string | null | undefined): string {
   if (!iso) return "";
   const when = new Date(iso);
   if (Number.isNaN(when.getTime())) return "";
-  return `${when.getDate()} ${MONTHS[when.getMonth()]} ${when.getFullYear()}`;
+  return dateText(when);
 }
 
 /** "made 3 Aug 2026 · changed 23 Oct 2026" for a project row; one date

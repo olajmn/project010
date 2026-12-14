@@ -23,12 +23,12 @@ import {
   fetchProjects,
 } from "../../api/record.js";
 import type { AccountView, LogEntry, ProjectView } from "../../dataShapes.js";
+import { errorLine } from "../../shared/errorLine.js";
 import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import { userLabel } from "../../user/activeAccount.js";
 import { logSection } from "./log.js";
 import {
   settingsAction,
-  settingsError,
   settingsGroup,
   settingsHint,
   settingsRow,
@@ -64,7 +64,7 @@ export async function mountDetails(host: HTMLElement, query: URLSearchParams): P
       host.replaceChildren(settingsHint("Nothing chosen."));
     }
   } catch (err) {
-    host.replaceChildren(settingsError((err as Error).message));
+    host.replaceChildren(errorLine((err as Error).message));
   }
 }
 

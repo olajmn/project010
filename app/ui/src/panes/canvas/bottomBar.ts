@@ -10,6 +10,7 @@
 //      - iconButton() / setIcon()
 
 import { archiveProject } from "../../api/record.js";
+import { errorLine } from "../../shared/errorLine.js";
 import { projectShortId } from "../../shared/projectOrder.js";
 import { setTip } from "../../shell/tip.js";
 import { buildAddMenu } from "./addMenu.js";
@@ -81,10 +82,7 @@ export function mountBottomBar(opts: BottomBarOpts): BottomBar {
   });
 
   const showError = (message: string): void => {
-    const error = document.createElement("p");
-    error.className = "error";
-    error.textContent = `(error: ${message})`;
-    copyRow.appendChild(error);
+    copyRow.appendChild(errorLine(message));
   };
 
   // The menu opens the paste / folder forms under the map. Saved trees

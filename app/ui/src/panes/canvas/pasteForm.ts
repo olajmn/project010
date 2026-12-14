@@ -9,6 +9,7 @@ import {
   previewPaste,
 } from "../../api/tree.js";
 import type { PastedNode, ProjectView } from "../../dataShapes.js";
+import { errorLine, showErrorLine } from "../../shared/errorLine.js";
 
 /** Preview node: PastedNode + excluded flag for toggle-before-import. */
 export type PreviewNode = {
@@ -114,9 +115,7 @@ export function buildPasteTreePanel(opts: {
   const pasteCancel = document.createElement("button");
   pasteCancel.type = "button";
   pasteCancel.textContent = "Cancel";
-  const pasteError = document.createElement("p");
-  pasteError.className = "error";
-  pasteError.hidden = true;
+  const pasteError = errorLine();
   pasteActions.append(pasteSubmit, pasteCancel);
   pasteForm.append(pasteInput, pasteHint, previewBox, pasteActions, pasteError);
 
@@ -210,8 +209,7 @@ export function buildPasteTreePanel(opts: {
       workingTree = null;
       opts.onImported(updated);
     } catch (err) {
-      pasteError.hidden = false;
-      pasteError.textContent = `(error: ${(err as Error).message})`;
+      showErrorLine(pasteError, (err as Error).message);
     } finally {
       pasteSubmit.disabled = false;
     }

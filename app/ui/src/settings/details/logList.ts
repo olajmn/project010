@@ -7,8 +7,8 @@
 //  2. logDaySections()
 
 import type { LogEntry } from "../../dataShapes.js";
+import { clockTime, dateText } from "../../shared/dateText.js";
 import { settingsGroup, settingsRow, settingsSection } from "../rows.js";
-import { shortDate } from "../formatting.js";
 
 // 1. Day labels
 
@@ -23,11 +23,7 @@ function dayLabel(when: Date): string {
   yesterday.setDate(today.getDate() - 1);
   if (localDayKey(when) === localDayKey(today)) return "Today";
   if (localDayKey(when) === localDayKey(yesterday)) return "Yesterday";
-  return shortDate(when.toISOString());
-}
-
-function timeOf(when: Date): string {
-  return `${String(when.getHours()).padStart(2, "0")}:${String(when.getMinutes()).padStart(2, "0")}`;
+  return dateText(when);
 }
 
 // 2. logDaySections()
@@ -66,7 +62,7 @@ export function logDaySections(entries: LogEntry[], showProject: boolean): HTMLE
       what.appendChild(focus);
     }
 
-    const row = settingsRow(valid ? timeOf(valid) : "—", what);
+    const row = settingsRow(valid ? clockTime(valid) : "—", what);
     row.classList.add("is-log");
     days[days.length - 1].rows.push(row);
   }

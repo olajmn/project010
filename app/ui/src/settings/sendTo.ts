@@ -9,9 +9,9 @@
 
 import { setProjectUser } from "../api/accounts.js";
 import { openPopover } from "../shared/openPopover.js";
-import { setButtonBusy } from "../shell/busyButton.js";
 import { userLabel } from "../user/activeAccount.js";
 import type { AccountView, ProjectView } from "../dataShapes.js";
+import { runBusy, type Page } from "./busyAction.js";
 import { settingsAction } from "./rows.js";
 
 // 1. Public API
@@ -22,22 +22,13 @@ import { settingsAction } from "./rows.js";
 export function sendAction(
   project: ProjectView,
   accounts: AccountView[],
-  repaint: () => Promise<void>,
-  showError: (message: string) => void,
+  page: Page,
 ): HTMLButtonElement | null {
   const others = accounts.filter((a) => a.id !== project.account_id);
   if (others.length === 0) return null;
   return settingsAction("Send…", async (btn) => {
     const to = await askWhereToSend(btn.getBoundingClientRect(), others);
-    if (!to) return;
-    setButtonBusy(btn, true);
-    try {
-      await setProjectUser(project.project_id, to.id);
-      await repaint();
-    } catch (err) {
-      setButtonBusy(btn, false);
-      showError((err as Error).message);
-    }
+    if (to) await runBusy(btn, page, () => setProjectUser(project.project_id, to.id));
   });
 }
 

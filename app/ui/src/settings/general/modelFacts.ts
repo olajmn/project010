@@ -1,7 +1,8 @@
 // General — Model: which model answers in the chat, read from the server.
 
 import { fetchModel } from "../../api/setting.js";
-import { settingsError, settingsGroup, settingsRow, settingsSection } from "../rows.js";
+import { errorLine } from "../../shared/errorLine.js";
+import { settingsGroup, settingsRow, settingsSection } from "../rows.js";
 
 /** Fill `#model-facts` with the model, provider, and temperature. */
 export async function mountModelFacts(host: HTMLElement): Promise<void> {
@@ -18,6 +19,6 @@ export async function mountModelFacts(host: HTMLElement): Promise<void> {
       ),
     );
   } catch (err) {
-    host.replaceChildren(settingsError((err as Error).message));
+    host.replaceChildren(errorLine((err as Error).message));
   }
 }

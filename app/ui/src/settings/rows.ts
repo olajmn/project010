@@ -10,7 +10,7 @@
 //      - settingsRow()
 //      - settingsListRow()
 //      - settingsAction()
-//      - settingsHint() / settingsError()
+//      - settingsHint()
 
 // 1. Builders
 
@@ -93,15 +93,5 @@ export function settingsHint(text: string): HTMLParagraphElement {
   const p = document.createElement("p");
   p.className = "settings-hint";
   p.textContent = text;
-  return p;
-}
-
-/** An error line, "(error: …)"; pass no message for a hidden one to fill
- *  later. */
-export function settingsError(message?: string): HTMLParagraphElement {
-  const p = document.createElement("p");
-  p.className = "error";
-  if (message === undefined) p.hidden = true;
-  else p.textContent = `(error: ${message})`;
   return p;
 }

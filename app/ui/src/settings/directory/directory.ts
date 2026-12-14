@@ -26,11 +26,12 @@ import {
   userLabel,
 } from "../../user/activeAccount.js";
 import type { AccountView, ProjectView } from "../../dataShapes.js";
+import { errorLine, showErrorLine } from "../../shared/errorLine.js";
+import { runBusy, type Page } from "../busyAction.js";
 import { detailsAction } from "../details/details.js";
 import { sendAction } from "../sendTo.js";
 import {
   settingsAction,
-  settingsError,
   settingsGroup,
   settingsHint,
   settingsListRow,
@@ -79,13 +80,8 @@ function newAccountSection(onCreate: (name: string) => Promise<void>): HTMLEleme
 }
 
 /** A project under its account: Send… and Details. */
-function childProjectRow(
-  project: ProjectView,
-  accounts: AccountView[],
-  repaint: () => Promise<void>,
-  showError: (message: string) => void,
-): HTMLElement {
-  const send = sendAction(project, accounts, repaint, showError);
+function childProjectRow(project: ProjectView, accounts: AccountView[], page: Page): HTMLElement {
+  const send = sendAction(project, accounts, page);
   const row = settingsListRow(
     project.name,
     madeAndChanged(project.started_at, project.created_at),
@@ -102,8 +98,7 @@ function accountRows(
   projects: ProjectView[],
   accounts: AccountView[],
   activeId: string | null,
-  repaint: () => Promise<void>,
-  showError: (message: string) => void,
+  page: Page,
 ): HTMLElement[] {
   const name = userLabel(user);
 
@@ -117,15 +112,10 @@ function accountRows(
         "Delete",
       );
       if (!ok) return;
-      setButtonBusy(btn, true);
-      try {
+      await runBusy(btn, page, async () => {
         await archiveAccount(user.id);
         syncActiveAccount(await fetchAccounts());
-        await repaint();
-      } catch (err) {
-        setButtonBusy(btn, false);
-        showError((err as Error).message);
-      }
+      });
     },
     true,
   );
@@ -143,15 +133,8 @@ function accountRows(
     const input = textInput("Name (blank shows its id)");
     input.value = editableName(user);
     const cancel = (): void => edit.replaceWith(row);
-    const save = settingsAction("Save", async (btn) => {
-      setButtonBusy(btn, true);
-      try {
-        await renameAccount(user.id, input.value);
-        await repaint();
-      } catch (err) {
-        setButtonBusy(btn, false);
-        showError((err as Error).message);
-      }
+    const save = settingsAction("Save", (btn) => {
+      void runBusy(btn, page, () => renameAccount(user.id, input.value));
     });
     const edit = settingsRow(name, input, [save, settingsAction("Cancel", cancel)]);
     input.addEventListener("keydown", (event) => {
@@ -163,7 +146,7 @@ function accountRows(
     input.select();
   };
 
-  return [row, ...projects.map((p) => childProjectRow(p, accounts, repaint, showError))];
+  return [row, ...projects.map((p) => childProjectRow(p, accounts, page))];
 }
 
 // 3. mountDirectory()
@@ -171,11 +154,9 @@ function accountRows(
 export async function mountDirectory(host: HTMLElement): Promise<void> {
   const lists = document.createElement("div");
   lists.className = "settings-lists";
-  const error = settingsError();
-  const showError = (message: string): void => {
-    error.hidden = false;
-    error.textContent = `(error: ${message})`;
-  };
+  const error = errorLine();
+  const showError = (message: string): void => showErrorLine(error, message);
+  const page: Page = { repaint: () => paint(), showError };
 
   const paint = async (): Promise<void> => {
     error.hidden = true;
@@ -195,8 +176,7 @@ export async function mountDirectory(host: HTMLElement): Promise<void> {
               projectsChronologicalForUser(projects, user.id),
               users,
               activeId,
-              paint,
-              showError,
+              page,
             ),
           ),
         );

@@ -1,9 +1,10 @@
 // One chat message row: "You" / "Agent" label, the text, and — when the
 // message has a time — a small time under it, like a messaging app. A
 // "note" (e.g. a rename) is a quiet line instead.
-// Shared by the Projects chat (via showOnlyThis).
+// Used by the thread (showOnlyThis.ts).
 
 import type { ChatMessage } from "../../dataShapes.js";
+import { clockTime, dateText } from "../../shared/dateText.js";
 
 export function messageRow(
   message: Pick<ChatMessage, "role" | "text" | "at">,
@@ -20,13 +21,9 @@ export function messageRow(
   text.className = "text";
   text.textContent = message.text;
   body.append(text);
-  const when = message.at ? new Date(message.at) : null;
-  if (when && !Number.isNaN(when.getTime())) {
-    const time = document.createElement("time");
+  const time = timeElement(message.at, "");
+  if (time) {
     time.className = "when";
-    time.dateTime = message.at!;
-    time.textContent = shortTime(when);
-    time.title = when.toLocaleString();
     body.append(time);
   }
   row.append(label, body);
@@ -41,26 +38,28 @@ function noteRow(message: Pick<ChatMessage, "text" | "at">): HTMLDivElement {
   const text = document.createElement("span");
   text.textContent = message.text;
   row.append(text);
-  const when = message.at ? new Date(message.at) : null;
-  if (when && !Number.isNaN(when.getTime())) {
-    const time = document.createElement("time");
-    time.dateTime = message.at!;
-    time.textContent = ` · ${shortTime(when)}`;
-    time.title = when.toLocaleString();
-    row.append(time);
-  }
+  const time = timeElement(message.at, " · ");
+  if (time) row.append(time);
   return row;
+}
+
+/** A message's time after `prefix`, with the full time on hover; null
+ *  when it has none. */
+function timeElement(at: string | undefined, prefix: string): HTMLTimeElement | null {
+  if (!at) return null;
+  const when = new Date(at);
+  if (Number.isNaN(when.getTime())) return null;
+  const time = document.createElement("time");
+  time.dateTime = at;
+  time.textContent = `${prefix}${shortTime(when)}`;
+  time.title = when.toLocaleString();
+  return time;
 }
 
 /** "20:27" today, "25 Sep 20:27" earlier this year, with the year before that. */
 function shortTime(when: Date): string {
   const now = new Date();
-  const clock = when.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  const clock = clockTime(when);
   if (when.toDateString() === now.toDateString()) return clock;
-  const day = when.toLocaleDateString(undefined, {
-    day: "numeric",
-    month: "short",
-    ...(when.getFullYear() === now.getFullYear() ? {} : { year: "numeric" }),
-  });
-  return `${day} ${clock}`;
+  return `${dateText(when, when.getFullYear() !== now.getFullYear())} ${clock}`;
 }

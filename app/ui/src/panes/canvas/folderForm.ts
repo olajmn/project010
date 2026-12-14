@@ -4,6 +4,7 @@
 
 import { chooseFolder } from "../../api/setting.js";
 import { addFolder } from "../../api/tree.js";
+import { errorLine, showErrorLine } from "../../shared/errorLine.js";
 import type { ProjectView } from "../../dataShapes.js";
 
 export type AddFolderPanel = {
@@ -52,9 +53,7 @@ export function buildAddFolderPanel(opts: {
   const folderCancel = document.createElement("button");
   folderCancel.type = "button";
   folderCancel.textContent = "Cancel";
-  const folderError = document.createElement("p");
-  folderError.className = "error";
-  folderError.hidden = true;
+  const folderError = errorLine();
   folderActions.append(folderChoose, folderSubmit, folderCancel);
   folderForm.append(folderInput, folderHint, folderActions, folderError);
 
@@ -65,8 +64,7 @@ export function buildAddFolderPanel(opts: {
       const path = await chooseFolder();
       if (path) folderInput.value = path;
     } catch (err) {
-      folderError.hidden = false;
-      folderError.textContent = `(error: ${(err as Error).message})`;
+      showErrorLine(folderError, (err as Error).message);
     } finally {
       folderChoose.disabled = false;
     }
@@ -97,8 +95,7 @@ export function buildAddFolderPanel(opts: {
       folderForm.hidden = true;
       opts.onImported(updated);
     } catch (err) {
-      folderError.hidden = false;
-      folderError.textContent = `(error: ${(err as Error).message})`;
+      showErrorLine(folderError, (err as Error).message);
     } finally {
       folderSubmit.disabled = false;
     }

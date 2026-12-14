@@ -5,6 +5,7 @@
 import type { ProjectView } from "../../dataShapes.js";
 import { renameNode } from "../../api/tree.js";
 import { editInPlace } from "../../shared/editInPlace.js";
+import { errorLine } from "../../shared/errorLine.js";
 
 export type RenameNodeContext = {
   project: ProjectView;
@@ -30,9 +31,7 @@ export function startNodeRename(nodeId: string, ctx: RenameNodeContext): void {
         ctx.onUpdated(await renameNode(ctx.project.project_id, nodeId, name));
       } catch (err) {
         // e.g. a sibling already has that name; shown under the node.
-        const error = document.createElement("p");
-        error.className = "error";
-        error.textContent = (err as Error).message;
+        const error = errorLine((err as Error).message);
         row.appendChild(error);
         window.setTimeout(() => error.remove(), 4000);
         throw err;

@@ -8,6 +8,7 @@ The Settings pages (`ui/settings/*.html`): accounts, projects and the app's sett
 - `rows.ts`: the rows every page is built from.
 - `formatting.ts`: how a date and a project's state are written in a row.
 - `sendTo.ts`: Send…, which moves a project to another account, from a row in Directory or Archive.
+- `busyAction.ts`: a row action's work, with its button busy, then the page repainted or the error shown.
 
 What it needs: `api/`, `user/`, `shared/` and `shell/`. What it gives: the four pages.
 
@@ -21,4 +22,4 @@ What it needs: `api/`, `user/`, `shared/` and `shell/`. What it gives: the four 
 - **Relative to:** `app/ui/`
 - **Test:** the files it holds are made and checked without it (Six)
 - **Held by:** `app/ui/`
-- **Holds:** a six per tab, and `rows.ts`, `formatting.ts` and `sendTo.ts` as threes directly
+- **Holds:** a six per tab, and `rows.ts`, `formatting.ts`, `sendTo.ts` and `busyAction.ts` as threes directly

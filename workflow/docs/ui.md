@@ -119,7 +119,7 @@ card-style nodes.
   parent), `panes/create/` (sidebar and accounts), `panes/canvas/`,
   `panes/chat/`, `settings/`, `demo/` (login page and Log out, public
   demo only), and `shared/` (what more than one area uses: the popover
-  box, project order), whose CSS is pulled in before the
+  box, the error line, dates and times, project order), whose CSS is pulled in before the
   areas so an area's rule adds to it. What belongs in each, and what
   may import what: `app/ui/README.md`.
 - **Settings** is three tabs (General, Directory, Archive) in

@@ -132,11 +132,22 @@ One item at a time.
           their position and box rules, and `panes/chat/README.md` names
           the popover box among what the chat needs. Type check, build
           and `project_check` pass.
-       m. The error line, the busy state and the time format, each
-          written once (U24, U34, U22, U39's `timeOf()`, U30's undo
-          errors). The files U24 and U34 name,
-          `panes/chat/messageRow.ts`, `settings/logList.ts`,
-          `panes/canvas/undo.ts`.
+       m. Done: the error line, the busy state and the time format,
+          each written once (U24, U34, U22, U39's `timeOf()`, U30's
+          undo errors). `shared/errorLine.ts` (`errorLine()`,
+          `showErrorLine()`) is used by the map, the create form, the
+          chat's send and the Settings pages, `pasteForm.ts` too;
+          `settingsError()` is gone, and an undo that fails shows an
+          error line under the map, as a node's rename now does with
+          "(error: …)". `settings/busyAction.ts` (`runBusy()`, `Page`)
+          serves Archive's actions, Send… and Directory's Delete and
+          Save. `shared/dateText.ts` (`dateText()`, `clockTime()`)
+          holds the month names once, for the chat's times (built once
+          in `messageRow.ts`, now a fixed 24-hour clock), the log,
+          Settings dates and `focusPath.ts`. Left: `index.ts`'s
+          "(error: …)" in the empty main, which is not an error line,
+          and Directory's Create, which U34 does not name. Type check,
+          build and `project_check` pass.
        n. The selection fields in `index.ts` set and cleared in one
           place (U11).
        o. Chat turns by label only (U19): the fallback taken out on

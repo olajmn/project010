@@ -27,6 +27,7 @@ import type { NodeMenuActionId } from "./drawNodes.js";
 import { installMapScale, type MapScaleHandle } from "./zoomAndPan/index.js";
 import { mountBottomBar } from "./bottomBar.js";
 import { askToConfirm } from "../../shared/confirmPopover.js";
+import { errorLine } from "../../shared/errorLine.js";
 import { handleNodeMenuAction } from "./nodeMenu.js";
 import type { MapNode, ProjectView } from "../../dataShapes.js";
 
@@ -148,6 +149,9 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
     // Every row under the project's own is a node (the map has none when empty).
     const canSelect = project.node !== null;
     let line: HTMLDivElement;
+    const showMapError = (message: string): void => {
+      line.appendChild(errorLine(message));
+    };
 
     const markSelected = (nodeId: string, note: string) => {
       const row = line.querySelector(`[data-node-id="${CSS.escape(nodeId)}"]`);
@@ -195,10 +199,7 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
         opts.onUpdated(updated);
       } catch (err) {
         line.classList.remove("plan-busy");
-        const error = document.createElement("p");
-        error.className = "error";
-        error.textContent = `(error: ${(err as Error).message})`;
-        line.appendChild(error);
+        showMapError((err as Error).message);
       }
     };
 
@@ -228,10 +229,7 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
         opts.onUpdated(updated);
       } catch (err) {
         line.classList.remove("plan-busy");
-        const error = document.createElement("p");
-        error.className = "error";
-        error.textContent = `(error: ${(err as Error).message})`;
-        line.appendChild(error);
+        showMapError((err as Error).message);
       }
     };
 
@@ -273,10 +271,7 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
       try {
         opts.onUpdated(await renameProject(project.project_id, name));
       } catch (err) {
-        const error = document.createElement("p");
-        error.className = "error";
-        error.textContent = `(error: ${(err as Error).message})`;
-        body.appendChild(error);
+        body.appendChild(errorLine((err as Error).message));
         throw err;
       }
     };
@@ -299,7 +294,7 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
     body.appendChild(line);
     frame = installMapScale(body, line, project.project_id, {
       onClose: () => opts.onCloseProject(),
-      editButtons: undoButtons(project, opts.onUpdated),
+      editButtons: undoButtons(project, opts.onUpdated, showMapError),
     });
 
     body.appendChild(bar.copyRow);

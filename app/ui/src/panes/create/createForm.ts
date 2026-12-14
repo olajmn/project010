@@ -11,6 +11,7 @@
  */
 
 import { createProject } from "../../api/record.js";
+import { showErrorLine } from "../../shared/errorLine.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import { setTip } from "../../shell/tip.js";
 import { getActiveUserId } from "../../user/activeAccount.js";
@@ -87,8 +88,7 @@ export function installCreatePanel(opts: CreatePanelOpts): CreatePanelHandle {
       open = false;
       opts.onCreated(created);
     } catch (err) {
-      error.hidden = false;
-      error.textContent = `(error: ${(err as Error).message})`;
+      showErrorLine(error, (err as Error).message);
     } finally {
       input.disabled = false;
       setButtonBusy(submit, false);
@@ -119,8 +119,7 @@ export function installCreatePanel(opts: CreatePanelOpts): CreatePanelHandle {
       open = false;
       opts.onCreated(created);
     } catch (err) {
-      error.hidden = false;
-      error.textContent = `(error: ${(err as Error).message})`;
+      showErrorLine(error, (err as Error).message);
     } finally {
       setButtonBusy(folderBtn, false);
     }

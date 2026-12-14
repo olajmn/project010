@@ -8,6 +8,7 @@
 
 import { sendChatMessage } from "../../api/chat.js";
 import type { ProjectView } from "../../dataShapes.js";
+import { showErrorLine } from "../../shared/errorLine.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import type { RemovedFocus } from "./showOnlyThis.js";
 
@@ -67,8 +68,7 @@ export function installSendMessage(opts: SendMessageOpts): void {
       opts.input.dispatchEvent(new Event("input"));
       opts.onUpdated(updated);
     } catch (err) {
-      opts.errorEl.hidden = false;
-      opts.errorEl.textContent = `(error: ${(err as Error).message})`;
+      showErrorLine(opts.errorEl, (err as Error).message);
     } finally {
       opts.input.disabled = false;
       setButtonBusy(sendButton, false);

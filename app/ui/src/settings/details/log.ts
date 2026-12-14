@@ -3,7 +3,8 @@
 // range picked above it.
 
 import type { LogEntry } from "../../dataShapes.js";
-import { settingsError, settingsHint } from "../rows.js";
+import { errorLine } from "../../shared/errorLine.js";
+import { settingsHint } from "../rows.js";
 import { logDaySections } from "./logList.js";
 
 /** The ranges to pick from; `days` counts today, null is everything. */
@@ -44,7 +45,7 @@ export function logSection(load: () => Promise<LogEntry[]>, showProject: boolean
       entries = loaded.sort((a, b) => (b.at ?? "").localeCompare(a.at ?? ""));
       show();
     })
-    .catch((err: Error) => list.replaceChildren(settingsError(err.message)));
+    .catch((err: Error) => list.replaceChildren(errorLine(err.message)));
   return box;
 }
 

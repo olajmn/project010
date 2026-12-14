@@ -20,6 +20,7 @@ let opened: { projectId: string; since: number } | null = null;
 let current: {
   project: ProjectView;
   onUpdated: (updated: ProjectView) => void;
+  onError: (message: string) => void;
   undo: HTMLButtonElement;
   redo: HTMLButtonElement;
 } | null = null;
@@ -28,10 +29,12 @@ let keysInstalled = false;
 let busy = false;
 
 /** The undo and redo buttons for `project`, grey when there is nothing
- *  to act on. Called on every render of the map. */
+ *  to act on; a failure goes to `onError`. Called on every render of the
+ *  map. */
 export function undoButtons(
   project: ProjectView,
   onUpdated: (updated: ProjectView) => void,
+  onError: (message: string) => void,
 ): HTMLButtonElement[] {
   if (opened?.projectId !== project.project_id) {
     opened = { projectId: project.project_id, since: project.undo.log_lines };
@@ -41,7 +44,7 @@ export function undoButtons(
   const redo = arrowButton("redo", "Redo", isAfter(project.undo.redo_line, since));
   undo.addEventListener("click", () => void run(false));
   redo.addEventListener("click", () => void run(true));
-  current = { project, onUpdated, undo, redo };
+  current = { project, onUpdated, onError, undo, redo };
   if (!keysInstalled) {
     document.addEventListener("keydown", onKey);
     keysInstalled = true;
@@ -68,13 +71,13 @@ function arrowButton(icon: keyof typeof ICONS, tip: string, enabled: boolean): H
 
 async function run(redo: boolean): Promise<void> {
   if (!current || !opened || busy) return;
-  const { project, onUpdated } = current;
+  const { project, onUpdated, onError } = current;
   if ((redo ? current.redo : current.undo).disabled) return;
   busy = true;
   try {
     onUpdated(await undoMapChange(project.project_id, opened.since, redo));
-  } catch (error) {
-    console.error(error);
+  } catch (err) {
+    onError((err as Error).message);
   } finally {
     busy = false;
   }

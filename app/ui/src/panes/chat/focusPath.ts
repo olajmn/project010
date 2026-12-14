@@ -3,6 +3,8 @@
  * selected map node, or a selected day of changes.
  */
 
+import { dateText } from "../../shared/dateText.js";
+
 /** Placeholder for the focused node label — e.g. `Talk about 2…`. */
 export function focusPathPlaceholder(label: string): string {
   const name = (label || "").trim() || "this";
@@ -14,16 +16,8 @@ export function focusPathPlaceholder(label: string): string {
 export function changesDayName(day: string): string {
   const [y, m, d] = day.split("-").map(Number);
   if (!y || !m || !d || m > 12) return `changes on ${day}`;
-  // Fixed names, not toLocaleDateString: some locales write "Sept",
-  // and this must match the backend's "%b" exactly.
-  const year = y === new Date().getFullYear() ? "" : ` ${y}`;
-  return `changes on ${d} ${MONTHS[m - 1]}${year}`;
+  return `changes on ${dateText(new Date(y, m - 1, d), y !== new Date().getFullYear())}`;
 }
-
-const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
 
 /** Placeholder while a day of changes is selected. */
 export function dayFocusPlaceholder(day: string): string {
