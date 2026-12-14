@@ -14,11 +14,6 @@ def tree_lines(nodes: list) -> list[str]:
     return lines
 
 
-def tree_of(node: dict) -> list[str]:
-    """One node and what sits under it."""
-    return tree_lines([node])
-
-
 def find_path(nodes: list, node_id: str) -> list[dict] | None:
     """Root-to-node list of node dicts, or None."""
     wanted = (node_id or "").strip()
@@ -37,6 +32,41 @@ def find_path(nodes: list, node_id: str) -> list[dict] | None:
     return None
 
 
+def find_node(nodes: list, node_id: str) -> dict | None:
+    """The node dict with this id, or None."""
+    path = find_path(nodes, node_id)
+    return path[-1] if path else None
+
+
+def path_label(path: list[dict]) -> str:
+    """A root-to-node path (find_path()) as its labels: "Rooms / Planning"."""
+    return " / ".join((node.get("label") or "").strip() for node in path)
+
+
+def id_at_path(nodes: list, labels: list[str]) -> str | None:
+    """The id at a label path from the forest's top, first match at each
+    level, or None."""
+    level = nodes
+    current_id: str | None = None
+    for label in labels:
+        wanted = label.strip()
+        match = None
+        for node in level:
+            if not isinstance(node, dict):
+                continue
+            if (node.get("label") or "").strip() == wanted:
+                match = node
+                break
+        if match is None:
+            return None
+        current_id = str(match.get("id") or "") or None
+        if not current_id:
+            return None
+        children = match.get("children")
+        level = children if isinstance(children, list) else []
+    return current_id
+
+
 def path_lines(nodes: list, node_id: str) -> list[str]:
     """Ancestors, this node, and its children — indented labels."""
     path = find_path(nodes, node_id)
@@ -47,32 +77,8 @@ def path_lines(nodes: list, node_id: str) -> list[str]:
         label = (node.get("label") or "").strip()
         if label:
             lines.append(f"{'  ' * depth}{label}")
-    last = path[-1]
-    last_depth = max(len(path) - 1, 0)
-    for line in tree_of(last):
-        # tree_of starts at depth 0; shift to sit under ancestors.
-        raw = line.lstrip()
-        extra = (len(line) - len(raw)) // 2
-        lines.append(f"{'  ' * (last_depth + extra)}{raw}")
+    _collect(path[-1:], len(path) - 1, lines)
     return lines
-
-
-def find_node(nodes: list, node_id: str) -> dict | None:
-    """The node dict with this id, or None."""
-    wanted = (node_id or "").strip()
-    if not wanted:
-        return None
-    for node in nodes:
-        if not isinstance(node, dict):
-            continue
-        if str(node.get("id") or "") == wanted:
-            return node
-        children = node.get("children")
-        if isinstance(children, list):
-            found = find_node(children, wanted)
-            if found is not None:
-                return found
-    return None
 
 
 def _collect(nodes: list, depth: int, lines: list[str]) -> None:

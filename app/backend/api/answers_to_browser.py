@@ -15,7 +15,7 @@ no product rules.
 #      - map_tree()
 
 from backend.project.changes.undo import undo_state
-from backend.project.chat.chat_thread import thread_for
+from backend.project.chat.chat_thread import thread_messages
 from backend.project.current_state.build_current_state import build_current_state
 from backend.project.node import count_nodes, nodes_of
 from backend.project.record.resolver import (
@@ -51,7 +51,7 @@ def project_view(
         print(f"(debug: map_tree() failed for project {pid}: {e})")
         node = None
     history = get_history_for_project(pid) if pid is not None else []
-    thread = thread_for(pid, history, nodes_of(record)) if pid is not None else []
+    thread = thread_messages(history, nodes_of(record))
     view = {
         "project_id": pid,
         "name": record["name"],

@@ -10,7 +10,7 @@ No model.
 
 from backend.identity import short_id
 from backend.project.chat.commands.result import CommandResult
-from backend.project.node import find_path, nodes_of
+from backend.project.node import find_path, nodes_of, path_label
 
 _TOGGLED = "Map switched between node ids and names. Type /id again to switch back."
 
@@ -26,8 +26,7 @@ def run(
     path = find_path(nodes_of(latest), focus_node_id)
     if path is None:
         return CommandResult(f"No node with id {focus_node_id}.")
-    labels = " / ".join((part.get("label") or "").strip() for part in path)
     node = path[-1]
     return CommandResult(
-        f"{node.get('label')} → {short_id(str(node.get('id')))} ({labels})"
+        f"{node.get('label')} → {short_id(str(node.get('id')))} ({path_label(path)})"
     )

@@ -54,19 +54,7 @@ def add_map_node(
         raise ValueError("node label is empty")
 
     tree = copy.deepcopy(nodes_of(latest))
-
-    if parent_id:
-        parent = find_node(tree, parent_id)
-        if parent is None:
-            raise ValueError(f"parent node not found: {parent_id}")
-        children = parent.get("children")
-        if not isinstance(children, list):
-            children = []
-            parent["children"] = children
-        siblings = children
-    else:
-        parent = None
-        siblings = tree
+    parent, siblings = _siblings_under(tree, parent_id)
 
     text = unique_sibling_label(siblings, text)
 
@@ -127,19 +115,10 @@ def import_map_outline(
     imported = count_nodes(new_nodes)
     what = "1 node" if imported == 1 else f"{imported} nodes"
 
-    parent = None
-    if parent_id:
-        parent = find_node(tree, parent_id)
-        if parent is None:
-            raise ValueError(f"parent node not found: {parent_id}")
-        children = parent.get("children")
-        if not isinstance(children, list):
-            children = []
-            parent["children"] = children
-        siblings = children
+    parent, siblings = _siblings_under(tree, parent_id)
+    if parent is not None:
         feedback = f"Imported {what} under {parent.get('label') or parent_id}"
     else:
-        siblings = tree
         feedback = f"Imported {what}"
     _number_sibling_clashes(siblings, new_nodes)
     change = records.added(parent["id"] if parent else None, len(siblings), new_nodes)
@@ -294,6 +273,21 @@ def save_map_edit(
         focus_node_id=focus_node_id,
         change=change,
     )
+
+
+def _siblings_under(tree: list, parent_id: str | None) -> tuple[dict | None, list]:
+    """The parent with this id and its child list, made if it has none;
+    without an id, None and the top level. Raises if the id is missing."""
+    if not parent_id:
+        return None, tree
+    parent = find_node(tree, parent_id)
+    if parent is None:
+        raise ValueError(f"parent node not found: {parent_id}")
+    children = parent.get("children")
+    if not isinstance(children, list):
+        children = []
+        parent["children"] = children
+    return parent, children
 
 
 def _number_sibling_clashes(siblings: list, new_nodes: list[dict]) -> None:

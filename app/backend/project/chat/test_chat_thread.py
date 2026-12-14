@@ -128,11 +128,23 @@ def test_rename_notes() -> None:
                 "event": "node_renamed",
                 "focus_node_id": "p6",
                 "created_at": "t3",
+                "change": {
+                    "op": "rename",
+                    "node_id": "p6",
+                    "from": "Surroundings",
+                    "to": "Landscape",
+                },
             },
             {
                 "feedback": "Renamed node: Site → Plot",
                 "event": "node_renamed",
                 "focus_node_id": "p5",
+                "change": {
+                    "op": "rename",
+                    "node_id": "p5",
+                    "from": "Site",
+                    "to": "Plot",
+                },
             },
         ]
     )

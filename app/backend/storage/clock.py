@@ -18,10 +18,15 @@ def now() -> datetime:
 
 
 def now_utc() -> str:
-    """now() as text, in UTC with its offset
+    """now() as text (as_text())."""
+    return as_text(now())
+
+
+def as_text(moment: datetime) -> str:
+    """A moment as saved text, with its offset
     ("2026-09-25T18:27:51.305+00:00"), so it means the same moment on any
     machine."""
-    return now().isoformat(timespec="milliseconds")
+    return moment.isoformat(timespec="milliseconds")
 
 
 def use(clock: Callable[[], datetime] | None) -> None:

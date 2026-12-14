@@ -6,12 +6,11 @@ browser also selects the node from the chat response.
 
 from backend.project.chat.commands.node_path import (
     args_after_command,
-    id_at_path,
     path_segments,
     slash_path_error,
 )
 from backend.project.chat.commands.result import CommandResult
-from backend.project.node import find_node, nodes_of
+from backend.project.node import find_node, id_at_path, nodes_of
 
 _USAGE = "Usage: /select Node, or /select Parent / Child / …"
 

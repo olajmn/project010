@@ -13,7 +13,6 @@ from backend.api.request_bodies import (
     AddFolder,
     AddNode,
     ImportOutline,
-    OutlinePreview,
     TextBody,
 )
 from backend.api.routes.common import clean, fail, load_project, map_change, text
@@ -106,7 +105,7 @@ def post_rename_node(
 
 @router.post("/api/parse-outline-preview")
 def post_outline_preview(
-    body: Annotated[OutlinePreview, Body(default_factory=OutlinePreview)],
+    body: Annotated[TextBody, Body(default_factory=TextBody)],
 ) -> dict:
     """The pasted text read both ways (title line dropped / kept). Nothing
     is saved; no project needed."""

@@ -18,9 +18,10 @@ from backend.project.node.node import (
 from backend.project.node.tree_as_text import (
     find_node,
     find_path,
+    id_at_path,
+    path_label,
     path_lines,
     tree_lines,
-    tree_of,
 )
 
 __all__ = [
@@ -32,8 +33,9 @@ __all__ = [
     "structure_of",
     "nodes_of",
     "tree_lines",
-    "tree_of",
     "find_path",
-    "path_lines",
     "find_node",
+    "path_label",
+    "id_at_path",
+    "path_lines",
 ]

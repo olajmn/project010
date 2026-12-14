@@ -7,7 +7,8 @@ it would in use, and the log replays to each tree (replay_check.py).
 Everything else goes through the hall too. As a tool, it touches
 Storage itself only for the setting it runs in: the folder storage
 writes to (sandboxes.use_folder()) and the clock every reader reads
-(use() in storage/clock.py).
+(use() in storage/clock.py), whose as_text() also writes a message's
+own time.
 
 Dates move forward by whole weeks so the story ends on the last working
 day before today; rerun it when they grow old. Ids are new on every run.
@@ -43,7 +44,7 @@ from zoneinfo import ZoneInfo
 
 from backend.project.accounts.accounts import create_account
 from backend.project.chat.reply import save_chat_turn
-from backend.project.node import nodes_of
+from backend.project.node import id_at_path, nodes_of
 from backend.project.record.lifecycle import create_project
 from backend.project.record.resolver import get_latest_for_project
 from backend.project.saved_trees.saved_trees import save_tree_from_node
@@ -57,6 +58,7 @@ from backend.project.tree.edit_map import (
 from backend.seed import story
 from backend.seed.replay_check import mismatch
 from backend.storage import sandboxes
+from backend.storage.clock import as_text
 from backend.storage.clock import use as use_clock
 
 # ============================================================
@@ -91,9 +93,6 @@ class Clock:
 
     def now(self) -> datetime:
         return self.moment
-
-    def at(self, moment: datetime) -> str:
-        return moment.isoformat(timespec="milliseconds")
 
 
 # ============================================================
@@ -179,7 +178,7 @@ def _do(action: dict, latest: dict, clock: Clock) -> None:
             action["reply"],
         )
         # The message is sent a moment before the reply is saved.
-        sent = clock.at(clock.moment - timedelta(seconds=12))
+        sent = as_text(clock.moment - timedelta(seconds=12))
         save_chat_turn(
             latest,
             action["message"],
@@ -200,15 +199,10 @@ def _do(action: dict, latest: dict, clock: Clock) -> None:
 
 def _node_id(latest: dict, path: str) -> str:
     """The id of the node at `path` (labels from the top, "/" between)."""
-    siblings = nodes_of(latest)
-    node: dict | None = None
-    for label in path.split("/"):
-        node = next((s for s in siblings if s.get("label") == label), None)
-        if node is None:
-            raise ValueError(f"no node at {path} (stopped at {label})")
-        siblings = node.get("children") or []
-    assert node is not None
-    return str(node["id"])
+    node_id = id_at_path(nodes_of(latest), path.split("/"))
+    if node_id is None:
+        raise ValueError(f"no node at {path}")
+    return node_id
 
 
 # ============================================================

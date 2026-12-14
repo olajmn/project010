@@ -1,4 +1,5 @@
-"""Shared label-path helpers for slash-commands (/add, /select, …)."""
+"""Reading a label path from a slash-command's text (/add, /select, …).
+The id at a path is node/tree_as_text.id_at_path()."""
 
 
 def args_after_command(note: str) -> str:
@@ -38,26 +39,3 @@ def slash_path_error(args: str) -> str | None:
         if "/" in seg:
             return _SLASH_HINT
     return None
-
-
-def id_at_path(nodes: list, labels: list[str]) -> str | None:
-    """Walk label path from the forest root; first match at each level."""
-    level = nodes
-    current_id: str | None = None
-    for label in labels:
-        wanted = label.strip()
-        match = None
-        for node in level:
-            if not isinstance(node, dict):
-                continue
-            if (node.get("label") or "").strip() == wanted:
-                match = node
-                break
-        if match is None:
-            return None
-        current_id = str(match.get("id") or "") or None
-        if not current_id:
-            return None
-        children = match.get("children")
-        level = children if isinstance(children, list) else []
-    return current_id

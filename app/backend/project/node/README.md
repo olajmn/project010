@@ -38,8 +38,9 @@ Three different things (`workflow/docs/05-decisions.md` #52):
 - **`label`** is an attribute people use to describe the node. Two nodes
   may share a label.
 - **Name path** (`Parent / Child`) is an addressing mechanism: `/add`
-  and `/select` resolve it to an id (`id_at_path` in
-  `chat/commands/node_path.py`, first match per level).
+  and `/select` resolve it to an id (`id_at_path()` in
+  `tree_as_text.py`, first match per level), and `path_label()` writes
+  a node's path the same way.
 
 To see ids: the chat's `/id` with a node selected replies with its short
 id and path; with none selected it switches the map between showing

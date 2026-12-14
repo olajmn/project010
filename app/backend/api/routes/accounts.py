@@ -8,7 +8,7 @@ from typing import Annotated
 from fastapi import APIRouter, Body
 
 from backend.api.answers_to_browser import account_view, project_view
-from backend.api.request_bodies import ProjectOwner, RenameAccount, TextBody
+from backend.api.request_bodies import ProjectOwner, TextBody
 from backend.api.routes.common import fail, text
 from backend.project.accounts.account_log import account_log
 from backend.project.accounts.accounts import (
@@ -47,7 +47,7 @@ def get_account_log(account_id: str) -> list:
 
 @router.post("/api/accounts/{account_id}/rename")
 def post_rename_account(
-    account_id: str, body: Annotated[RenameAccount, Body(default_factory=RenameAccount)]
+    account_id: str, body: Annotated[TextBody, Body(default_factory=TextBody)]
 ) -> dict:
     if body.text is None:
         raise fail(400, "missing text")

@@ -10,6 +10,8 @@ from pydantic import BaseModel
 
 
 class TextBody(BaseModel):
+    """One `text`: a name, a label, or pasted text to preview."""
+
     text: str | None = None
 
 
@@ -41,10 +43,6 @@ class AddFolder(BaseModel):
     parent_id: str | None = None
 
 
-class OutlinePreview(BaseModel):
-    text: str | None = None
-
-
 class InsertTree(BaseModel):
     tree_id: str | None = None
     parent_id: str | None = None
@@ -66,7 +64,3 @@ class UndoRedo(BaseModel):
     project; undo and redo reach only changes after it."""
 
     since: int = 0
-
-
-class RenameAccount(BaseModel):
-    text: str | None = None

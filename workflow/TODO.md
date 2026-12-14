@@ -86,8 +86,17 @@ One item at a time.
           is gone; `timeline.py` reads the current record through
           `resolver.py`. Accounts and saved trees now end in a newline.
           pytest, Ruff, mypy and `project_check` pass.
-       i. Other backend code done twice: B10, B14, B27, B28, B29, B32,
-          B37, B39.
+       i. Done: other backend code done twice (B10, B14, B27, B28, B29,
+          B32, B37, B39). `node/tree_as_text.py` holds `path_label()`
+          and `id_at_path()`, moved from `chat/commands/node_path.py`,
+          which the chat, `/id` and the seed build use; `find_node()`
+          reads `find_path()`, and `tree_of()` is gone.
+          `_siblings_under()` in `edit_map.py` finds a parent's child
+          list once. The rename note reads the change record;
+          `thread_for()`, `OutlinePreview`, `RenameAccount`, the demo
+          package's `guard` and the seed's `Clock.at()` are gone, and
+          `storage/clock.as_text()` formats a time once. pytest, Ruff,
+          mypy and `project_check` pass.
        j. UI code that is unused, and UI comments that no longer match:
           U4, U6, U8, U9, U11's comment, U22's `threadEl`, U23, U26,
           U27, U29, U32's `frameInner()` and `keepAnchor()`, U33's

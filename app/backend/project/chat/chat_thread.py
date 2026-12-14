@@ -11,13 +11,7 @@ project's first record belong in Current state, not here — same rule as
 conversation.past_turns().
 """
 
-from backend.project.node import find_path
-from backend.project.record.resolver import get_history_for_project
-
-# A node rename is saved as "Renamed node: <old> → <new>"
-# (tree/edit_map.rename_map_node()).
-_RENAME_PREFIX = "Renamed node: "
-_RENAME_ARROW = " → "
+from backend.project.node import find_path, path_label
 
 
 def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]:
@@ -70,9 +64,7 @@ def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]
                 if tree is not None and path is None:
                     extra["removed"] = True
                 elif path is not None:
-                    extra["focus_path"] = " / ".join(
-                        (node.get("label") or "").strip() for node in path
-                    )
+                    extra["focus_path"] = path_label(path)
                     if focus_id in contexts:
                         extra["focus_context"] = contexts[focus_id]
         elif day:
@@ -88,19 +80,6 @@ def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]
         )
         messages.append({"role": "agent", "text": reply, **_at(created_at), **extra})
     return messages
-
-
-def thread_for(
-    project_id: str,
-    history: list[dict] | None = None,
-    tree: list | None = None,
-) -> list[dict]:
-    """Live thread for one project. Pass `history` when the caller
-    already loaded it, and `tree` (the tree now) for what
-    thread_messages() adds from it: removed, path, and context."""
-    if history is None:
-        history = get_history_for_project(project_id)
-    return thread_messages(history, tree)
 
 
 def _contexts(tree: list) -> dict[str, str]:
@@ -135,16 +114,15 @@ def _contexts(tree: list) -> dict[str, str]:
 
 def _rename_note(record: dict, talked_about: set[str]) -> dict | None:
     """The quiet "Renamed from … to …" line for a node rename, or None
-    when the record is not one or the node was never talked about."""
+    when the record is not one or the node was never talked about. The
+    names are the rename's change record (changes/records.renamed())."""
     if record.get("event") != "node_renamed":
         return None
     node = (record.get("focus_node_id") or "").strip()
-    feedback = record.get("feedback") or ""
-    if node not in talked_about or not feedback.startswith(_RENAME_PREFIX):
+    change = record.get("change") or {}
+    if node not in talked_about or change.get("op") != "rename":
         return None
-    old, sep, new = feedback[len(_RENAME_PREFIX) :].partition(_RENAME_ARROW)
-    if not sep:
-        return None
+    old, new = change.get("from") or "", change.get("to") or ""
     return {
         "role": "note",
         "text": f"Renamed from “{old}” to “{new}”",

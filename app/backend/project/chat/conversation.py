@@ -19,7 +19,13 @@ from backend.project.current_state.build_current_state import (
     changes_on_day_text,
     day_name,
 )
-from backend.project.node import find_path, nodes_of, path_lines, tree_lines
+from backend.project.node import (
+    find_path,
+    nodes_of,
+    path_label,
+    path_lines,
+    tree_lines,
+)
 
 # Earlier turns kept per Send. Bounds prompt size on a local model;
 # older turns stay saved and shown, just not re-sent.
@@ -210,9 +216,8 @@ def _part_name(then: str | None, node_id: str | None, nodes: list) -> str | None
     path = find_path(nodes, wanted)
     if path is None:
         return f"{then}{_REMOVED}" if then else None
-    names = [(node.get("label") or "").strip() for node in path]
-    name = " / ".join(names)
-    if then and then != names[-1]:
+    name = path_label(path)
+    if then and then != (path[-1].get("label") or "").strip():
         name += f" (then called {then})"
     return name
 
