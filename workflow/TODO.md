@@ -169,7 +169,24 @@ One item at a time.
           `demo_seed/` has. Pytest, type check, build and
           `project_check` pass.
        p. `shell/collapseToRail.ts` written as what it is, the chat's
-          column (U12).
+          column (U12). Plan agreed, not started:
+          1. `shell/collapseToRail.ts` becomes `shell/chatColumn.ts`
+             (`installChatColumn()`, `ChatColumnOpts`,
+             `ChatColumnApi`); `railWidth` goes, the closed width
+             being 0; the comments name the chat, not "chat panel,
+             sidebar, …" or a rail. Its numbers still come from `CHAT`
+             in `columnWidths.ts`.
+          2. `css/shell/columnRail.css` becomes `css/shell/chatColumn.css`,
+             mirroring `src/`; `css/style.css`'s import and the
+             comments in it and `css/panes/chat/chatToggle.css`.
+          3. `shell/columnWidths.ts`: the import, `CHAT.railWidthPx`
+             gone, "nearer rail than snap" reworded. `index.ts`:
+             `chatRailApi` becomes `chatColumn`.
+          4. The old name in `shell/README.md`, `app/ui/README.md`,
+             `docs/04-current-state.md` § 2 and Queue 105; the
+             findings and Done keep it.
+          5. Grep for the old names, type check, build,
+             `project_check`, the review. Nothing on the page changes.
     iii. Checks and the review (`REVIEW.md`), with the whole-project
        look.
 
