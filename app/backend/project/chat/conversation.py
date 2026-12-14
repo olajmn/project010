@@ -76,29 +76,21 @@ def build_messages(
     return messages
 
 
-def past_turns(
-    history: list[dict],
-    nodes: list | None = None,
-) -> list[dict]:
+def past_turns(history: list[dict], nodes: list) -> list[dict]:
     """Saved chat turns as alternating user/assistant messages, oldest
     first. Map edits and the project's first record carry no chat turn
     and are skipped.
 
-    With `nodes` (the tree now), a turn's part is named by its path, as
+    A turn's part is named from `nodes` (the tree now): by its path, as
     it is called today, with its name then after a rename, or marked as
-    removed; without, by the label saved with the turn."""
+    removed."""
     turns: list[dict] = []
     for record in history:
         if record.get("event") != "chat":
             continue
         note = record.get("message") or ""
         reply = record.get("reply") or ""
-        then = record.get("map_focus")
-        part = (
-            then
-            if nodes is None
-            else _part_name(then, record.get("focus_node_id"), nodes)
-        )
+        part = _part_name(record.get("map_focus"), record.get("focus_node_id"), nodes)
         focus = part or _day_tag(record.get("focus_day"))
         turns.append({"role": "user", "content": _with_focus(note, focus)})
         turns.append({"role": "assistant", "content": reply})
@@ -207,12 +199,12 @@ def _within(lines: list[str], max_tokens: int, unit: str) -> str:
 def _part_name(then: str | None, node_id: str | None, nodes: list) -> str | None:
     """A part as the model is told about it: its path from the top
     ("Rooms / Planning"), with "(then called <then>)" after a rename, or
-    "<then> (since removed)" when it is no longer in the tree. Without an
-    id, the label saved with the turn."""
+    "<then> (since removed)" when it is no longer in the tree; none
+    without an id."""
     then = (then or "").strip()
     wanted = (node_id or "").strip()
     if not wanted:
-        return then or None
+        return None
     path = find_path(nodes, wanted)
     if path is None:
         return f"{then}{_REMOVED}" if then else None

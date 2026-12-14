@@ -51,8 +51,6 @@ export type IsolateChat = {
 
 export type IsolateChatOptions = {
   threadEl: HTMLDivElement;
-  /** Map a focus label to a node id when history omitted focus_node_id. */
-  resolveNodeId?: (label: string) => string | null;
   /** A node's current label from the map, or null if it is gone. */
   labelForNodeId?: (nodeId: string) => string | null;
   /** Re-render the workspace after isolate / show-full. */
@@ -77,9 +75,9 @@ function frameTitle(frame: Frame): string {
   return frame.context ? `“${frame.name}” (in ${frame.context})` : `“${frame.name}”`;
 }
 
-/** What a message's About-frame is: its node (by id when saved, else by
- * label), or its day of changes. `key` groups messages; `name` is shown:
- * the node's current label when the map still has it. */
+/** What a message's About-frame is: its node, by id, or its day of
+ * changes. `key` groups messages; `name` is shown: the node's current
+ * label when the map still has it. */
 function frameOf(
   message: ChatMessage,
   labelForNodeId?: (nodeId: string) => string | null,
@@ -105,7 +103,6 @@ function frameOf(
       path: message.focus_path,
     };
   }
-  if (focus) return { key: focus, name: focus, day: null };
   const day = message.focus_day?.trim();
   if (day) return { key: `day:${day}`, name: changesDayName(day), day };
   return null;
@@ -114,7 +111,7 @@ function frameOf(
 // 3. Public API
 
 export function createIsolateChat(options: IsolateChatOptions): IsolateChat {
-  const { threadEl, resolveNodeId, labelForNodeId, onChange } = options;
+  const { threadEl, labelForNodeId, onChange } = options;
   const frameFor = (message: ChatMessage): Frame | null =>
     frameOf(message, labelForNodeId);
   let isolatedFocus: Frame | null = null;
@@ -188,7 +185,6 @@ export function createIsolateChat(options: IsolateChatOptions): IsolateChat {
           const frame = document.createElement("div");
           frame.className = "chat-focus-section";
           const nodeId = message.focus_node_id?.trim();
-          if (focus) frame.dataset.focusLabel = focus;
           if (nodeId) frame.dataset.focusNodeId = nodeId;
           if (current.day) frame.dataset.focusDay = current.day;
           if (current.day && onDayClick) {
@@ -196,17 +192,10 @@ export function createIsolateChat(options: IsolateChatOptions): IsolateChat {
             frame.classList.add("is-clickable");
             frame.title = `Talk about ${current.name} again`;
             frame.addEventListener("click", () => onDayClick(day));
-          } else if (focus && onFocusClick && !current.removed) {
+          } else if (focus && nodeId && onFocusClick && !current.removed) {
             frame.classList.add("is-clickable");
             frame.title = `Select “${focus}” on the map`;
-            frame.addEventListener("click", () => {
-              const label = frame.dataset.focusLabel || focus;
-              const id =
-                frame.dataset.focusNodeId ||
-                resolveNodeId?.(label) ||
-                null;
-              if (id) onFocusClick(id, label);
-            });
+            frame.addEventListener("click", () => onFocusClick(nodeId, focus));
           }
           const header = document.createElement("div");
           header.className = "chat-focus-header";
@@ -231,13 +220,6 @@ export function createIsolateChat(options: IsolateChatOptions): IsolateChat {
         } else {
           section = null;
         }
-      } else if (
-        focus &&
-        section &&
-        message.focus_node_id &&
-        !section.dataset.focusNodeId
-      ) {
-        section.dataset.focusNodeId = message.focus_node_id.trim();
       }
       (section ?? threadEl).appendChild(messageRow(message));
     }

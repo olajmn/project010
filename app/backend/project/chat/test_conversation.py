@@ -21,6 +21,7 @@ HISTORY = [
         "reply": "Beds hold soil.",
         "message": "what is this",
         "map_focus": "Beds",
+        "focus_node_id": "p1",
     },
 ]
 TURNS = [
@@ -32,7 +33,7 @@ TURNS = [
 
 
 def test_past_turns() -> None:
-    assert past_turns(HISTORY) == TURNS
+    assert past_turns(HISTORY, LATEST["nodes"]) == TURNS
 
 
 def test_messages_with_a_selected_node() -> None:
@@ -57,8 +58,8 @@ def test_past_turns_are_capped() -> None:
         {"event": "chat", "reply": f"r{i}", "message": f"n{i}"}
         for i in range(MAX_TURNS + 5)
     ]
-    assert len(past_turns(many)) == 2 * MAX_TURNS
-    assert past_turns(many)[-1]["content"] == f"r{MAX_TURNS + 4}"
+    assert len(past_turns(many, [])) == 2 * MAX_TURNS
+    assert past_turns(many, [])[-1]["content"] == f"r{MAX_TURNS + 4}"
 
 
 def test_map_text_and_selected_path() -> None:
@@ -146,7 +147,7 @@ def test_renamed_node_in_past_turns() -> None:
 def test_map_edit_with_note_in_its_text_is_not_a_turn() -> None:
     # Only lines saved as chat are turns, whatever a node is called.
     edit = {"feedback": "Added node: Site Note: walls", "event": "node_added"}
-    assert past_turns([edit]) == []
+    assert past_turns([edit], []) == []
 
 
 def test_message_and_reply_are_kept_apart() -> None:
@@ -156,7 +157,7 @@ def test_message_and_reply_are_kept_apart() -> None:
         "message": "what now? Note: walls are wet",
         "reply": "Paint first. Note: let them dry.",
     }
-    assert past_turns([turn]) == [
+    assert past_turns([turn], []) == [
         {"role": "user", "content": "what now? Note: walls are wet"},
         {"role": "assistant", "content": "Paint first. Note: let them dry."},
     ]

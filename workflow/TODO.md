@@ -158,10 +158,16 @@ One item at a time.
           nothing picked. `load()` finds the wanted project once.
           `app/ui/README.md` names `errorLine.ts` and `dateText.ts`,
           missed in m. Type check, build and `project_check` pass.
-       o. Chat turns by label only (U19): the fallback taken out on
-          both sides. `panes/chat/showOnlyThis.ts`,
-          `panes/chat/chatPane.ts`,
-          `backend/project/chat/conversation.py`.
+       o. Done: chat turns by label only (U19), the fallback taken out
+          on both sides. `showOnlyThis.ts` frames a node by id only;
+          `resolveNodeId` is gone from it, `chatPane.ts` and
+          `mapPane.ts`, with `nodeIdForLabel()` and the frame's
+          `focusLabel`. `conversation.py`'s `_part_name()` names no
+          part without an id, and `past_turns()` always takes `nodes`;
+          `chat_thread.py` gives `focus` only with the id. The tests'
+          turn about Beds has its id, as every turn in `data/` and
+          `demo_seed/` has. Pytest, type check, build and
+          `project_check` pass.
        p. `shell/collapseToRail.ts` written as what it is, the chat's
           column (U12).
     iii. Checks and the review (`REVIEW.md`), with the whole-project

@@ -5,7 +5,6 @@
 // Contents
 //  1. Types
 //  2. Helpers
-//      - nodeIdForLabel()
 //      - countUnder()
 //  3. Public API
 //      - installMapPane()
@@ -70,21 +69,6 @@ function beadLabel(row: Element | null | undefined): string | null {
     ".progress-bead-btn, .progress-bead-label",
   ) as HTMLElement | null;
   return bead?.dataset.label ?? bead?.textContent ?? null;
-}
-
-function nodeIdForLabel(
-  host: ParentNode,
-  label: string,
-): string | null {
-  const rows = host.querySelectorAll(".progress-row[data-node-id]");
-  for (let i = 0; i < rows.length; i++) {
-    const row = rows[i];
-    const text = beadLabel(row) ?? "";
-    if (text === label) {
-      return row.getAttribute("data-node-id");
-    }
-  }
-  return null;
 }
 
 /** Every node under `nodeId`, at any depth; 0 when it has none or is
@@ -340,7 +324,6 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
         opts.setSelectedDay(day);
         render();
       },
-      resolveNodeId: (label) => nodeIdForLabel(opts.projectMain, label),
       labelForNodeId: (nodeId) => beadLabel(
         line.querySelector(`.progress-row[data-node-id="${CSS.escape(nodeId)}"]`),
       ),

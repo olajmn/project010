@@ -19,8 +19,7 @@ def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]
     user line (the note) and one agent line (the reply).
 
     When a turn was map-focused (Talk about this / Looking at), both
-    lines carry `focus: "<node label>"` (and `focus_node_id` when known)
-    so the UI can frame that stretch, show where it ends, and re-select
+    lines carry `focus: "<node label>"` and `focus_node_id`, so the UI can frame that stretch, show where it ends, and re-select
     the node from the frame. A turn about a day of changes carries
     `focus_day` (YYYY-MM-DD) instead.
 
@@ -56,17 +55,16 @@ def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]
         focus_id = (record.get("focus_node_id") or "").strip() or None
         extra: dict = {}
         day = (record.get("focus_day") or "").strip() or None
-        if focus:
+        if focus and focus_id:
             extra["focus"] = focus
-            if focus_id:
-                extra["focus_node_id"] = focus_id
-                path = find_path(tree, focus_id) if tree is not None else None
-                if tree is not None and path is None:
-                    extra["removed"] = True
-                elif path is not None:
-                    extra["focus_path"] = path_label(path)
-                    if focus_id in contexts:
-                        extra["focus_context"] = contexts[focus_id]
+            extra["focus_node_id"] = focus_id
+            path = find_path(tree, focus_id) if tree is not None else None
+            if tree is not None and path is None:
+                extra["removed"] = True
+            elif path is not None:
+                extra["focus_path"] = path_label(path)
+                if focus_id in contexts:
+                    extra["focus_context"] = contexts[focus_id]
         elif day:
             extra["focus_day"] = day
         created_at = record.get("created_at")

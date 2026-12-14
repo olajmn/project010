@@ -27,7 +27,6 @@ export type ChatPane = {
   fillProject: (opts: {
     project: ProjectView;
     onSelectNode: (nodeId: string, label: string) => void;
-    resolveNodeId: (label: string) => string | null;
     /** A node's current label, so chat frames show today's name. */
     labelForNodeId: (nodeId: string) => string | null;
     selectedNodeId: string | null;
@@ -59,12 +58,10 @@ export function installChatPane(opts: ChatPaneOpts): ChatPane {
     opts.currentStateToggle,
   );
 
-  let resolveNodeIdLive: ((label: string) => string | null) | null = null;
   let labelForNodeIdLive: ((nodeId: string) => string | null) | null = null;
 
   const isolateChat = createIsolateChat({
     threadEl: opts.threadEl,
-    resolveNodeId: (label) => resolveNodeIdLive?.(label) ?? null,
     labelForNodeId: (nodeId) => labelForNodeIdLive?.(nodeId) ?? null,
     onChange: opts.onIsolateChange,
   });
@@ -82,13 +79,11 @@ export function installChatPane(opts: ChatPaneOpts): ChatPane {
     markChosen: (chosen) => isolateChat.markChosen(chosen),
     removedFocus: () => isolateChat.removedFocus(),
     fillEmpty: (placeholder) => {
-      resolveNodeIdLive = null;
       labelForNodeIdLive = null;
       fillPlaceholder(placeholder);
       currentStatePanel.fill(null);
     },
-    fillProject: ({ project, onSelectNode, resolveNodeId, labelForNodeId, selectedNodeId, selectedDay, onSelectDay }) => {
-      resolveNodeIdLive = resolveNodeId;
+    fillProject: ({ project, onSelectNode, labelForNodeId, selectedNodeId, selectedDay, onSelectDay }) => {
       labelForNodeIdLive = labelForNodeId;
       isolateChat.fill(
         project.thread ?? [],
