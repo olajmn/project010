@@ -6,11 +6,12 @@ The frame around the workspace's three columns, not what is in them.
 
 - `columnWidths.ts`: the columns' widths and their resize handles.
 - `collapseToRail.ts`: a column that snaps shut when dragged past its minimum.
+- `pointerDrag.ts`: a drag on a handle, for the columns and the Current state panel.
 - `chatCurtain.ts`: the chat lying over the map when the window is too narrow.
 - `tip.ts`: the hover label for buttons that show only a symbol.
 - `busyButton.ts`: a button marked busy while it waits.
 
-What it needs: nothing outside itself. What it gives: the frame to `index.ts`, and the tip and the busy button to every area.
+What it needs: nothing outside itself. What it gives: the frame to `index.ts`, and the tip, the busy button and the pointer drag to every area.
 
 ## Rules
 

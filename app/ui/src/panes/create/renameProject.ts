@@ -1,9 +1,12 @@
 /**
  * Click the map title to rename the project. The map only paints the
- * label; this file owns the edit. The chat does not call it.
+ * label; this file owns the edit, in place (shared/editInPlace.ts). The
+ * chat does not call it.
  */
 
-export type RenameHandler = (name: string) => void | Promise<void>;
+import { editInPlace } from "../../shared/editInPlace.js";
+
+type RenameHandler = (name: string) => Promise<void>;
 
 export function installTitleRename(
   nameText: HTMLElement,
@@ -20,7 +23,12 @@ export function installTitleRename(
     if (nameText.parentElement?.querySelector(".progress-name-input")) {
       return;
     }
-    openEditor(nameText, storedName, onRename);
+    editInPlace(nameText, {
+      value: storedName,
+      className: "progress-name-input",
+      ariaLabel: "Project name",
+      onSave: onRename,
+    });
   };
 
   nameText.addEventListener("click", start);
@@ -28,53 +36,5 @@ export function installTitleRename(
     if (event.key === "Enter" || event.key === " ") {
       start(event);
     }
-  });
-}
-
-function openEditor(
-  nameText: HTMLElement,
-  storedName: string,
-  onRename: RenameHandler,
-): void {
-  const input = document.createElement("input");
-  input.type = "text";
-  input.className = "progress-name-input";
-  input.value = storedName;
-  input.setAttribute("aria-label", "Project name");
-  nameText.replaceWith(input);
-  input.focus();
-  input.select();
-
-  let closed = false;
-  const restore = (): void => {
-    if (input.parentElement) {
-      input.replaceWith(nameText);
-    }
-  };
-  const finish = (save: boolean): void => {
-    if (closed) return;
-    closed = true;
-    const next = input.value.trim();
-    if (!save || !next || next === storedName) {
-      restore();
-      return;
-    }
-    void Promise.resolve(onRename(next)).catch(() => {
-      restore();
-    });
-  };
-
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      finish(true);
-    } else if (event.key === "Escape") {
-      event.preventDefault();
-      finish(false);
-    }
-  });
-  input.addEventListener("blur", () => finish(true));
-  input.addEventListener("pointerdown", (event) => {
-    event.stopPropagation();
   });
 }

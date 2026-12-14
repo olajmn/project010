@@ -14,6 +14,7 @@ import {
   installCollapseRail,
   type CollapseRailApi,
 } from "./collapseToRail.js";
+import { installPointerDrag } from "./pointerDrag.js";
 
 // 1. Three-column rules (edit here)
 //
@@ -136,9 +137,6 @@ function installColumnResize(opts: ColumnResizeOpts): ColumnResizeApi {
   const stored = Number(localStorage.getItem(opts.storageKey));
   apply(Number.isFinite(stored) && stored > 0 ? stored : opts.defaultWidth);
 
-  let dragging = false;
-  let activePointerId: number | null = null;
-
   const persist = (): void => {
     const raw = getComputedStyle(opts.container).getPropertyValue(opts.cssVar);
     const px = Number.parseFloat(raw);
@@ -147,71 +145,17 @@ function installColumnResize(opts: ColumnResizeOpts): ColumnResizeApi {
     }
   };
 
-  const endDrag = (): void => {
-    if (!dragging) return;
-    dragging = false;
-    document.body.classList.remove(opts.bodyClass);
-    window.removeEventListener("pointerup", onWindowUp);
-    window.removeEventListener("pointercancel", onWindowUp);
-    window.removeEventListener("blur", onWindowBlur);
-    if (activePointerId != null) {
-      try {
-        opts.handle.releasePointerCapture(activePointerId);
-      } catch {
-        /* already released */
-      }
-      activePointerId = null;
-    }
-  };
-
-  const finishDrag = (): void => {
-    if (!dragging) return;
-    endDrag();
-    persist();
-  };
-
-  const onMove = (event: PointerEvent) => {
-    if (!dragging) return;
-    if (activePointerId != null && event.pointerId !== activePointerId) return;
-    apply(
-      opts.widthFromPointer(event.clientX, opts.container.getBoundingClientRect()),
-    );
-  };
-
-  const onUp = (event: PointerEvent) => {
-    if (activePointerId != null && event.pointerId !== activePointerId) return;
-    finishDrag();
-  };
-
-  const onWindowUp = (event: PointerEvent) => {
-    if (activePointerId != null && event.pointerId !== activePointerId) return;
-    finishDrag();
-  };
-
-  const onWindowBlur = (): void => {
-    finishDrag();
-  };
-
-  const onLostCapture = (event: PointerEvent) => {
-    if (activePointerId != null && event.pointerId !== activePointerId) return;
-    finishDrag();
-  };
-
-  opts.handle.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
-    event.preventDefault();
-    dragging = true;
-    activePointerId = event.pointerId;
-    opts.handle.setPointerCapture(event.pointerId);
-    document.body.classList.add(opts.bodyClass);
-    window.addEventListener("pointerup", onWindowUp);
-    window.addEventListener("pointercancel", onWindowUp);
-    window.addEventListener("blur", onWindowBlur);
+  installPointerDrag(opts.handle, {
+    bodyClass: opts.bodyClass,
+    onMove: (event) =>
+      apply(
+        opts.widthFromPointer(
+          event.clientX,
+          opts.container.getBoundingClientRect(),
+        ),
+      ),
+    onEnd: persist,
   });
-  opts.handle.addEventListener("pointermove", onMove);
-  opts.handle.addEventListener("pointerup", onUp);
-  opts.handle.addEventListener("pointercancel", onUp);
-  opts.handle.addEventListener("lostpointercapture", onLostCapture);
 
   const refit = (): void => {
     const raw = getComputedStyle(opts.container).getPropertyValue(opts.cssVar);

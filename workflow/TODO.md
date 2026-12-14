@@ -110,21 +110,25 @@ One item at a time.
           climbs to a visible row once. U11's comment needed no change:
           the thread still draws "About …" (f). pytest, type check,
           build and `project_check` pass.
-       k. The pointer drag and the edit-in-place, each written once
-          (U10, U20, U30). `shell/columnWidths.ts`,
-          `shell/collapseToRail.ts`,
-          `panes/chat/currentState/resizePanel.ts`,
-          `panes/canvas/renameNode.ts`, `panes/create/renameProject.ts`,
-          and a new shared file for each.
+       k. Done: the pointer drag and the edit-in-place, each written
+          once (U10, U20, U30). `shell/pointerDrag.ts` holds the
+          capture, the one pointer and every way a drag ends, for the
+          two columns and the Current state panel, which now also ends
+          its drag on blur and takes only the left button.
+          `shared/editInPlace.ts` holds the field, Enter, Escape and
+          blur, for a node's name and the project's title. U30's undo
+          errors went to m. Type check, build and `project_check`
+          pass.
        l. The small box beside a control, written once (U21, U25).
           `shared/openPopover.ts`, `panes/canvas/addMenu.ts`,
           `panes/canvas/drawNodes.ts`,
           `panes/canvas/savedTrees/insertTree.ts`,
           `panes/chat/commands/menu.ts`.
        m. The error line, the busy state and the time format, each
-          written once (U24, U34, U22, U39's `timeOf()`). The files U24
-          and U34 name, `panes/chat/messageRow.ts`,
-          `settings/logList.ts`.
+          written once (U24, U34, U22, U39's `timeOf()`, U30's undo
+          errors). The files U24 and U34 name,
+          `panes/chat/messageRow.ts`, `settings/logList.ts`,
+          `panes/canvas/undo.ts`.
        n. The selection fields in `index.ts` set and cleared in one
           place (U11).
        o. Chat turns by label only (U19): the fallback taken out on

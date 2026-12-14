@@ -5,6 +5,7 @@ What more than one area uses, and none owns.
 ## What belongs here
 
 - The popover box, a small box next to what it is about: `placePopover.ts` places it, `openPopover.ts` opens it, `confirmPopover.ts` asks "are you sure?" with it.
+- `editInPlace.ts`: a name edited in a text field in its own place (a node, the project's title).
 - `projectOrder.ts`: an account's projects in order, and a project's short id for the map.
 
 What it needs: `ids.ts` and `dataShapes.ts`. What it gives: the above, to the areas.

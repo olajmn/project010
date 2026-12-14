@@ -9,6 +9,8 @@
 //  2. Public API
 //      - installCollapseRail()
 
+import { installPointerDrag } from "./pointerDrag.js";
+
 // 1. Types
 
 export type CollapseRailOpts = {
@@ -53,8 +55,6 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
   let collapsed = localStorage.getItem(opts.collapsedStorageKey) === "1";
   /** Open width as a share of `shareOf`; null until the first drag. */
   let openShare = readStoredShare(opts);
-  let dragging = false;
-  let activePointerId: number | null = null;
   /** Prior pointer width this drag — edge-trigger snap/expand. */
   let prevRaw: number | null = null;
 
@@ -89,32 +89,13 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
     );
   };
 
-  const endDrag = (): void => {
-    if (!dragging) return;
-    dragging = false;
-    prevRaw = null;
-    document.body.classList.remove(opts.bodyClass);
-    window.removeEventListener("pointerup", onWindowUp);
-    window.removeEventListener("pointercancel", onWindowUp);
-    window.removeEventListener("blur", onWindowBlur);
-    if (activePointerId != null) {
-      try {
-        opts.handle.releasePointerCapture(activePointerId);
-      } catch {
-        /* already released */
-      }
-      activePointerId = null;
-    }
-  };
-
-  /** Persist from final width, then clear drag (idempotent).
-   *  Collapse/expand flip only via edge-trigger mid-drag. Release must
-   *  not undo either just because the pointer still sits on the wrong
-   *  side of a threshold — once flipped, that state sticks. */
+  /** Persist from the final width. Collapse/expand flip only via
+   *  edge-trigger mid-drag. Release must not undo either just because the
+   *  pointer still sits on the wrong side of a threshold — once flipped,
+   *  that state sticks. */
   const finishDrag = (raw: number | null): void => {
-    if (!dragging) return;
     const final = raw ?? prevRaw;
-    endDrag();
+    prevRaw = null;
     if (final == null) return;
 
     if (collapsed) {
@@ -146,8 +127,6 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
   syncDom();
 
   const onMove = (event: PointerEvent): void => {
-    if (!dragging) return;
-    if (activePointerId != null && event.pointerId !== activePointerId) return;
     const raw = pointerWidth(event);
     const prev = prevRaw;
     prevRaw = raw;
@@ -169,42 +148,14 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
     opts.applyWidth(clampOpen(raw));
   };
 
-  const onUp = (event: PointerEvent): void => {
-    if (activePointerId != null && event.pointerId !== activePointerId) return;
-    finishDrag(pointerWidth(event));
-  };
-
-  const onWindowUp = (event: PointerEvent): void => {
-    if (activePointerId != null && event.pointerId !== activePointerId) return;
-    finishDrag(pointerWidth(event));
-  };
-
-  const onWindowBlur = (): void => {
-    finishDrag(null);
-  };
-
-  const onLostCapture = (event: PointerEvent): void => {
-    if (activePointerId != null && event.pointerId !== activePointerId) return;
-    // Capture dropped without a clean pointerup (tab switch, OS gesture, …).
-    finishDrag(null);
-  };
-
-  opts.handle.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
-    event.preventDefault();
-    dragging = true;
-    activePointerId = event.pointerId;
-    prevRaw = pointerWidth(event);
-    opts.handle.setPointerCapture(event.pointerId);
-    document.body.classList.add(opts.bodyClass);
-    window.addEventListener("pointerup", onWindowUp);
-    window.addEventListener("pointercancel", onWindowUp);
-    window.addEventListener("blur", onWindowBlur);
+  installPointerDrag(opts.handle, {
+    bodyClass: opts.bodyClass,
+    onStart: (event) => {
+      prevRaw = pointerWidth(event);
+    },
+    onMove,
+    onEnd: (event) => finishDrag(event ? pointerWidth(event) : null),
   });
-  opts.handle.addEventListener("pointermove", onMove);
-  opts.handle.addEventListener("pointerup", onUp);
-  opts.handle.addEventListener("pointercancel", onUp);
-  opts.handle.addEventListener("lostpointercapture", onLostCapture);
 
   // The window, and the sidebar beside it, both change the container.
   new ResizeObserver(refit).observe(opts.container);

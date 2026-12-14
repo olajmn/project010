@@ -1,11 +1,12 @@
-// Height drag on the Current state panel above the chat — same separator idiom as
-// the sidebar / chat column grips (`shell/columnWidths.ts`).
+// Height drag on the Current state panel above the chat, and the height it keeps.
 //
 // Contents
 //  1. Stored height
 //      - applyStoredPanelHeight()
 //  2. Drag
 //      - installPanelResize()
+
+import { installPointerDrag } from "../../../shell/pointerDrag.js";
 
 // Key kept from the chart this panel replaced, so a pinned height survives.
 const HEIGHT_KEY = "projects.chartHeightPx";
@@ -68,48 +69,37 @@ export function installPanelResize(
   panel: HTMLElement,
   handle: HTMLElement,
 ): void {
-  let dragging = false;
   let startY = 0;
   let startH = 0;
   let maxH = FALLBACK_MAX_HEIGHT;
 
-  handle.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    dragging = true;
-    handle.setPointerCapture(event.pointerId);
-    startY = event.clientY;
-    startH = panel.getBoundingClientRect().height;
-    maxH = maxPanelHeight(panel);
-    document.body.classList.add("is-resizing-current-state");
-  });
-
-  handle.addEventListener("pointermove", (event) => {
-    if (!dragging) return;
-    const nextH = Math.min(
-      maxH,
-      Math.max(
-        MIN_PANEL_HEIGHT,
-        Math.round(startH + (event.clientY - startY)),
-      ),
-    );
-    applyPanelHeight(panel, nextH);
-  });
-
-  const end = (event: PointerEvent) => {
-    if (!dragging) return;
-    dragging = false;
-    handle.releasePointerCapture(event.pointerId);
-    document.body.classList.remove("is-resizing-current-state");
-    try {
-      localStorage.setItem(
-        HEIGHT_KEY,
-        String(Math.round(panel.getBoundingClientRect().height)),
+  installPointerDrag(handle, {
+    bodyClass: "is-resizing-current-state",
+    onStart: (event) => {
+      event.stopPropagation();
+      startY = event.clientY;
+      startH = panel.getBoundingClientRect().height;
+      maxH = maxPanelHeight(panel);
+    },
+    onMove: (event) => {
+      const nextH = Math.min(
+        maxH,
+        Math.max(
+          MIN_PANEL_HEIGHT,
+          Math.round(startH + (event.clientY - startY)),
+        ),
       );
-    } catch {
-      /* private mode / quota — pin is best-effort */
-    }
-  };
-  handle.addEventListener("pointerup", end);
-  handle.addEventListener("pointercancel", end);
+      applyPanelHeight(panel, nextH);
+    },
+    onEnd: () => {
+      try {
+        localStorage.setItem(
+          HEIGHT_KEY,
+          String(Math.round(panel.getBoundingClientRect().height)),
+        );
+      } catch {
+        /* private mode / quota — pin is best-effort */
+      }
+    },
+  });
 }
