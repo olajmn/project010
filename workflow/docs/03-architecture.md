@@ -31,7 +31,7 @@ The API reaches Storage only through the hall, except where it sets the demo's s
 
 What the model is sent is built in the hall (`project/chat/conversation.py`), and Model fits it to the context and sends it, so the hall imports Model and Model imports nothing of the hall ([[05-decisions]] #100).
 
-Where the code does not fit yet is `TODO.md` 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+Where the code does not fit yet is `TODO.md` 96, 98, 99 and 103. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
 
 ## 2. The layers
 

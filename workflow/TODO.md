@@ -17,7 +17,7 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 95 — The folder dialog in the server process
+- 103 — The folder dialog and the walk in the API
 - 98 — The demo's setting kept together, and `app/`'s readme
 - 80 — Settings: rows, Archive, and details pages
 
@@ -85,16 +85,17 @@ waits until it is chosen.
 
 ### Backend and code
 
-95. **The folder dialog in the server process**
-    - Kind: Question
-    - Status: raised
-    - From: 90 (i. d.)
+103. **The folder dialog and the walk in the API**
+    - Kind: Step
+    - Status: agreed
+    - From: 95
 
-    `tree/add_folder/choose.py` opens a macOS dialog from the
-    server, a setting inside the hall (The front); it works only when
-    the server runs on the user's Mac. Done when it is decided where
-    the dialog belongs (the setting, `app/server.py`'s side, or the
-    browser) and how the hall gets the folder.
+    `choose.py`, `walk.py`, `rules.py` and `test_walk.py` move from
+    `project/tree/add_folder/` to `api/folder/`, with its readme;
+    `/api/choose-folder` moves to `routes/setting.py`, and
+    `import_map_folder()` takes a forest of names and paths, walked by
+    the API ([[05-decisions]] #102). Done when the hall reads no disk
+    and Add folder works as before.
 
 77. **Everything is held, and projects are nodes** (Step, **parked**
     2026-10-26 for the user-experience pass; next large step) — a
@@ -276,6 +277,12 @@ choice.
   architecture. After 93 to 99, so the folders' content sits right
   first.
 
+- **Add folder in the browser** — a folder chosen in the page
+  (`<input webkitdirectory>`) instead of a dialog on the server's
+  machine, so Add folder would work wherever the server runs, the demo
+  too. The browser gives names and relative paths only, so nodes would
+  lose their absolute path ([[05-decisions]] #102).
+
 - **Time, from the agent idea** — questions from when the app was meant
   to be an agent that follows the user over time, not part of the map
   and chat today: what a session or visit is, to say "since last time"
@@ -342,6 +349,10 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 95 — 2026-12-14 — The folder dialog in the server process.
+  Answered: the dialog, the walk and its rules move to `api/folder/`,
+  and the hall gets a forest of names and paths ([[05-decisions]]
+  #102). The move is Queue 103; a dialog in the browser is in Ideas.
 - 99 — 2026-12-14 — The routes split by the hall's parts.
   `backend/api/routes/` holds one `APIRouter` file per part:
   `record.py` (with the timeline), `tree.py`, `changes.py`,
@@ -468,16 +479,6 @@ line; their history is in `docs/05-decisions.md` and git.
   took the old `current/` targets out of `tools/docs_lint.py`; the
   other outgrown first lines it found are in 80, 86, 91, 93 and 95.
   The account calls go through the hall with 86.
-- 89 — 2026-12-14 — `foundation/`: taken out or put to use. Answered:
-  moved to the branch `parked/foundation` (at 486c897) and removed
-  from the code ([[05-decisions]] #97). Its 14 files out of
-  `app/backend/`, its `exclude` entry out of `app/pyproject.toml`, its
-  lines out of `docs/03-architecture.md` § 1 and
-  `docs/04-current-state.md`, and Parallel paths P1 and P2 out. § 1's
-  list of open items also brought up to date after 94 and 97.
-  Checked with `workflow.tools.project_check` (no problems), 185 tests
-  passed (33 fewer, `foundation/`'s own), `docs_lint` clean; the
-  review found nothing more. The branch is local only.
 
 ## Parallel paths
 

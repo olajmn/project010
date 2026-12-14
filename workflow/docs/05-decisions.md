@@ -1232,6 +1232,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; one file, and the callers' imports.
 
+## 102. 2026-12-14 — The folder on the server's machine is read by the API
+
+**Decision:** The folder dialog (`choose.py`), the walk (`walk.py`) and what it leaves out (`rules.py`), with their test, move from `project/tree/add_folder/` to `api/folder/`. The route `/api/choose-folder` moves from `routes/tree.py` to `routes/setting.py`; its URL stays. The folder route walks the path in the API and hands the hall a forest of names and paths, which `import_map_folder()` takes as `import_map_outline()` takes its forest. The hall no longer reads the disk. `TODO.md` 95, 103.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** the dialog beside `app/server.py` (the API would import the file that imports it); the dialog in the browser (it gives names and relative paths, never an absolute path, so nodes would lose their path; a larger step, kept in `TODO.md` § Ideas); a fourth portico for the folders on the server's machine (a change to the architecture's parts for about 100 lines); the hall keeping the walk (the folder on disk would still reach the hall without a portico).
+
+**Why this choice:** Which machine the server runs on, and what a dialog there can show, is the setting the hall runs in. The center names no setting (`global-standards/FORM.md` § 3, The front), so the dialog sits outside it, as the demo's sandbox (#98) and the provider (#99) do. The folder on disk lies outside the hall, and what lies outside reaches the hall only through a portico (A portico); the API already holds the dialog, so the walk sits beside it, and the hall gets plain data in a shape it already has.
+
+**Reversible?** Yes; three files and a test move back, and `import_map_folder()` takes a path again.
+
 ## See also
 
 - [[03-architecture]]
