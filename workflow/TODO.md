@@ -11,13 +11,45 @@ at the end.
 
 One item at a time.
 
+100. **What the model is sent moves into the hall**
+    - Kind: Step
+    - Status: agreed
+    - From: 92
+
+    As [[05-decisions]] #100 says: `conversation.py` and
+    `chat_prompt.py` move from `model/brief/` to `project/chat/`, and
+    `budget.py` stays in Model. Done when no module under `model/`
+    imports `backend.project`, `model/brief/` is gone, and the readmes,
+    docstrings and docs name the new places.
+
+    `budget.py` and its test move up to `model/`, since `brief/` would
+    otherwise hold one file. File and function names stay.
+    `conversation.py` keeps importing `CHARS_PER_TOKEN` from
+    `budget.py` and `PROMPT_TOKENS` from `client.py`: hall to Model.
+
+    i. `git mv` `conversation.py`, `chat_prompt.py` and
+       `test_conversation.py` to `project/chat/`; their imports and
+       `chat/reply.py`'s follow.
+    ii. `git mv` `budget.py` and `test_budget.py` to `model/`; imports
+       follow; `model/brief/` removed.
+    iii. Text in the code: `model/__init__.py`, `chat/README.md`,
+       `chat/commands/__init__.py`, `chat_thread.py`, `reply.py`,
+       `current_state/build_current_state.py`, `node/tree_as_text.py`,
+       `model/client.py`.
+    iv. Docs: [[03-architecture]] § 1 (Model's row, 92 out of the
+       list), [[04-current-state]], [[chat]], [[02-product]]. Dated
+       decisions keep their paths.
+    v. Checks: `workflow.tools.project_check`, the full pytest run,
+       `docs_lint.py`.
+    vi. Review (`REVIEW.md`).
+
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 92 — What the model is sent: the hall's or Model's
+- 100 — What the model is sent moves into the hall (active)
 - 93 — One clock
 - 96 — Shared UI pieces out of the panes
 - 99 — The routes split by the hall's parts
@@ -78,25 +110,6 @@ waits until it is chosen.
     Parallel paths P7 follows the move.
 
 ### Backend and code
-
-92. **What the model is sent: the hall's or Model's**
-    - Kind: Question
-    - Status: proposed
-    - From: 90 (ii. b.)
-
-    Hall and Model import each other: `chat/reply.py` uses
-    `model/brief/`, and `model/brief/conversation.py` reads
-    `project/current_state/` and `project/node/`. What the model is
-    sent is built from the project, so either the brief is hall work
-    held in a portico, or the portico reaches into the hall. Done when
-    it is decided where the brief belongs, and the import runs one way.
-
-    Proposed (2026-12-14): `conversation.py` and `chat_prompt.py` move
-    into the hall (`project/chat/`), `budget.py` stays in Model, so the
-    hall builds the text and Model fits and sends it; the import then
-    runs hall to Model only, as with Storage. The other way, the hall
-    handing Model plain data, still leaves Model knowing what a node and
-    a day are.
 
 93. **One clock**
     - Kind: Step
@@ -369,6 +382,9 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 92 — 2026-12-14 — What the model is sent: the hall's or Model's.
+  Answered: the brief is built in the hall, and Model fits and sends
+  it ([[05-decisions]] #100). The move is Step 100.
 - 91 — 2026-12-14 — The hall's parts named for what they do, not for
   the screen. `backend/project/panes/` is gone: `create/` is
   `record/`, `canvas/` is `tree/`, `chat/` is `project/chat/` with
@@ -479,17 +495,7 @@ line; their history is in `docs/05-decisions.md` and git.
   docstring. No code moved.
 - 66 — 2026-12-14 — Parked Time code. Not done: taken into 89, which
   asks the same of `backend/foundation/`.
-- 84 — 2026-12-14 — Stellata, answered for this project.
-  `STELLATA.md`, `STELLATA_DEFINITIONS.md` and `FORM.md` in
-  `global-standards/`, unchanged, loaded by `CLAUDE.md`, with two rows
-  in `COLLABORATION.md` § Docs; `docs/03-architecture.md` § 1 Form
-  names the hall (`backend/project/`), the porticos (API, Storage,
-  Model), no front, and each part's level relative to `app/backend/`;
-  later sections numbered one higher, references updated. No new
-  readmes ([[05-decisions]] #95, reopening #93). Checked with
-  `workflow.tools.project_check` (no problems), 218 tests passed, the
-  copies with `diff`; the whole-project review found no file grown past
-  its first line. The misfits found are 86 to 89.
+
 ## Parallel paths
 
 Dual code is allowed; **unnamed** dual code is not. Update this table

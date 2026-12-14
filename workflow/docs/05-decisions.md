@@ -1208,6 +1208,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; one import in `api/app.py`.
 
+## 100. 2026-12-14 — What the model is sent is built in the hall
+
+**Decision:** `conversation.py` and `chat_prompt.py`, which build what the model is sent from the project, move from `model/brief/` into the hall (`project/chat/`). `budget.py`, which fits a prompt to the model's context, stays in Model. The hall builds the text, and Model fits and sends it, so the import runs from the hall to Model only, as with Storage. This changes where #42 put the brief; Model keeps the wire and the fit. `TODO.md` 92.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** keeping the brief in Model, with the hall handing it plain data (Model would still know what a node, a change and a day are, so Model would still read the hall); keeping it as it is (the hall and Model import each other).
+
+**Why this choice:** What the model is sent is made of the project: its tree, its changes and its chat turns. That is the hall's work, held in no portico. A portico faces one thing outside (`docs/03-architecture.md` § 1), and Model's is the language model: which provider, how much fits, how it is sent.
+
+**Reversible?** Yes; two files and their imports move back.
+
 ## See also
 
 - [[03-architecture]]
