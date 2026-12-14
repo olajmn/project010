@@ -14,8 +14,8 @@ import { undoButtons } from "./undo.js";
 import { addNode, removeNode, renameProject } from "../../api.js";
 import { getActiveUserId, setLastProjectId } from "../../user/activeAccount.js";
 import { markHiddenSelection } from "./hiddenSelection.js";
-import { displayProjectTitle } from "../create/defaultNames.js";
-import { projectChromeId } from "../create/projectOrder.js";
+import { displayProjectTitle } from "../../shared/defaultNames.js";
+import { projectChromeId } from "../../shared/projectOrder.js";
 import { installTitleRename } from "../create/renameProject.js";
 import type { ChatPane } from "../chat/chatPane.js";
 import {
@@ -26,7 +26,7 @@ import { treeWordsElement } from "./drawNodes.js";
 import type { NodeMenuActionId } from "./drawNodes.js";
 import { installMapScale } from "./zoomAndPan/index.js";
 import { mountBottomBar } from "./bottomBar.js";
-import { askToConfirm } from "./confirmPopover.js";
+import { askToConfirm } from "../../shared/confirmPopover.js";
 import { handleNodeMenuAction } from "./nodeMenu.js";
 import type { MapNode, ProjectView } from "../../dataShapes.js";
 

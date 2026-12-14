@@ -1,0 +1,92 @@
+/* The small box every popover uses, and its rows: the node ⋯ menu, + Add,
+ * the saved-tree picker, the account switcher, the "are you sure?" box
+ * and Send to. Mirrors src/shared/ (placePopover.ts, openPopover.ts,
+ * confirmPopover.ts); an area's own file adds only what its box needs.
+ *
+ * Contents
+ *  1. The box
+ *      - .progress-menu
+ *  2. Rows
+ *      - .progress-menu-item
+ *  3. The "are you sure?" box
+ *      - .confirm-popover*
+ */
+
+/* 1. The box */
+
+.progress-menu {
+  position: fixed;
+  z-index: 40;
+  min-width: 9.5rem;
+  padding: var(--space-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-popover);
+  background: var(--surface-lifted);
+  /* Same surface as the chat / command menu. */
+  box-shadow: var(--shadow-popover);
+}
+
+.progress-menu[hidden] {
+  display: none;
+}
+
+/* 2. Rows */
+
+.progress-menu-item {
+  display: block;
+  width: 100%;
+  padding: 0.3rem 0.55rem;
+  border: none;
+  border-radius: var(--radius-node);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.progress-menu-item:hover:not(:disabled),
+.progress-menu-item:focus-visible {
+  /* Tint from the text colour, so it works on any surface and theme. */
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  outline: none;
+}
+
+/* Removing is the one destructive action: red in the ⋯ menu and in the
+   confirmation, so it never reads as the accent. */
+.progress-menu-item[data-action="remove"] {
+  color: var(--color-error);
+}
+
+.progress-menu-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* 3. The app's own "are you sure?" box (confirmPopover.ts): the menu's
+   box and buttons, with the question above them. */
+
+.confirm-popover {
+  max-width: 18rem;
+}
+
+.confirm-popover-text {
+  margin: 0;
+  padding: 0.3rem 0.55rem 0.4rem;
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.confirm-popover-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.confirm-popover-buttons .progress-menu-item {
+  width: auto;
+}

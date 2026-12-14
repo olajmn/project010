@@ -17,8 +17,8 @@ import {
   fetchProjects,
   renameAccount,
 } from "../../api.js";
-import { askToConfirm } from "../../panes/canvas/confirmPopover.js";
-import { projectsChronologicalForUser } from "../../panes/create/projectOrder.js";
+import { askToConfirm } from "../../shared/confirmPopover.js";
+import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import {
   getActiveUserId,

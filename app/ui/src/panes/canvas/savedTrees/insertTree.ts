@@ -20,8 +20,8 @@ import {
 } from "../../../api.js";
 import type { ProjectView, SavedTreeView } from "../../../dataShapes.js";
 import type { NodeMenuContext } from "../nodeMenu.js";
-import { askToConfirm } from "../confirmPopover.js";
-import { placePopover } from "../placePopover.js";
+import { askToConfirm } from "../../../shared/confirmPopover.js";
+import { placePopover } from "../../../shared/placePopover.js";
 
 // 1. Public API
 

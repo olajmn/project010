@@ -24,7 +24,7 @@ import {
   fetchProjects,
 } from "../../api.js";
 import type { AccountView, LogEntry, ProjectView } from "../../dataShapes.js";
-import { projectsChronologicalForUser } from "../../panes/create/projectOrder.js";
+import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import { userLabel } from "../../user/activeAccount.js";
 import { logSection } from "./log.js";
 import {

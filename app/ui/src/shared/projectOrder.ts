@@ -8,8 +8,8 @@
 //  2. Labels (map chrome)
 //      - projectChromeId()
 
-import type { ProjectView } from "../../dataShapes.js";
-import { shortId } from "../../ids.js";
+import type { ProjectView } from "../dataShapes.js";
+import { shortId } from "../ids.js";
 
 // 1. Order
 

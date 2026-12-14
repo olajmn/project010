@@ -9,7 +9,7 @@
 //  3. Active account
 //      - syncActiveUser()
 
-import { projectsChronologicalForUser } from "./projectOrder.js";
+import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import {
   getActiveUserId,
   getLastProjectId,

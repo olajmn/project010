@@ -10,8 +10,8 @@
 //      - iconButton() / setIcon()
 
 import { archiveProject } from "../../api.js";
-import { displayProjectTitle } from "../create/defaultNames.js";
-import { projectChromeId } from "../create/projectOrder.js";
+import { displayProjectTitle } from "../../shared/defaultNames.js";
+import { projectChromeId } from "../../shared/projectOrder.js";
 import { setTip } from "../../shell/tip.js";
 import { buildAddMenu } from "./addMenu.js";
 import { copyAsText } from "./copyAsText.js";

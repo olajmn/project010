@@ -1,0 +1,29 @@
+# UI
+
+The app's pages in the browser: the workspace (`index.html`), Settings (`settings/*.html`) and the demo's login (`login.html`), written in TypeScript and built to `dist/` (`npm run build`).
+
+## What belongs here
+
+Behaviour is in `src/<area>/`, its look in `css/<area>/`, with the same names on both sides (`workflow/docs/ui.md` § 4). The areas:
+
+- `panes/`: the workspace's three columns, one folder each: `create/` (the sidebar: accounts and projects), `canvas/` (the map) and `chat/` (the chat and Current state).
+- `settings/`: the Settings pages, one folder per tab, and `details/` below them.
+- `shared/`: what more than one area uses: the popover box (`placePopover.ts`, `openPopover.ts`, `confirmPopover.ts`), a project's order and short id (`projectOrder.ts`), and default names (`defaultNames.ts`).
+- `shell/`: the frame around the columns: their widths, the chat curtain, hover tips, a busy button.
+- `user/`: what the browser remembers for the user: the active account and the theme.
+- `demo/`: the public demo only: login, Log out, the map's start depth.
+
+In `src/` itself: `index.ts` starts the workspace and wires the panes; `api.ts` is every call to the server; `dataShapes.ts` the shapes of its answers; `ids.ts` how an id is shown. `css/style.css` pulls in every CSS file, shared before areas, and `css/tokens.css` holds the shared look.
+
+What it needs: the API (`app/backend/api/`), reached only through `src/api.ts`. What it gives: everything the user sees and does.
+
+## Rules
+
+- A pane does not import another pane; `index.ts` wires them. `panes/canvas/mapPane.ts` still fills the chat and installs the title rename (`workflow/TODO.md` 101).
+- `shared/` imports no area; an area imports `shared/`, `shell/` and `user/`, never `settings/` or another area's files.
+- Only `src/api.ts` calls the server.
+- A colour or size that should look the same everywhere is a token in `css/tokens.css`, not a value in an area file.
+
+## In the principle's words
+
+`app/ui/` lies beyond the API portico (`workflow/docs/03-architecture.md` § 1): not a part of the backend, but what the API's way in faces. Relative to itself it is a nine: it holds the areas above as sixes, and each area holds its files as threes. `panes/` is a six of sixes, holding the three columns. `index.ts`, `api.ts`, `dataShapes.ts` and `ids.ts` are threes it holds directly, which the Nine test does not allow; they stay. `css/` is not a second part: it is the look of the same areas, in a mirror of `src/`.

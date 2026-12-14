@@ -17,7 +17,7 @@ import {
   restoreAccount,
   restoreProject,
 } from "../../api.js";
-import { askToConfirm } from "../../panes/canvas/confirmPopover.js";
+import { askToConfirm } from "../../shared/confirmPopover.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import { userLabel } from "../../user/activeAccount.js";
 import type { AccountView, ProjectView } from "../../dataShapes.js";

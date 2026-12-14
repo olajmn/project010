@@ -1,6 +1,6 @@
 /* Saved-tree picker, opened from the node ⋯ menu or the bar's
    + Add → Insert saved tree… (panes/canvas/savedTrees/).
-   The box itself reuses .progress-menu (map.css); this adds the rows. */
+   The box itself reuses .progress-menu (css/shared/popover.css); this adds the rows. */
 
 .saved-tree-picker {
   min-width: 12rem;

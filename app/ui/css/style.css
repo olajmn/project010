@@ -1,6 +1,7 @@
 /* App UI styles — split under css/; this file only pulls them in.
    Pages link it as /css/style.css.
-   Order: type → tokens → base → areas (shell / panes: create, canvas, chat / settings). */
+   Order: type → tokens → base → shared → areas (shell / panes: create, canvas,
+   chat / settings), so an area's rule adds to a shared one. */
 
 /* 300 is here for the middle pane's guidance text (.project-hint /
    .workspace-empty, css/panes/canvas/pane.css). Without it that rule resolves to
@@ -9,6 +10,8 @@
 
 @import url("tokens.css");
 @import url("base.css");
+@import url("shared/chrome.css");
+@import url("shared/popover.css");
 @import url("shell/layout.css");
 @import url("shell/columnRail.css");
 @import url("shell/chatCurtain.css");
@@ -28,7 +31,6 @@
 @import url("panes/chat/agent-chat.css");
 @import url("panes/chat/currentState.css");
 @import url("panes/chat/chatToggle.css");
-@import url("shared.css");
 @import url("settings/chrome.css");
 @import url("settings/rows.css");
 @import url("settings/sendTo.css");

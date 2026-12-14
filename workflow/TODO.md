@@ -11,40 +11,12 @@ at the end.
 
 One item at a time.
 
-96. **Shared UI pieces out of the panes**
-    - Kind: Step
-    - Status: agreed
-    - From: 90 (iii. b., iii. c.)
-
-    `panes/canvas/placePopover.ts`, `openPopover.ts` and
-    `confirmPopover.ts` are used by `create/accounts/` and `settings/`;
-    `panes/create/projectOrder.ts` and `defaultNames.ts` by canvas and
-    `settings/`. Done when they sit in a new area, `src/shared/` with
-    its CSS in `css/shared/` ([[ui]] § 4), `app/ui/` has its readme
-    ([[05-decisions]] #96), and Parallel paths P7 follows the move. The
-    panes' wiring in `mapPane.ts` is split off as 101.
-
-    i. `git mv` the five files to `src/shared/`; imports follow.
-    ii. CSS: `.progress-menu`, `.progress-menu-item` and
-       `.confirm-popover*` from `css/panes/canvas/map.css` to
-       `css/shared/popover.css` (the node ⋯ button stays);
-       `css/shared.css` to `css/shared/chrome.css`; `style.css`'s
-       imports follow.
-    iii. Text: `app/ui/README.md` (each area, and `shared/` imports no
-       pane), [[ui]] § 4, Parallel paths P7, [[04-current-state]],
-       comments naming the old paths.
-    iv. Checks: `npx tsc --noEmit`, `workflow.tools.project_check`;
-       in the running app, by the user: the node ⋯ menu, + Add, the
-       confirm box, the account switcher, Send….
-    v. Review (`REVIEW.md`).
-
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 96 — Shared UI pieces out of the panes (active)
 - 99 — The routes split by the hall's parts
 - 95 — The folder dialog in the server process
 - 98 — The demo's setting kept together, and `app/`'s readme
@@ -98,6 +70,19 @@ waits until it is chosen.
     `create/renameProject.ts` on the title. Done when each pane draws
     only itself and `index.ts` wires them together. A redesign of
     `render()`, not a move, so split from 96.
+
+102. **A project listed under an account that does not hold it**
+    - Kind: Bug
+    - Status: raised
+    - From: 96 (checked in the running app)
+
+    The sidebar listed "poker" under John Doe, while Settings →
+    Directory shows it held by account 752f8233. Not yet known whether
+    the sidebar keeps the open project from another account, or the
+    list itself is wrong (`panes/create/projectsForAccount.ts`,
+    `accounts/projectList.ts`). Done when the sidebar lists only the
+    active account's projects, or the reason it does not is written
+    down.
 
 ### Backend and code
 
@@ -370,6 +355,22 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 96 — 2026-12-14 — Shared UI pieces out of the panes.
+  `placePopover.ts`, `openPopover.ts`, `confirmPopover.ts`,
+  `projectOrder.ts` and `defaultNames.ts` are in `app/ui/src/shared/`;
+  the popover box's CSS is in `css/shared/popover.css` and
+  `css/shared.css` is `css/shared/chrome.css`, both pulled in before
+  the areas. `app/ui/README.md` names the areas and what may import
+  what; [[ui]] § 4, [[04-current-state]] and P7 follow. Beyond the
+  plan: a duplicate Remove rule dropped in the move; with shared CSS
+  first, the account switcher's own `min-width: 12rem` now applies
+  (wider than before). The panes' wiring became 101; a project listed
+  under the wrong account, seen while checking, became 102. Checked
+  with `npx tsc --noEmit`, `npm run build`,
+  `workflow.tools.project_check` (no problems), and in the running app
+  by the user: the account switcher and Send…; the ⋯ menu and + Add
+  share their rules. The whole-project look stands from 93: only moves
+  and imports since.
 - 93 — 2026-12-14 — One clock. `storage/clock.py` holds `now()`,
   `now_utc()` (out of `paths.py`) and `use()`, a ContextVar as with the
   folder ([[05-decisions]] #101); the three Storage files that stamp
@@ -483,19 +484,6 @@ line; their history is in `docs/05-decisions.md` and git.
   with `workflow.tools.project_check` (no problems), 218 tests passed,
   `docs_lint` clean; the review found nothing. The `panes/` line in
   `project/__init__.py` is left for 91.
-- 97 — 2026-12-14 — Dead node status and the map's CSS in the chat's
-  file. The map's `status` field taken out end to end:
-  `api/answers_to_browser.py` (`map_tree()`, `_node()`), `MapNode` in
-  `src/dataShapes.ts`, `src/panes/canvas/nodeFamily.ts` and
-  `drawNodes.ts`; it comes back with whatever `resolved` is given to
-  drive. `.node-done`, `.node-current` and `.node-open` deleted from
-  `css/panes/chat/conversation.css`, `.plan-busy` moved to
-  `css/panes/canvas/map.css`. `.node-open` had overridden
-  `.progress-depth-row`'s muted colour, so `.progress-node-rename` now
-  sets the text colour itself and the map looks as before. Checked with
-  `workflow.tools.project_check` (no problems), 218 tests passed, `tsc`
-  passed; the review found nothing. The whole-project look was not
-  repeated: the step only removed code and moved one rule.
 ## Parallel paths
 
 Dual code is allowed; **unnamed** dual code is not. Update this table
@@ -505,7 +493,7 @@ when a path is deleted, rewired, or reclassified.
 |---|---|---|---|
 | P4 | Tree as text: indented labels vs ASCII tree | Deliberate, one per side | `project/node/tree_as_text.py` (`tree_lines()`, for the model) vs `ui/src/panes/canvas/copyAsText.ts` (clipboard); same walk, the model side cannot run in the browser and the clipboard should not need a server round trip |
 | P5 | Event kind → word: Logs titles vs day tally | Deliberate, different grain | `project/timeline.py` `GROUPS` ("Map") vs `project/current_state/build_current_state.py` `_TALLY_WORDS` ("added", "removed", "imported"); a new event type goes in both, or it shows as Other / other |
-| P7 | Popover dismiss (close on outside click / Esc) | Shared helper exists, three copies left | `panes/canvas/openPopover.ts` `openPopover()` is used by the confirmation (`confirmPopover.ts`) and Send to (`settings/sendTo.ts`). The node ⋯ menu (`panes/canvas/drawNodes.ts`), the saved-tree picker (`savedTrees/insertTree.ts`), + Add (`addMenu.ts`) and the chat / menu (`panes/chat/commands/menu.ts`) still close themselves with their own code; each differs a little (scroll inside the picker, the menu's toggle) |
+| P7 | Popover dismiss (close on outside click / Esc) | Shared helper exists, four copies left | `shared/openPopover.ts` `openPopover()` is used by the confirmation (`shared/confirmPopover.ts`), Send to (`settings/sendTo.ts`) and the account switcher (`panes/create/accounts/accountSwitcher.ts`). The node ⋯ menu (`panes/canvas/drawNodes.ts`), the saved-tree picker (`panes/canvas/savedTrees/insertTree.ts`), + Add (`panes/canvas/addMenu.ts`) and the chat / menu (`panes/chat/commands/menu.ts`) still close themselves with their own code; each differs a little (scroll inside the picker, the menu's toggle) |
 | P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `backend/model/client.py` `send_chat()` picks one by `CHAT_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
 | P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/ui/` (`index.html`, `login.html`, `settings/*.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
 | P10 | Short id for display: Python vs TypeScript | Deliberate, one per side | `backend/identity/ids.py` `short_id()` (the `/id` command) and `ui/src/ids.ts` `shortId()` (the map, Settings) both drop the kind and keep 8 characters (`SHORT_LENGTH`); the page shows ids without asking the server. A change to the length or form goes in both |

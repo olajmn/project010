@@ -8,7 +8,7 @@
 //  2. Public API
 //      - installAccountSwitcher()
 
-import { openPopover } from "../../canvas/openPopover.js";
+import { openPopover } from "../../../shared/openPopover.js";
 import {
   getActiveUserId,
   setActiveUserId,

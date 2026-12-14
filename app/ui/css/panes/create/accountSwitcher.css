@@ -1,7 +1,7 @@
 /* Account switcher: the menu under the sidebar's top button.
  * Mirrors src/panes/create/accounts/accountSwitcher.ts. The box and its
  * rows are the shared .progress-menu / .progress-menu-item
- * (css/panes/canvas/map.css); this file adds the rule and the active dot.
+ * (css/shared/popover.css); this file adds the rule and the active dot.
  *
  * Contents
  *  1. Menu

@@ -5,11 +5,11 @@
 //  1. Public API
 //      - buildProjectList()
 
-import { displayProjectTitle } from "../defaultNames.js";
+import { displayProjectTitle } from "../../../shared/defaultNames.js";
 import {
   projectsChronologicalForUser,
   projectsNewestFirst,
-} from "../projectOrder.js";
+} from "../../../shared/projectOrder.js";
 import type { ProjectView } from "../../../dataShapes.js";
 
 // 1. Public API

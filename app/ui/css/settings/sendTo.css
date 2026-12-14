@@ -1,6 +1,6 @@
 /* "Send to" box in Settings (Directory, Archive).
  * Mirrors src/settings/sendTo.ts. The box and its choices are
- * .progress-menu / .confirm-popover (css/panes/canvas/map.css). */
+ * .progress-menu / .confirm-popover (css/shared/popover.css). */
 
 /* The title is not a choice, so it is grey. */
 .send-to-title {

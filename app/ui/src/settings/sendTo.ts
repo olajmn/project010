@@ -1,6 +1,6 @@
 // Send…: the action on a project row (Directory, Archive) that sends the
 // project to another account, and its "Send to" box listing the accounts.
-// The same box as askToConfirm() (panes/canvas/confirmPopover.ts).
+// The same box as askToConfirm() (shared/confirmPopover.ts).
 //
 // Contents
 //  1. Public API
@@ -8,7 +8,7 @@
 //      - askWhereToSend()
 
 import { setProjectUser } from "../api.js";
-import { openPopover } from "../panes/canvas/openPopover.js";
+import { openPopover } from "../shared/openPopover.js";
 import { setButtonBusy } from "../shell/busyButton.js";
 import { userLabel } from "../user/activeAccount.js";
 import type { AccountView, ProjectView } from "../dataShapes.js";

@@ -9,7 +9,7 @@ import type { MapNode } from "../../dataShapes.js";
 import { indentRem, NEST_INSET_REM } from "./spacing.js";
 import { installMapLines } from "./lines/addLines.js";
 import { mapShowsIds } from "./idView.js";
-import { placePopover } from "./placePopover.js";
+import { placePopover } from "../../shared/placePopover.js";
 import { setTip } from "../../shell/tip.js";
 import {
   applyFamilyAttrs,

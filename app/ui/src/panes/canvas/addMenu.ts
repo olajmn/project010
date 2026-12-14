@@ -1,7 +1,7 @@
 // The "Add" button in the bar under the map: one menu for the ways to add
 // many nodes at once (paste an outline, a folder, a saved tree), instead
 // of one button each. Reuses the node ⋯ menu's look (.progress-menu) and
-// placement (placePopover.ts).
+// placement (shared/placePopover.ts).
 
 // Contents
 //  1. Types
@@ -10,7 +10,7 @@
 //  3. Open / close
 
 import { setTip } from "../../shell/tip.js";
-import { placePopover } from "./placePopover.js";
+import { placePopover } from "../../shared/placePopover.js";
 
 // 1. Types
 
