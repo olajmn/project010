@@ -3,7 +3,7 @@
  *
  * Same walk as the map's Add folder (`canvas/folderForm.ts` →
  * `addFolder`): empty project first, then the folder
- * as root beads. Cancelled picker creates nothing.
+ * as top-level nodes. Cancelled picker creates nothing.
  */
 
 import { createProject } from "../../api/record.js";
@@ -18,7 +18,7 @@ export async function mintFromFolder(opts: {
   const path = await chooseFolder();
   if (!path) return null;
 
-  // Empty falls through to the server's `New project N`.
+  // An empty name takes the folder's name.
   const name = opts.typedName.trim() || folderName(path);
   const created = await createProject(name, opts.userId);
   try {

@@ -27,7 +27,7 @@ export type CreatePanelHandle = {
 };
 
 type CreatePanelOpts = {
-  /** No id picked yet, so nothing can own the project. */
+  /** No live account, so nothing can hold the project. */
   onNeedUser: () => void;
   onCreated: (project: ProjectView) => void;
   /** Re-render the workspace after the panel opens or closes. */
@@ -49,31 +49,38 @@ export function installCreatePanel(opts: CreatePanelOpts): CreatePanelHandle {
 
   let open = false;
 
-  openBtn.addEventListener("click", () => {
-    open = true;
-    if (getActiveUserId() !== null) {
-      error.hidden = true;
-      error.textContent = "";
-    }
-    opts.onChange();
-  });
+  const clearError = (): void => {
+    error.hidden = true;
+    error.textContent = "";
+  };
 
-  /** Name + empty canvas. No engine. */
-  const mint = async (): Promise<void> => {
-    const text = input.value.trim();
-
+  /** The active account's id, or null after saying how to make one. */
+  const accountOrAsk = (): string | null => {
     const userId = getActiveUserId();
     if (userId === null) {
       error.hidden = false;
       error.textContent =
-        "(pick or create an id — click the label at the top of the sidebar)";
+        "(no account yet: make one in Settings → Directory, under Manage accounts)";
       opts.onNeedUser();
-      return;
     }
+    return userId;
+  };
+
+  openBtn.addEventListener("click", () => {
+    open = true;
+    if (getActiveUserId() !== null) clearError();
+    opts.onChange();
+  });
+
+  /** An empty project with the typed name. */
+  const mint = async (): Promise<void> => {
+    const text = input.value.trim();
+    const userId = accountOrAsk();
+    if (userId === null) return;
 
     input.disabled = true;
     setButtonBusy(submit, true);
-    error.hidden = true;
+    clearError();
     try {
       const created = await createProject(text, userId);
       input.value = "";
@@ -98,16 +105,10 @@ export function installCreatePanel(opts: CreatePanelOpts): CreatePanelHandle {
   });
 
   const addFolder = async (): Promise<void> => {
-    const userId = getActiveUserId();
-    if (userId === null) {
-      error.hidden = false;
-      error.textContent =
-        "(pick or create an id — click the label at the top of the sidebar)";
-      opts.onNeedUser();
-      return;
-    }
+    const userId = accountOrAsk();
+    if (userId === null) return;
     setButtonBusy(folderBtn, true);
-    error.hidden = true;
+    clearError();
     try {
       const created = await mintFromFolder({
         typedName: input.value,
@@ -133,13 +134,10 @@ export function installCreatePanel(opts: CreatePanelOpts): CreatePanelHandle {
       panel.hidden = false;
       heading.textContent =
         getActiveUserId() === null
-          ? "Pick or create an id above, then name a project."
+          ? "Make an account in Settings → Directory, then name a project."
           : "Name a new project.";
-      // Drop a stale "pick an id" error once an id is active again.
-      if (getActiveUserId() !== null) {
-        error.hidden = true;
-        error.textContent = "";
-      }
+      // Drop a stale "no account" error once an account is active.
+      if (getActiveUserId() !== null) clearError();
       input.focus();
     },
 

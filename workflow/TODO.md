@@ -50,10 +50,12 @@ One item at a time.
           /api/projects/{project_id}/saved-trees/{tree_id}/delete`, and
           `deleteSavedTree()` takes the project id. Tests cover another
           account's tree. pytest, type check and `project_check` pass.
-       d. The create form's text (U15, U16's comment): it names where
-          accounts are made, and the no-account check is written once.
-          `panes/create/createForm.ts`,
-          `panes/create/projectFromFolder.ts`.
+       d. Done: the create form says to make an account in Settings →
+          Directory; `accountOrAsk()` and `clearError()` in
+          `createForm.ts` hold the no-account check and the clearing of
+          the error once; `projectFromFolder.ts`'s "root beads" and its
+          wrong empty-name comment are fixed (U15, U16). Type check
+          passes.
        e. Node names in Current state (B24, U18, B25): `nodes` filled or
           taken out on both sides. Open: which.
           `backend/project/current_state/build_current_state.py`,
