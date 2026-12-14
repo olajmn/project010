@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 87 — API reads Model's settings directly
 - 91 — The hall's parts named for what they do, not for the screen
 - 92 — What the model is sent: the hall's or Model's
 - 93 — One clock
@@ -80,16 +79,6 @@ waits until it is chosen.
     Parallel paths P7 follows the move.
 
 ### Backend and code
-
-87. **API reads Model's settings directly**
-    - Kind: Step
-    - Status: raised
-    - From: 84 ([[03-architecture]] § 1)
-
-    `api/app.py` imports `MODEL_IN_USE`, `PROVIDER` and `TEMPERATURE`
-    from `backend/model/client.py`, one portico reading another. Done
-    when they reach the API through the hall, or the reason they should
-    not is a decision.
 
 91. **The hall's parts named for what they do, not for the screen**
     - Kind: Step
@@ -387,6 +376,15 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 87 — 2026-12-14 — API reads Model's settings directly. Settled as
+  a decision, not moved: `GET /api/model` reads the setting from
+  `model/client.py` ([[05-decisions]] #99), named in
+  [[03-architecture]] § 1. The comment naming #99 sits in `get_model()`
+  in `api/app.py`, not at the import as planned: ruff splits the
+  import block around a comment. Parallel paths P8 now names
+  `CHAT_PROVIDER`, which the code reads. Checked with
+  `workflow.tools.project_check` (no problems) and `docs_lint.py`; 61
+  API tests passed. The review found nothing beyond the moved comment.
 - 86 — 2026-12-14 — API reaches Storage only through the hall.
   Accounts are a part of the hall, `project/accounts/` with its
   readme: a new `accounts.py` (make, list, read, rename, archive,
@@ -485,13 +483,6 @@ line; their history is in `docs/05-decisions.md` and git.
   `CLAUDE.md` follow ([[05-decisions]] #94, reopening #93). Checked with
   `workflow.tools.project_check` (exit 0), 218 tests passed, `tsc`
   clean, the hook live from its new path.
-- 83 — 2026-12-13 — Adopt the wf-workflow way of working. The
-  template's §10 and code-style lines, `REVIEW.md` and `/review-step`,
-  `COLLABORATION.md` § Working style, this file's Priority, Done and
-  item rules, and the hook `tools/before_writing.py`; files kept at the
-  root ([[05-decisions]] #93). Checked with `tools.project_check` and the
-  hook live in a session. Stellata and `_CODE_STRUCTURE.md` left out,
-  not yet an item.
 
 ## Parallel paths
 
@@ -503,7 +494,7 @@ when a path is deleted, rewired, or reclassified.
 | P4 | Tree as text: indented labels vs ASCII tree | Deliberate, one per side | `project/node/tree_as_text.py` (`tree_lines()`, for the model) vs `ui/src/panes/canvas/copyAsText.ts` (clipboard); same walk, the model side cannot run in the browser and the clipboard should not need a server round trip |
 | P5 | Event kind → word: Logs titles vs day tally | Deliberate, different grain | `project/timeline.py` `GROUPS` ("Map") vs `project/current_state/build_current_state.py` `_TALLY_WORDS` ("added", "removed", "imported"); a new event type goes in both, or it shows as Other / other |
 | P7 | Popover dismiss (close on outside click / Esc) | Shared helper exists, three copies left | `panes/canvas/openPopover.ts` `openPopover()` is used by the confirmation (`confirmPopover.ts`) and Send to (`settings/sendTo.ts`). The node ⋯ menu (`panes/canvas/drawNodes.ts`), the saved-tree picker (`savedTrees/insertTree.ts`), + Add (`addMenu.ts`) and the chat / menu (`panes/chat/commands/menu.ts`) still close themselves with their own code; each differs a little (scroll inside the picker, the menu's toggle) |
-| P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `backend/model/client.py` `send_chat()` picks one by `TALK_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
+| P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `backend/model/client.py` `send_chat()` picks one by `CHAT_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
 | P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/ui/` (`index.html`, `login.html`, `settings/*.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
 | P10 | Short id for display: Python vs TypeScript | Deliberate, one per side | `backend/identity/ids.py` `short_id()` (the `/id` command) and `ui/src/ids.ts` `shortId()` (the map, Settings) both drop the kind and keep 8 characters (`SHORT_LENGTH`); the page shows ids without asking the server. A change to the length or form goes in both |
 

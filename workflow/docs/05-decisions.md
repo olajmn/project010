@@ -1196,6 +1196,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; one import in `api/demo/check.py`.
 
+## 99. 2026-12-14 — `GET /api/model` reads the setting from Model directly
+
+**Decision:** `api/app.py` imports `MODEL_IN_USE`, `PROVIDER` and `TEMPERATURE` from `model/client.py` and returns them from `GET /api/model`, which the Settings page shows. It is the one place the API reads Model without the hall; the chat reaches Model only through the hall (`panes/chat/reply.py` calls `send_chat()`). `TODO.md` 87.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** a hall function that returns the provider, model and temperature for the API (the hall would then name the provider, a setting).
+
+**Why this choice:** Which provider and model answer the chat is the setting the hall runs in, chosen by `CHAT_PROVIDER` (#70), not something the hall does. The center names no setting (`global-standards/FORM.md` § 3, The front), so the API reads it where it is chosen, as with the demo's sandbox (#98).
+
+**Reversible?** Yes; one import in `api/app.py`.
+
 ## See also
 
 - [[03-architecture]]

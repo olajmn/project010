@@ -195,6 +195,7 @@ def _start_project_id() -> str | None:
 
 @app.get("/api/model")
 def get_model() -> dict:
+    # The setting, read from Model without the hall (workflow/docs/05-decisions.md #99).
     return {"provider": PROVIDER, "model": MODEL_IN_USE, "temperature": TEMPERATURE}
 
 
