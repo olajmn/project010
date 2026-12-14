@@ -110,6 +110,12 @@ def test_other_accounts_tree_cannot_be_inserted(saved) -> None:
 
 
 def test_delete_retires_the_id(saved) -> None:
-    remove_saved_tree("t1")
+    remove_saved_tree(SOURCE, "t1")
     assert saved_trees_for(SOURCE) == []
     assert save_tree_from_node(SOURCE, "node_1")["id"] == "t2"
+
+
+def test_other_accounts_tree_cannot_be_deleted(saved) -> None:
+    with pytest.raises(ValueError):
+        remove_saved_tree(_project("project_4", "account_8", []), "t1")
+    assert [t["id"] for t in saved_trees_for(SOURCE)] == ["t1"]

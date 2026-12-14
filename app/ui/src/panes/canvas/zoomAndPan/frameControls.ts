@@ -21,7 +21,6 @@
  * 3. View and Camera Sync
  *    - syncViewChrome()
  *    - remember()
- *    - applyView()
  *
  * 4. Grain and Sizing
  *    - treeMaxDepth()
@@ -97,7 +96,7 @@ function writeSticky(projectId: string, sticky: Sticky): void {
 const OVERVIEW_READABLE = 0.58;
 
 export type MapScaleHandle = {
-  refresh: () => void;
+  /** Stops the frame's observer, camera, and any paint still pending. */
   destroy: () => void;
 };
 
@@ -124,8 +123,7 @@ export function installMapScale(
   const startDepth = sticky ? null : mapStartDepth();
   let grain: Grain = sticky?.grain ?? startDepth;
   let grainReady = sticky !== undefined || startDepth !== null;
-  let view: MapView = sticky?.view ?? "text";
-  let viewPinned = sticky?.viewPinned ?? false;
+  let destroyed = false;
 
   // 2. Toolbar and Frame DOM
 
@@ -226,8 +224,6 @@ export function installMapScale(
 
   const camera = installMapCamera(viewport, slot, stage, mapEl, {
     onChange: () => {
-      view = getMapView(mapEl);
-      viewPinned = mapEl.dataset.mapViewPin === "1";
       syncViewChrome();
       remember();
       poseByProject.set(projectId, camera.getPose());
@@ -245,13 +241,9 @@ export function installMapScale(
   // Double-click clears dirty, which restores auto-pick as the reset gesture.
   if (sticky || startDepth !== null) camera.markDirty();
 
-  const applyView = (next: MapView, pinned: boolean): void => {
-    view = next;
-    viewPinned = pinned;
-    setMapView(mapEl, next, { pin: pinned });
-  };
-
-  applyView(view, viewPinned);
+  setMapView(mapEl, sticky?.view ?? "text", {
+    pin: sticky?.viewPinned ?? false,
+  });
 
   // 4. Grain and Sizing
 
@@ -387,6 +379,7 @@ export function installMapScale(
   // 5. Paint Orchestration
 
   const paint = (mode: "overview" | "keep", anchor?: RowAnchor | null): void => {
+    if (destroyed) return;
     // Overview always re-picks a readable grain — sticky data-map-grain="all"
     // must not force a hairline fit. Keep uses the user's grain from −/+.
     if (mode === "overview" || !grainReady) {
@@ -404,8 +397,6 @@ export function installMapScale(
     } else {
       camera.reapply();
     }
-    view = getMapView(mapEl);
-    viewPinned = mapEl.dataset.mapViewPin === "1";
     syncChrome();
     remember();
   };
@@ -442,7 +433,7 @@ export function installMapScale(
   zoomOutBtn.addEventListener("click", () => bumpGrain(-1));
 
   textBtn.addEventListener("click", () => {
-    applyView("text", true);
+    setMapView(mapEl, "text", { pin: true });
     camera.markDirty();
     camera.reapply();
     // Second settle after ink/CSS come back (avoids stale nest measure).
@@ -452,7 +443,7 @@ export function installMapScale(
   });
 
   lineBtn.addEventListener("click", () => {
-    applyView("skeleton", true);
+    setMapView(mapEl, "skeleton", { pin: true });
     camera.markDirty();
     camera.reapply();
     requestAnimationFrame(() => camera.reapply());
@@ -474,8 +465,8 @@ export function installMapScale(
   syncChrome();
 
   return {
-    refresh: () => paint(camera.isDirty() ? "keep" : "overview"),
     destroy: () => {
+      destroyed = true;
       ro.disconnect();
       camera.destroy();
     },

@@ -25,7 +25,7 @@ import {
 } from "../chat/focusPath.js";
 import { treeWordsElement } from "./drawNodes.js";
 import type { NodeMenuActionId } from "./drawNodes.js";
-import { installMapScale } from "./zoomAndPan/index.js";
+import { installMapScale, type MapScaleHandle } from "./zoomAndPan/index.js";
 import { mountBottomBar } from "./bottomBar.js";
 import { askToConfirm } from "../../shared/confirmPopover.js";
 import { handleNodeMenuAction } from "./nodeMenu.js";
@@ -118,7 +118,12 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
     scope.querySelectorAll(".node-focus-note").forEach((el) => el.remove());
   };
 
+  // The frame drawn last; each render takes it down before drawing anew.
+  let frame: MapScaleHandle | null = null;
+
   const render = (): void => {
+    frame?.destroy();
+    frame = null;
     const project = opts.getProject();
     const activeUserId = getActiveUserId();
     if (activeUserId !== null && project) {
@@ -292,7 +297,7 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
       installTitleRename(nameText, project.name, renameTitle);
     }
     body.appendChild(line);
-    installMapScale(body, line, project.project_id, {
+    frame = installMapScale(body, line, project.project_id, {
       onClose: () => opts.onCloseProject(),
       editButtons: undoButtons(project, opts.onUpdated),
     });

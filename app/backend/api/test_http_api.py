@@ -285,9 +285,14 @@ def test_saved_trees(api, project) -> None:
         [("Rooms", [("Kitchen", [])])],
     )
 
-    assert api.post("/api/saved-trees/t1/delete")[0] == 200
+    other = api.post("/api/accounts", {"text": "Work"})[1]["id"]
+    _, other_view = api.post("/api/projects", {"text": "Office", "account_id": other})
+    other_pid = other_view["project_id"]
+    assert api.post(f"/api/projects/{other_pid}/saved-trees/t1/delete")[0] == 404
+
+    assert api.post(f"/api/projects/{pid}/saved-trees/t1/delete")[0] == 200
     assert api.get(f"/api/projects/{pid}/saved-trees")[1] == []
-    assert api.post("/api/saved-trees/t1/delete")[0] == 404
+    assert api.post(f"/api/projects/{pid}/saved-trees/t1/delete")[0] == 404
     assert api.post(f"/api/projects/{pid}/map/p99/save-tree")[0] == 422
 
 

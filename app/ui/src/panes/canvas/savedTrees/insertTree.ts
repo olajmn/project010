@@ -96,7 +96,7 @@ export async function openSavedTreesPicker(target: PickerTarget): Promise<void> 
   if (trees.length === 0) showEmpty();
   for (const tree of trees) {
     picker.appendChild(
-      buildRow(tree, insert, (row) => {
+      buildRow(target.projectId, tree, insert, (row) => {
         row.remove();
         if (!picker.querySelector(".saved-tree-row")) showEmpty();
       }),
@@ -117,6 +117,7 @@ export async function openSavedTreesPicker(target: PickerTarget): Promise<void> 
 let openPicker: HTMLElement | null = null;
 
 function buildRow(
+  projectId: string,
   tree: SavedTreeView,
   onInsert: (tree: SavedTreeView) => void,
   onDeleted: (row: HTMLElement) => void,
@@ -149,7 +150,7 @@ function buildRow(
     );
     if (!ok) return;
     try {
-      await deleteSavedTree(tree.id);
+      await deleteSavedTree(projectId, tree.id);
       onDeleted(row);
     } catch (err) {
       remove.title = (err as Error).message;

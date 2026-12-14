@@ -50,9 +50,11 @@ def post_insert_tree(
     )
 
 
-@router.post("/api/saved-trees/{tree_id}/delete")
-def post_delete_saved_tree(tree_id: str) -> dict:
+@router.post("/api/projects/{project_id}/saved-trees/{tree_id}/delete")
+def post_delete_saved_tree(project_id: str, tree_id: str) -> dict:
+    """Only a tree of the project's own account can be deleted."""
+    latest = load_project(project_id)
     try:
-        return saved_tree_view(remove_saved_tree(tree_id))
+        return saved_tree_view(remove_saved_tree(latest, tree_id))
     except ValueError as e:
         raise fail(404, str(e)) from e

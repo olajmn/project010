@@ -17,7 +17,7 @@ from backend.storage.saved_trees_persistence import (
 
 
 def save_tree_from_node(latest: dict, node_id: str) -> dict:
-    """Store `step_id` and everything under it in the project's account
+    """Store `node_id` and everything under it in the project's account
     library, named after the node. Saving the same node twice makes two
     saved trees: each is a snapshot, not a link."""
     node = find_node(nodes_of(latest), node_id)
@@ -39,13 +39,20 @@ def saved_trees_for(latest: dict) -> list[dict]:
     return list(reversed(mine))
 
 
+def _own_tree(latest: dict, tree_id: str) -> dict:
+    """The saved tree, if it is in this project's account library;
+    a tree of another account is reported as not found."""
+    saved = get_saved_tree(tree_id)
+    if saved is None or saved.get("account_id") != latest.get("account_id"):
+        raise ValueError(f"saved tree not found: {tree_id}")
+    return saved
+
+
 def insert_saved_tree(latest: dict, tree_id: str, parent_id: str | None) -> dict:
     """Insert a saved tree under `parent_id` (or at the top level) as new
     nodes and return the saved project record. Only the project's own
     account library can be used."""
-    saved = get_saved_tree(tree_id)
-    if saved is None or saved.get("account_id") != latest.get("account_id"):
-        raise ValueError(f"saved tree not found: {tree_id}")
+    saved = _own_tree(latest, tree_id)
     return import_map_outline(
         latest,
         parent_id=parent_id,
@@ -54,7 +61,10 @@ def insert_saved_tree(latest: dict, tree_id: str, parent_id: str | None) -> dict
     )
 
 
-def remove_saved_tree(tree_id: str) -> dict:
+def remove_saved_tree(latest: dict, tree_id: str) -> dict:
+    """Delete a saved tree from this project's account library and return
+    it. Only the project's own account library can be used."""
+    _own_tree(latest, tree_id)
     removed = delete_saved_tree(tree_id)
     if removed is None:
         raise ValueError(f"saved tree not found: {tree_id}")

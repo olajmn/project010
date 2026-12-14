@@ -52,9 +52,12 @@ export async function insertSavedTree(
   return (await res.json()) as ProjectView;
 }
 
-export async function deleteSavedTree(treeId: string): Promise<void> {
+export async function deleteSavedTree(
+  projectId: string,
+  treeId: string,
+): Promise<void> {
   const res = await fetch(
-    `/api/saved-trees/${encodeURIComponent(treeId)}/delete`,
+    `/api/projects/${projectId}/saved-trees/${encodeURIComponent(treeId)}/delete`,
     { method: "POST" },
   );
   if (!res.ok) {

@@ -38,15 +38,18 @@ One item at a time.
           live one, the last the server lists, takes a lost one's place.
           `syncActiveUser()` is gone, and the panel's "Pick an account
           above.", which can no longer show, with it. Type check passes.
-       b. The map frame (U31, U32's `view` and `viewPinned`):
-          `mapPane.ts` keeps the handle and calls `destroy()` before a
-          redraw. `panes/canvas/mapPane.ts`,
-          `panes/canvas/zoomAndPan/frameControls.ts`.
-       c. Removing a saved tree (B20): the open question answered; if
-          it is a bug, `remove_saved_tree()` checks the account as
-          `insert_saved_tree()` does.
-          `backend/project/saved_trees/saved_trees.py`, its route in
-          `backend/api/routes/`.
+       b. Done: `mapPane.ts` keeps the frame's handle and calls
+          `destroy()` at the start of each `render()`; after it, a
+          pending `paint()` does nothing. The handle's unused `refresh`
+          is gone, and `frameControls.ts` no longer keeps `view` and
+          `viewPinned` (U31, U32). Type check passes.
+       c. Done: deleting a saved tree is a bug fixed (B20).
+          `remove_saved_tree(latest, tree_id)` checks the project's
+          account as `insert_saved_tree()` does, through `_own_tree()`;
+          the route is `POST
+          /api/projects/{project_id}/saved-trees/{tree_id}/delete`, and
+          `deleteSavedTree()` takes the project id. Tests cover another
+          account's tree. pytest, type check and `project_check` pass.
        d. The create form's text (U15, U16's comment): it names where
           accounts are made, and the no-account check is written once.
           `panes/create/createForm.ts`,
