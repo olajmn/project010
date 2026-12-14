@@ -19,7 +19,7 @@ Levels are relative to `app/backend/`, the nine; each file in a six is a three r
 | Identity | `backend/identity/` | six | part of the hall; Storage uses it too, a relation across | `ids.py` |
 | API | `backend/api/` | six | portico to the browser | the routes, the answers, `demo/` |
 | Storage | `backend/storage/` | six | portico to `data/` | one file for each kind of record |
-| Model | `backend/model/` | six | portico to the language model | `client.py`, the providers, `brief/` |
+| Model | `backend/model/` | six | portico to the language model | `client.py`, the providers, `budget.py` |
 
 Not parts of the backend:
 
@@ -29,7 +29,9 @@ Not parts of the backend:
 
 The API reaches Storage only through the hall, except where it sets the demo's setting: `api/demo/check.py` points Storage at a visitor's sandbox ([[05-decisions]] #98). Likewise it reaches Model only through the hall, except where it reads the setting: `GET /api/model` shows the provider, model and temperature from `model/client.py` ([[05-decisions]] #99).
 
-Where the code does not fit yet is `TODO.md` 92, 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+What the model is sent is built in the hall (`project/chat/conversation.py`), and Model fits it to the context and sends it, so the hall imports Model and Model imports nothing of the hall ([[05-decisions]] #100).
+
+Where the code does not fit yet is `TODO.md` 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
 
 ## 2. The layers
 
@@ -51,7 +53,7 @@ Arrows show who calls whom; every answer returns the same way.
 | **API** | `backend/api/` | The only way in: a FastAPI app (`app.py`) routes each request, shapes each answer, serves the page files; in the public demo, `api/demo/` checks every request first ([[demo]]) |
 | **Project** | `backend/project/` | What a project is and what can be done to it |
 | **Storage** | `backend/storage/` | The only code that reads or writes `data/` (plain JSON), or a visitor's sandbox copy of it in the public demo |
-| **Model** | `backend/model/` | Talks to the language model (local Ollama; OpenRouter in the public demo), and packs what it is given |
+| **Model** | `backend/model/` | Talks to the language model (local Ollama; OpenRouter in the public demo), and fits what it is sent to the context |
 
 ## 3. Inside Project
 
@@ -62,7 +64,7 @@ Arrows show who calls whom; every answer returns the same way.
 | `changes/` | Each map edit as a full record, replaying a log into its tree, and undo and redo ([[05-decisions]] #80, #83, #84) |
 | `record/` | A project's record: made, read, renamed, archived |
 | `accounts/` | The holders of projects: what can be done to an account, its own log, and which account holds a project ([[05-decisions]] #89, #90) |
-| `chat/` | A chat turn, slash commands, and the saved chat as a thread |
+| `chat/` | A chat turn, what the model is sent, slash commands, and the saved chat as a thread |
 | `saved_trees/` | Saving a branch as structure and inserting it again ([[05-decisions]] #54) |
 | `current_state/` | The Current state summary (shown to the user and the model) |
 | `timeline.py` | A project's history, read from its saved events |

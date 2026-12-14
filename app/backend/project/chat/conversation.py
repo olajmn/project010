@@ -12,9 +12,9 @@ Puts together what the model is sent when you press Send, in order:
 No model call, nothing saved. The rules it keeps: workflow/docs/chat.md.
 """
 
-from backend.model.brief.budget import CHARS_PER_TOKEN
-from backend.model.brief.chat_prompt import BEHAVIOR, EXAMPLES, LIMITS, ROLE, TASK
+from backend.model.budget import CHARS_PER_TOKEN
 from backend.model.client import PROMPT_TOKENS
+from backend.project.chat.chat_prompt import BEHAVIOR, EXAMPLES, LIMITS, ROLE, TASK
 from backend.project.current_state.build_current_state import (
     changes_on_day_text,
     day_name,

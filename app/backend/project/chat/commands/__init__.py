@@ -1,7 +1,7 @@
 """Chat slash-commands.
 
-Route `/name` → a runner. Model briefs stay in `backend/model/`; this
-folder only decides which command ran and returns a CommandResult.
+Route `/name` → a runner. What the model is sent is built in
+`chat/conversation.py`; this folder only decides which command ran and returns a CommandResult.
 Call sites (reply.py) save the turn and attach About-focus.
 
 Add a command: one module + one entry in `_COMMANDS` below.

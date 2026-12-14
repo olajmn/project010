@@ -11,45 +11,12 @@ at the end.
 
 One item at a time.
 
-100. **What the model is sent moves into the hall**
-    - Kind: Step
-    - Status: agreed
-    - From: 92
-
-    As [[05-decisions]] #100 says: `conversation.py` and
-    `chat_prompt.py` move from `model/brief/` to `project/chat/`, and
-    `budget.py` stays in Model. Done when no module under `model/`
-    imports `backend.project`, `model/brief/` is gone, and the readmes,
-    docstrings and docs name the new places.
-
-    `budget.py` and its test move up to `model/`, since `brief/` would
-    otherwise hold one file. File and function names stay.
-    `conversation.py` keeps importing `CHARS_PER_TOKEN` from
-    `budget.py` and `PROMPT_TOKENS` from `client.py`: hall to Model.
-
-    i. `git mv` `conversation.py`, `chat_prompt.py` and
-       `test_conversation.py` to `project/chat/`; their imports and
-       `chat/reply.py`'s follow.
-    ii. `git mv` `budget.py` and `test_budget.py` to `model/`; imports
-       follow; `model/brief/` removed.
-    iii. Text in the code: `model/__init__.py`, `chat/README.md`,
-       `chat/commands/__init__.py`, `chat_thread.py`, `reply.py`,
-       `current_state/build_current_state.py`, `node/tree_as_text.py`,
-       `model/client.py`.
-    iv. Docs: [[03-architecture]] § 1 (Model's row, 92 out of the
-       list), [[04-current-state]], [[chat]], [[02-product]]. Dated
-       decisions keep their paths.
-    v. Checks: `workflow.tools.project_check`, the full pytest run,
-       `docs_lint.py`.
-    vi. Review (`REVIEW.md`).
-
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 100 — What the model is sent moves into the hall (active)
 - 93 — One clock
 - 96 — Shared UI pieces out of the panes
 - 99 — The routes split by the hall's parts
@@ -316,6 +283,16 @@ waits until it is chosen.
 Not planned and not built. Moving one into the Queue is a deliberate
 choice.
 
+- **`app/backend/` grouped by role** — as `project010-rust-core`'s
+  `crates/` is: `center/` (`project/`, `identity/`), `doors/` (`api/`,
+  `storage/`, `model/`) and `tools/` (`seed/`), each with its readme,
+  and a test that checks the import direction (the doors use the
+  center, not the other way, except the decisions' named exceptions).
+  Grouping only: the hall stays the domain, unlike rust-core's engine
+  with domain adapters behind `port`, which would be a new
+  architecture. After 93 to 99, so the folders' content sits right
+  first.
+
 - **Time, from the agent idea** — questions from when the app was meant
   to be an agent that follows the user over time, not part of the map
   and chat today: what a session or visit is, to say "since last time"
@@ -382,6 +359,19 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 100 — 2026-12-14 — What the model is sent moves into the hall.
+  `conversation.py`, `chat_prompt.py` and `test_conversation.py` are in
+  `project/chat/`, `budget.py` and its test in `model/`, and
+  `model/brief/` is gone ([[05-decisions]] #100); nothing under
+  `model/` imports `backend.project`. Imports, docstrings,
+  `chat/README.md`, [[03-architecture]] § 1, [[04-current-state]],
+  [[chat]] and [[02-product]] follow. Beyond the plan:
+  `project/README.md` (Model's users, what `chat/` holds) and
+  [[03-architecture]] § 2 and § 3 (Model's row, `chat/`'s row).
+  Checked with `workflow.tools.project_check` (no problems), 185 tests
+  passed, `docs_lint.py`. The review found "the chat brief" in
+  `node/tree_as_text.py` (fixed); the whole-project look waits for the
+  end of 93 to 99, with the idea of grouping `app/backend/` by role.
 - 92 — 2026-12-14 — What the model is sent: the hall's or Model's.
   Answered: the brief is built in the hall, and Model fits and sends
   it ([[05-decisions]] #100). The move is Step 100.
@@ -493,9 +483,6 @@ line; their history is in `docs/05-decisions.md` and git.
   `workflow.tools.project_check` (no problems), 218 tests passed; the
   whole-project look stands from 84, no code changed since but one
   docstring. No code moved.
-- 66 — 2026-12-14 — Parked Time code. Not done: taken into 89, which
-  asks the same of `backend/foundation/`.
-
 ## Parallel paths
 
 Dual code is allowed; **unnamed** dual code is not. Update this table

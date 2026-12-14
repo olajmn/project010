@@ -72,7 +72,7 @@ The parts in the principle's words (§ 1 Form), the layers and their rules are i
 | Undo and redo of map edits (arrows in the map's top bar, Ctrl+Z / Ctrl+Shift+Z) | `project/changes/undo.py` | `panes/canvas/undo.ts` |
 | Saved trees | `project/saved_trees/`, `storage/saved_trees_persistence.py` | `panes/canvas/savedTrees/` |
 | The map as drawn | `api/answers_to_browser.py` (`map_tree()`) | `panes/canvas/drawNodes.ts`, `lines/`, `zoomAndPan/` |
-| A chat message | `project/chat/reply.py`, `model/brief/conversation.py`, `chat_prompt.py` | `panes/chat/` |
+| A chat message | `project/chat/reply.py`, `conversation.py`, `chat_prompt.py` | `panes/chat/` |
 | Slash commands | `project/chat/commands/` | `panes/chat/commands/` |
 | The chat thread and its About frames (node by id, or day); rename notes | `project/chat/chat_thread.py` | `panes/chat/showOnlyThis.ts`, `currentState/` |
 | Current state panel | `project/current_state/` | `panes/chat/currentState/` |
@@ -138,7 +138,7 @@ How a message is built and sent, and its rules: [[chat]].
   `OPENROUTER_API_KEY`. Meant for the public demo only ([[05-decisions]]
   #70); unset, the chat uses Ollama. An unknown value stops the server at
   start. `GET /api/model` shows the provider in use.
-- A chat message sends: fixed instructions (`model/brief/chat_prompt.py`:
+- A chat message sends: fixed instructions (`project/chat/chat_prompt.py`:
   role, task, behavior, limits), the project's status, every change
   saved in it (`changes_text()`), every label on the map, the
   selected node's path or every change on the selected day
@@ -155,7 +155,7 @@ How a message is built and sent, and its rules: [[chat]].
   the removed part, and the model is told it is gone.
 - Locally the model is asked for a 32,768-token context
   (`CONTEXT_TOKENS`); Ollama's default of 4,096 dropped old turns
-  silently. Before sending, `model/brief/budget.py` leaves out the
+  silently. Before sending, `model/budget.py` leaves out the
   oldest turns if a prompt would not fit, and says so in the system
   text; the instructions and background are never cut ([[05-decisions]]
   #77). The structure has no fixed cap: it may use a third of the

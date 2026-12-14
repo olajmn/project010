@@ -5,16 +5,16 @@ Cases:
 - A slash-command (`/add`, `/select`, …): chat/commands/ runs it; same save
   path as an ordinary chat message (map-writing commands update the tree first).
 - Anything else: the model answers, given what
-  model/brief/conversation.py puts together.
+  conversation.py puts together.
 
 The message and reply are saved, so the chat is still there after a
 reload. The whole path and its rules: workflow/docs/chat.md.
 """
 
-from backend.model.brief.budget import fit_to_budget
-from backend.model.brief.conversation import build_messages
+from backend.model.budget import fit_to_budget
 from backend.model.client import PROMPT_TOKENS, send_chat
 from backend.project.chat.commands import try_command
+from backend.project.chat.conversation import build_messages
 from backend.project.current_state.build_current_state import (
     build_current_state,
     changes_text,
@@ -117,7 +117,7 @@ def save_chat_turn(
     focus_day: str | None = None,
 ) -> dict:
     """Keep the map as it is; store the turn's message and reply in their
-    own fields, which chat_thread.py and model/brief/conversation.py
+    own fields, which chat_thread.py and conversation.py
     read. The one way a chat turn is saved (also by backend/seed/)."""
     return save_project(
         latest.get("name") or "",

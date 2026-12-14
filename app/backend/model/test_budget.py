@@ -1,6 +1,6 @@
 """Checks for fitting a prompt into the model's context - no model call."""
 
-from backend.model.brief.budget import estimate_tokens, fit_to_budget
+from backend.model.budget import estimate_tokens, fit_to_budget
 
 
 def _prompt(turns: int, size: int = 300) -> list[dict]:

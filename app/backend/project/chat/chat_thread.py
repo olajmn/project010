@@ -8,7 +8,7 @@ renaming a node that has been talked about, inside that node's
 conversation, so earlier turns that use the old name still make sense
 (workflow/docs/05-decisions.md #71). Other map edits, archive lines, and the
 project's first record belong in Current state, not here — same rule as
-model/brief/conversation.past_turns().
+conversation.past_turns().
 """
 
 from backend.project.node import find_path

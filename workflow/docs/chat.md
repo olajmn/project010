@@ -11,7 +11,7 @@ The chat beside the map answers questions about the open project. It does not se
 1. **Send** (Enter, or the button; Shift+Enter adds a line — `ui/src/panes/chat/enterToSend.ts`; `sendMessage.ts`) posts the text to `POST /api/projects/{id}/chat` with the selected node's id and label, a selected day, or, from a removed node's own conversation, `about_removed`.
 2. **The route** (`api/app.py`, body `ChatMessage` in `api/request_bodies.py`) loads the project and calls `reply()`.
 3. **`reply()`** (`project/chat/reply.py`) drops a selected node that is no longer in the tree, unless `about_removed`. A message starting with `/` runs a command (`project/chat/commands/`) and never reaches the model.
-4. **The prompt** is built by `build_messages()` (`model/brief/conversation.py`) and fitted to the model's context by `fit_to_budget()` (`model/brief/budget.py`).
+4. **The prompt** is built by `build_messages()` (`project/chat/conversation.py`) and fitted to the model's context by `fit_to_budget()` (`model/budget.py`).
 5. **The model** is called by `send_chat()` (`model/client.py`), the one place that knows which provider answers; which ones are in use: [[04-current-state]] § 4.
 6. **The turn is saved** as one line in `events.jsonl` with `event: "chat"`, the user's `message`, the model's `reply`, and the node or day it was about.
 7. **The screen** rebuilds the thread from saved lines (`project/chat/chat_thread.py`) and frames turns by the node they were about (`ui/src/panes/chat/showOnlyThis.ts`). When another node has the same label, the frame also names what it sits under, with the fewest levels that tell them apart: About “Concept” (in Design). Resting the pointer on the title shows the node's whole path. The frame the chat is about now (the input's "Talk about …") keeps an outline, and redrawing the thread, as choosing a day does, keeps the reader's place; only a new message or another thread scrolls to the end.
@@ -22,7 +22,7 @@ In this order, every time:
 
 | Part | From | Limit |
 |---|---|---|
-| Instructions: role, task, behavior, limits, examples | `model/brief/chat_prompt.py` | Fixed text |
+| Instructions: role, task, behavior, limits, examples | `project/chat/chat_prompt.py` | Fixed text |
 | Current state: name, created, last change, map size | `current_state_text()` in `project/current_state/build_current_state.py` | None |
 | Every change saved in the project, newest first, each by node names and their path at the time (`project/changes/describe.py`) | `changes_text()`, same file | None per project; one change lists up to 40 names, then says how many more |
 | The structure: every node name, indented | `tree_lines()` in `project/node/tree_as_text.py` | A third of the prompt; past that, cut with a note |

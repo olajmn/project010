@@ -1,6 +1,6 @@
 """Checks for build_messages() / past_turns() - no model call."""
 
-from backend.model.brief.conversation import (
+from backend.project.chat.conversation import (
     MAX_TURNS,
     build_messages,
     past_turns,
@@ -245,7 +245,7 @@ def test_structure_has_no_fixed_line_cap() -> None:
 
 
 def test_structure_cut_only_to_fit_and_says_so(monkeypatch) -> None:
-    from backend.model.brief import conversation
+    from backend.project.chat import conversation
 
     monkeypatch.setattr(conversation, "STRUCTURE_TOKENS", 100)
     system = build_messages(_wide_tree(500), "hi", [])[0]["content"]

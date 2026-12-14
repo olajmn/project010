@@ -1,6 +1,6 @@
 """Tree as text — indented labels and paths. No model.
 
-For the program and the LLM (the chat brief), not a
+For the program and the LLM (what the chat sends the model), not a
 human Print feature. Same shape text_to_tree.py parses so every
 consumer looks at the same tree.
 """
@@ -8,7 +8,7 @@ consumer looks at the same tree.
 
 def tree_lines(nodes: list) -> list[str]:
     """Indented labels from this forest, every node. A caller with a
-    size limit cuts it and says so (model/brief/conversation.py)."""
+    size limit cuts it and says so (chat/conversation.py)."""
     lines: list[str] = []
     _collect(nodes, 0, lines)
     return lines

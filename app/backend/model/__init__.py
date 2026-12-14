@@ -1,6 +1,6 @@
 """Model: the portico to the language model (workflow/docs/03-architecture.md
-§ 1): brief (what we tell) + client (the wire).
+§ 1): budget (what fits) + client (the wire).
 
-Swap the provider in client.py (openrouter.py for the public demo); change
-what the model is allowed to know in brief/.
+Swap the provider in client.py (openrouter.py for the public demo). What
+the model is sent is built in the hall (project/chat/conversation.py).
 """
