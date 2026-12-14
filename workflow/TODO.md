@@ -81,7 +81,7 @@ waits until it is chosen.
 
 92. **What the model is sent: the hall's or Model's**
     - Kind: Question
-    - Status: raised
+    - Status: proposed
     - From: 90 (ii. b.)
 
     Hall and Model import each other: `chat/reply.py` uses
@@ -90,6 +90,13 @@ waits until it is chosen.
     sent is built from the project, so either the brief is hall work
     held in a portico, or the portico reaches into the hall. Done when
     it is decided where the brief belongs, and the import runs one way.
+
+    Proposed (2026-12-14): `conversation.py` and `chat_prompt.py` move
+    into the hall (`project/chat/`), `budget.py` stays in Model, so the
+    hall builds the text and Model fits and sends it; the import then
+    runs hall to Model only, as with Storage. The other way, the hall
+    handing Model plain data, still leaves Model knowing what a node and
+    a day are.
 
 93. **One clock**
     - Kind: Step
