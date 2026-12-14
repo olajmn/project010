@@ -120,10 +120,18 @@ One item at a time.
           errors went to m. Type check, build and `project_check`
           pass.
        l. The small box beside a control, written once (U21, U25).
-          `shared/openPopover.ts`, `panes/canvas/addMenu.ts`,
-          `panes/canvas/drawNodes.ts`,
+          `shared/openPopover.ts` takes an optional `toggle`, whose
+          clicks are left to it, and a wheel inside the box no longer
+          closes it. `panes/canvas/addMenu.ts`,
+          `panes/canvas/drawNodes.ts`'s ⋯ menu (built on open),
           `panes/canvas/savedTrees/insertTree.ts`,
-          `panes/chat/commands/menu.ts`.
+          `panes/chat/commands/menu.ts` and
+          `panes/create/accounts/accountSwitcher.ts` (its
+          `closedByThisClick`) open their box with it. The `/` menu is
+          placed like the others: `css/panes/chat/agent-chat.css`'s
+          `.project-chat .chat-command-menu-panel` becomes
+          `.chat-command-menu-panel`, without its position rules.
+          Plan agreed; not started.
        m. The error line, the busy state and the time format, each
           written once (U24, U34, U22, U39's `timeOf()`, U30's undo
           errors). The files U24 and U34 name,
