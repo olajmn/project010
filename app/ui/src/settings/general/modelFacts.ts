@@ -1,6 +1,6 @@
 // General — Model: which model answers in the chat, read from the server.
 
-import { fetchModel } from "../../api.js";
+import { fetchModel } from "../../api/setting.js";
 import { settingsError, settingsGroup, settingsRow, settingsSection } from "../rows.js";
 
 /** Fill `#model-facts` with the model, provider, and temperature. */

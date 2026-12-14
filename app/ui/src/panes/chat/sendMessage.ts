@@ -6,7 +6,7 @@
 //  1. Public API
 //      - installSendMessage()
 
-import { sendChatMessage } from "../../api.js";
+import { sendChatMessage } from "../../api/chat.js";
 import type { ProjectView } from "../../dataShapes.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import type { RemovedFocus } from "./showOnlyThis.js";

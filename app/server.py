@@ -2,9 +2,9 @@
 HTTP process entry for app/ — starts the server that serves ui/ and
 the API.
 
-What each request does lives in backend/api/ (app.py for the routes,
-answers_to_browser.py for what they send back). This file only starts
-uvicorn with that app.
+What each request does lives in backend/api/ (app.py for the app,
+routes/ for the routes, answers_to_browser.py for what they send back).
+This file only starts uvicorn with that app.
 
 Run from app/ (this directory), with app/'s own venv:
     .venv/bin/python -m server

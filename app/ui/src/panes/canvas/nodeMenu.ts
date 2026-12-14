@@ -8,7 +8,7 @@
 
 import type { ProjectView } from "../../dataShapes.js";
 import type { NodeMenuActionId } from "./drawNodes.js";
-import { moveNode } from "../../api.js";
+import { moveNode } from "../../api/tree.js";
 import { saveTreeFromNode } from "./savedTrees/saveTree.js";
 import { openInsertTreePicker } from "./savedTrees/insertTree.js";
 import { startNodeRename } from "./renameNode.js";

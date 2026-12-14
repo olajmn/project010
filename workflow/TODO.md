@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 99 — The routes split by the hall's parts
 - 95 — The folder dialog in the server process
 - 98 — The demo's setting kept together, and `app/`'s readme
 - 80 — Settings: rows, Archive, and details pages
@@ -96,18 +95,6 @@ waits until it is chosen.
     the server runs on the user's Mac. Done when it is decided where
     the dialog belongs (the setting, `app/server.py`'s side, or the
     browser) and how the hall gets the folder.
-
-99. **The routes split by the hall's parts**
-    - Kind: Step
-    - Status: raised
-    - From: 90 (ii. d., iii. f.)
-    - After: 91
-
-    `api/app.py` (592 lines) holds every route, in sections that follow
-    the hall's parts, and `ui/src/api.ts` (543 lines, 35 exports) one
-    function per route. Each is one job. Done when each section is a
-    file of its own, on both sides, named as the hall's parts are after
-    91.
 
 77. **Everything is held, and projects are nodes** (Step, **parked**
     2026-10-26 for the user-experience pass; next large step) — a
@@ -355,6 +342,25 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 99 — 2026-12-14 — The routes split by the hall's parts.
+  `backend/api/routes/` holds one `APIRouter` file per part:
+  `record.py` (with the timeline), `tree.py`, `changes.py`,
+  `saved_trees.py`, `chat.py`, `accounts.py` (with a project's user),
+  `setting.py` (session and model, the setting), and `common.py`
+  (`fail()`, `text()`, `clean()`, `load_project()`, `map_change()`);
+  `api/app.py` keeps the app, the demo middleware, the error handlers,
+  the routers and the page files. `ui/src/api.ts` is `ui/src/api/`
+  with the same names in camelCase and `request.ts`; the 20 importing
+  files changed directly. `api/__init__.py`, `server.py`,
+  `app/ui/README.md` (`api/` a six, its import rule), [[03-architecture]]
+  § 1, [[04-current-state]], [[chat]] and [[auth-plan]] follow. Beyond
+  the plan: `clean()` into `common.py` (three route files use it), a
+  stale `ui/dist/api.js` deleted. Checked with
+  `workflow.tools.project_check` (no problems), 185 tests passed,
+  `npx tsc --noEmit`, `npm run build`, and in the running app by the
+  user: add, remove, undo, chat, Archive. The review's four wording
+  findings fixed. The whole-project look stands from 93: only moves
+  and imports since.
 - 96 — 2026-12-14 — Shared UI pieces out of the panes.
   `placePopover.ts`, `openPopover.ts`, `confirmPopover.ts`,
   `projectOrder.ts` and `defaultNames.ts` are in `app/ui/src/shared/`;
@@ -472,18 +478,7 @@ line; their history is in `docs/05-decisions.md` and git.
   Checked with `workflow.tools.project_check` (no problems), 185 tests
   passed (33 fewer, `foundation/`'s own), `docs_lint` clean; the
   review found nothing more. The branch is local only.
-- 94 — 2026-12-14 — Stale text in the backend. `project/__init__.py`
-  says [[03-architecture]] § 1's center; the pipeline Nodes paragraph
-  out of `project/node/README.md`; the references to `TODO.md` 54 in
-  `project/changes/` and `identity/README.md` point to #80, #83, #84
-  and #85, and the one to 62 is dropped, as the line already names
-  #87; `records.py` no longer calls a change id `change_…`;
-  `model/__init__.py` and `storage/__init__.py` name their portico
-  instead of "Faculty", and Storage lists all seven files;
-  `app/server.py` prints `Running at http://…/`. Text only. Checked
-  with `workflow.tools.project_check` (no problems), 218 tests passed,
-  `docs_lint` clean; the review found nothing. The `panes/` line in
-  `project/__init__.py` is left for 91.
+
 ## Parallel paths
 
 Dual code is allowed; **unnamed** dual code is not. Update this table

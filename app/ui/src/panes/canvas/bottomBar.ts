@@ -9,7 +9,7 @@
 //  3. Icons
 //      - iconButton() / setIcon()
 
-import { archiveProject } from "../../api.js";
+import { archiveProject } from "../../api/record.js";
 import { displayProjectTitle } from "../../shared/defaultNames.js";
 import { projectChromeId } from "../../shared/projectOrder.js";
 import { setTip } from "../../shell/tip.js";

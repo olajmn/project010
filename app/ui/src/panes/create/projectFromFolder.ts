@@ -6,11 +6,8 @@
  * as root beads. Cancelled picker creates nothing.
  */
 
-import {
-  chooseFolder,
-  createProject,
-  addFolder,
-} from "../../api.js";
+import { createProject } from "../../api/record.js";
+import { chooseFolder, addFolder } from "../../api/tree.js";
 import type { ProjectView } from "../../dataShapes.js";
 
 export async function mintFromFolder(opts: {

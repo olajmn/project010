@@ -11,7 +11,8 @@
 //      - installMapPane()
 
 import { undoButtons } from "./undo.js";
-import { addNode, removeNode, renameProject } from "../../api.js";
+import { renameProject } from "../../api/record.js";
+import { addNode, removeNode } from "../../api/tree.js";
 import { getActiveUserId, setLastProjectId } from "../../user/activeAccount.js";
 import { markHiddenSelection } from "./hiddenSelection.js";
 import { displayProjectTitle } from "../../shared/defaultNames.js";

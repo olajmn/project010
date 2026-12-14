@@ -7,7 +7,7 @@
 //      - sendAction()
 //      - askWhereToSend()
 
-import { setProjectUser } from "../api.js";
+import { setProjectUser } from "../api/accounts.js";
 import { openPopover } from "../shared/openPopover.js";
 import { setButtonBusy } from "../shell/busyButton.js";
 import { userLabel } from "../user/activeAccount.js";

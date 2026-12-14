@@ -4,7 +4,7 @@
 // idiom as the project title (panes/create/renameProject.ts).
 
 import type { ProjectView } from "../../dataShapes.js";
-import { renameNode } from "../../api.js";
+import { renameNode } from "../../api/tree.js";
 
 export type RenameNodeContext = {
   project: ProjectView;

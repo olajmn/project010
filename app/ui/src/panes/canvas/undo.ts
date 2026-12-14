@@ -4,7 +4,7 @@
 // the log's last line at that moment is sent as `since`. Opening another
 // project, or reloading, starts again.
 
-import { undoMapChange } from "../../api.js";
+import { undoMapChange } from "../../api/changes.js";
 import type { ProjectView } from "../../dataShapes.js";
 import { setTip } from "../../shell/tip.js";
 

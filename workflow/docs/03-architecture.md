@@ -17,7 +17,7 @@ Levels are relative to `app/backend/`, the nine; each file in a six is a three r
 | Backend | `app/backend/` | nine | the whole | the sixes below |
 | Project | `backend/project/` | six | the hall | the parts in § 3 |
 | Identity | `backend/identity/` | six | part of the hall; Storage uses it too, a relation across | `ids.py` |
-| API | `backend/api/` | six | portico to the browser | the routes, the answers, `demo/` |
+| API | `backend/api/` | six | portico to the browser | `routes/` (one file per part of the hall), the answers, `demo/` |
 | Storage | `backend/storage/` | six | portico to `data/` | one file for each kind of record, and the setting: `sandboxes.py` (the folder), `clock.py` (the time) |
 | Model | `backend/model/` | six | portico to the language model | `client.py`, the providers, `budget.py` |
 
@@ -50,7 +50,7 @@ Arrows show who calls whom; every answer returns the same way.
 | Layer | Folder | What it does |
 |---|---|---|
 | **UI** | `app/ui/` | TypeScript in the browser: shows the map and chat, sends requests |
-| **API** | `backend/api/` | The only way in: a FastAPI app (`app.py`) routes each request, shapes each answer, serves the page files; in the public demo, `api/demo/` checks every request first ([[demo]]) |
+| **API** | `backend/api/` | The only way in: a FastAPI app (`app.py`) routes each request to `routes/`, shapes each answer, serves the page files; in the public demo, `api/demo/` checks every request first ([[demo]]) |
 | **Project** | `backend/project/` | What a project is and what can be done to it |
 | **Storage** | `backend/storage/` | The only code that reads or writes `data/` (plain JSON), or a visitor's sandbox copy of it in the public demo |
 | **Model** | `backend/model/` | Talks to the language model (local Ollama; OpenRouter in the public demo), and fits what it is sent to the context |

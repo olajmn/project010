@@ -8,15 +8,13 @@
 //      - accountRow() / projectRow() / accountBox()
 //  2. mountArchive()
 
+import { deleteAccount, fetchAccounts, restoreAccount } from "../../api/accounts.js";
 import {
-  deleteAccount,
   deleteProject,
-  fetchAccounts,
   fetchArchivedProjects,
   fetchProjects,
-  restoreAccount,
   restoreProject,
-} from "../../api.js";
+} from "../../api/record.js";
 import { askToConfirm } from "../../shared/confirmPopover.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import { userLabel } from "../../user/activeAccount.js";

@@ -16,13 +16,12 @@
 //      - accountDetails()
 //      - withAccountNames()
 
+import { fetchAccountLog, fetchAccounts } from "../../api/accounts.js";
 import {
-  fetchAccountLog,
-  fetchAccounts,
   fetchArchivedProjects,
   fetchProjectTimeline,
   fetchProjects,
-} from "../../api.js";
+} from "../../api/record.js";
 import type { AccountView, LogEntry, ProjectView } from "../../dataShapes.js";
 import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import { userLabel } from "../../user/activeAccount.js";

@@ -17,7 +17,7 @@ import {
   deleteSavedTree,
   fetchSavedTrees,
   insertSavedTree,
-} from "../../../api.js";
+} from "../../../api/savedTrees.js";
 import type { ProjectView, SavedTreeView } from "../../../dataShapes.js";
 import type { NodeMenuContext } from "../nodeMenu.js";
 import { askToConfirm } from "../../../shared/confirmPopover.js";

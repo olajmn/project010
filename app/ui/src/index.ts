@@ -9,7 +9,9 @@
 //  3. Data (load / replace)
 //  4. Initialization
 
-import { fetchProjects, fetchAccounts, fetchSession } from "./api.js";
+import { fetchAccounts } from "./api/accounts.js";
+import { fetchProjects } from "./api/record.js";
+import { fetchSession } from "./api/setting.js";
 import { installChatResize, installSidebarResize } from "./shell/columnWidths.js";
 import { installAccountsPanel } from "./panes/create/accounts/panel.js";
 import { renderAccountsBrand } from "./panes/create/accounts/brandButton.js";

@@ -2,7 +2,7 @@
 // demo (workflow/docs/demo.md); outside it the link is a placeholder that does
 // nothing.
 
-import { logOut } from "../api.js";
+import { logOut } from "../api/setting.js";
 
 export function wireLogoutLink(link: HTMLAnchorElement, demo: boolean): void {
   link.addEventListener("click", async (event) => {

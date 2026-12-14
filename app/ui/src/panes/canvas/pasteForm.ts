@@ -7,7 +7,7 @@ import {
   pasteNodes,
   pasteText,
   previewPaste,
-} from "../../api.js";
+} from "../../api/tree.js";
 import type { PastedNode, ProjectView } from "../../dataShapes.js";
 
 /** Preview node: PastedNode + excluded flag for toggle-before-import. */

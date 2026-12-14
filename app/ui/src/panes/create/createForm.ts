@@ -10,7 +10,7 @@
  * Add folder mints empty, then walks the same import as the map.
  */
 
-import { createProject } from "../../api.js";
+import { createProject } from "../../api/record.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import { setTip } from "../../shell/tip.js";
 import { getActiveUserId } from "../../user/activeAccount.js";

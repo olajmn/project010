@@ -14,9 +14,9 @@ import {
   archiveAccount,
   createAccount,
   fetchAccounts,
-  fetchProjects,
   renameAccount,
-} from "../../api.js";
+} from "../../api/accounts.js";
+import { fetchProjects } from "../../api/record.js";
 import { askToConfirm } from "../../shared/confirmPopover.js";
 import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import { setButtonBusy } from "../../shell/busyButton.js";

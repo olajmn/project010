@@ -1,7 +1,7 @@
 // The demo's login page (login.html): one shared password, then on to
 // the app. Only reachable in demo mode (workflow/docs/demo.md).
 
-import { logIn } from "../api.js";
+import { logIn } from "../api/setting.js";
 import { applyStoredTheme } from "../user/theme.js";
 
 applyStoredTheme();

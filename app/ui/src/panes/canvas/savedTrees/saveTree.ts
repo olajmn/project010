@@ -2,7 +2,7 @@
 // saved-tree library (backend project/saved_trees/). Only structure is
 // kept — the nodes on the map are not linked to it afterwards.
 
-import { saveTree } from "../../../api.js";
+import { saveTree } from "../../../api/savedTrees.js";
 import type { NodeMenuContext } from "../nodeMenu.js";
 
 export async function saveTreeFromNode(
