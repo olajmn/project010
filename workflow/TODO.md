@@ -11,13 +11,66 @@ at the end.
 
 One item at a time.
 
+91. **The hall's parts named for what they do, not for the screen**
+    - Kind: Step
+    - Status: agreed
+    - From: 90 (i. a. to c., i. e., iii. a.)
+
+    `backend/project/panes/` follows the browser's three columns
+    ("mirrors the three columns on the Projects page"), so the hall
+    names a side (The front), and its users reach across siblings: the
+    one write path for the tree (`panes/canvas/edit_map.py`, used by
+    chat, `saved_trees/`, `seed/` and API) sits in canvas, the reader of
+    project history (`panes/create/resolver.py`, used by `timeline.py`,
+    chat, `lifecycle.py`, `rename.py`, `accounts/project_account.py`,
+    `seed/`) in create,
+    and undo is split between `changes/undo.py` (picks the change) and
+    `panes/canvas/undo.py` (applies it). The UI's `panes/` keeps its
+    names. Done when the hall's folders are named for its parts (the
+    tree, its history, the chat turn, project records), each used part
+    sits where its users reach it without crossing a sibling, undo is
+    one part of `changes/`, `backend/project/` has its readme
+    ([[05-decisions]] #96), and [[03-architecture]] § 3 says the new
+    layout.
+
+    Folders move with `git mv`; file and function names stay, except
+    `screen/`, which names the screen. `timeline.py`, `current_state/`,
+    `saved_trees/`, `node/` and `accounts/` stay where they are.
+    `changes/undo.py` will import `tree/edit_map.save_map_edit` while
+    `tree/` imports `changes/records`: the two folders import each
+    other, no module does; the `changes/` readme names it a relation
+    across.
+
+    i. `panes/create/` (`lifecycle.py`, `rename.py`, `resolver.py`) to
+       `project/record/`, a project's record: made, read, renamed,
+       archived. Every import and path mention follows: code, tests,
+       `tools/project_check.py`'s import list, `accounts/README.md`.
+    ii. `panes/canvas/` (`edit_map.py`, `text_to_tree.py`,
+       `add_folder/`, tests) to `project/tree/`, every write to the
+       tree; imports follow.
+    iii. `panes/chat/` to `project/chat/`, with `screen/chat_thread.py`
+       and its test moved up into `chat/`; imports follow.
+    iv. `panes/canvas/undo.py` (`undo_map_change()`,
+       `redo_map_change()`) into `changes/undo.py` as its second
+       section; `api/app.py` follows; `panes/` removed.
+    v. Readmes (#96): `project/README.md`, and `record/`, `tree/`,
+       `chat/`, `changes/`; their `__init__.py` docstrings shrink to one
+       line.
+    vi. Docs: [[03-architecture]] § 3 table, § 1 without 91;
+       [[04-current-state]] § 2; [[chat]], [[ui]], `node/README.md`,
+       `identity/README.md`; paths in 92 and 95. Dated decisions keep
+       their paths.
+    vii. Checks: `workflow.tools.project_check`, the full pytest run,
+       `docs_lint.py`.
+    viii. Review (`REVIEW.md`), with the whole-project look (§ 3).
+
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 91 — The hall's parts named for what they do, not for the screen
+- 91 — The hall's parts named for what they do, not for the screen (active)
 - 92 — What the model is sent: the hall's or Model's
 - 93 — One clock
 - 96 — Shared UI pieces out of the panes
@@ -79,28 +132,6 @@ waits until it is chosen.
     Parallel paths P7 follows the move.
 
 ### Backend and code
-
-91. **The hall's parts named for what they do, not for the screen**
-    - Kind: Step
-    - Status: raised
-    - From: 90 (i. a. to c., i. e., iii. a.)
-
-    `backend/project/panes/` follows the browser's three columns
-    ("mirrors the three columns on the Projects page"), so the hall
-    names a side (The front), and its users reach across siblings: the
-    one write path for the tree (`panes/canvas/edit_map.py`, used by
-    chat, `saved_trees/`, `seed/` and API) sits in canvas, the reader of
-    project history (`panes/create/resolver.py`, used by `timeline.py`,
-    chat, `lifecycle.py`, `rename.py`, `accounts/project_account.py`,
-    `seed/`) in create,
-    and undo is split between `changes/undo.py` (picks the change) and
-    `panes/canvas/undo.py` (applies it). The UI's `panes/` keeps its
-    names. Done when the hall's folders are named for its parts (the
-    tree, its history, the chat turn, project records), each used part
-    sits where its users reach it without crossing a sibling, undo is
-    one part of `changes/`, `backend/project/` has its readme
-    ([[05-decisions]] #96), and [[03-architecture]] § 3 says the new
-    layout.
 
 92. **What the model is sent: the hall's or Model's**
     - Kind: Question
