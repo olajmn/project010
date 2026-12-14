@@ -296,17 +296,12 @@
 
 /* Compact, like the toolbar buttons: the composer box is the main
    surface, the buttons only sit in its corner. */
-/* Only / and Send — not the buttons inside the / menu, which sits in the
-   same actions row (its host is a child of it). */
+/* Only / and Send: / sits in its own host, a child of the actions row. */
 .project-chat .chat-form-actions > button,
 .project-chat .chat-command-menu-toggle {
   height: var(--composer-button-h);
   padding: 0 var(--space-3);
   font-size: var(--font-size-xs);
-}
-
-.project-chat .chat-command-menu {
-  position: relative;
 }
 
 .project-chat .chat-command-menu-toggle {
@@ -337,21 +332,14 @@
   color: var(--color-bg);
 }
 
-.project-chat .chat-command-menu-panel {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + var(--space-2));
+/* The / menu: a popover on <body> (.progress-menu, css/shared/popover.css),
+   so its rules are not under .project-chat. */
+.chat-command-menu-panel {
   min-width: 14rem;
   max-width: 18rem;
-  padding: var(--space-1);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-popover);
-  background: var(--surface-lifted);
-  box-shadow: var(--shadow-popover);
-  z-index: 5;
 }
 
-.project-chat .chat-command-menu-item {
+.chat-command-menu-item {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -367,18 +355,18 @@
   cursor: pointer;
 }
 
-.project-chat .chat-command-menu-item:hover,
-.project-chat .chat-command-menu-item:focus {
+.chat-command-menu-item:hover,
+.chat-command-menu-item:focus {
   background: var(--color-bg);
   outline: none;
 }
 
-.project-chat .chat-command-menu-slash {
+.chat-command-menu-slash {
   font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
-.project-chat .chat-command-menu-blurb {
+.chat-command-menu-blurb {
   font-size: var(--font-size-xs, 0.75rem);
   color: var(--color-text-muted);
   line-height: 1.3;

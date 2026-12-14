@@ -1,16 +1,15 @@
 // The "Add" button in the bar under the map: one menu for the ways to add
 // many nodes at once (paste an outline, a folder, a saved tree), instead
-// of one button each. Reuses the node ⋯ menu's look (.progress-menu) and
-// placement (shared/placePopover.ts).
+// of one button each. Opened as a popover (shared/openPopover.ts), with
+// the node ⋯ menu's look (.progress-menu).
 
 // Contents
 //  1. Types
 //  2. Public API
 //      - buildAddMenu()
-//  3. Open / close
 
 import { setTip } from "../../shell/tip.js";
-import { placePopover } from "../../shared/placePopover.js";
+import { openPopover } from "../../shared/openPopover.js";
 
 // 1. Types
 
@@ -32,9 +31,16 @@ export function buildAddMenu(items: AddMenuItem[]): HTMLButtonElement {
   button.setAttribute("aria-haspopup", "true");
   button.setAttribute("aria-expanded", "false");
 
+  let close: (() => void) | null = null;
+  const closed = (): void => {
+    close = null;
+    button.setAttribute("aria-expanded", "false");
+  };
+
   button.addEventListener("click", () => {
-    if (openMenu) {
-      closeMenu();
+    if (close) {
+      close();
+      closed();
       return;
     }
     const menu = document.createElement("div");
@@ -47,49 +53,15 @@ export function buildAddMenu(items: AddMenuItem[]): HTMLButtonElement {
       row.textContent = item.label;
       row.title = item.detail;
       row.addEventListener("click", () => {
-        closeMenu();
+        close?.();
+        closed();
         item.run(button);
       });
       menu.appendChild(row);
     }
-    document.body.appendChild(menu);
-    placePopover(menu, button.getBoundingClientRect());
-    openMenu = menu;
-    openButton = button;
+    close = openPopover(menu, button.getBoundingClientRect(), closed, button);
     button.setAttribute("aria-expanded", "true");
-    document.addEventListener("click", onOutside, true);
-    document.addEventListener("keydown", onKey);
-    window.addEventListener("resize", closeMenu);
   });
 
   return button;
-}
-
-// 3. Open / close
-
-let openMenu: HTMLElement | null = null;
-let openButton: HTMLElement | null = null;
-
-/** Outside click closes; a click on the button is left to its own
- *  handler, which toggles. */
-function onOutside(event: MouseEvent): void {
-  const target = event.target as Node;
-  if (!openMenu || openMenu.contains(target)) return;
-  if (openButton?.contains(target)) return;
-  closeMenu();
-}
-
-function onKey(event: KeyboardEvent): void {
-  if (event.key === "Escape") closeMenu();
-}
-
-function closeMenu(): void {
-  if (!openMenu) return;
-  openMenu.remove();
-  openButton?.setAttribute("aria-expanded", "false");
-  openMenu = null;
-  openButton = null;
-  document.removeEventListener("click", onOutside, true);
-  document.removeEventListener("keydown", onKey);
-  window.removeEventListener("resize", closeMenu);
 }

@@ -9,7 +9,7 @@ import type { MapNode } from "../../dataShapes.js";
 import { indentRem, NEST_INSET_REM } from "./spacing.js";
 import { installMapLines } from "./lines/addLines.js";
 import { mapShowsIds } from "./idView.js";
-import { placePopover } from "../../shared/placePopover.js";
+import { openPopover } from "../../shared/openPopover.js";
 import { setTip } from "../../shell/tip.js";
 import {
   applyFamilyAttrs,
@@ -225,9 +225,39 @@ function attachNodeMenu(
   toggle.setAttribute("aria-haspopup", "true");
   toggle.setAttribute("aria-expanded", "false");
 
+  let close: (() => void) | null = null;
+  const closed = (): void => {
+    close = null;
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (close) {
+      close();
+      closed();
+      return;
+    }
+    const menu = buildNodeMenu(layout, (action) => {
+      close?.();
+      closed();
+      onMenuAction(action, nodeId);
+    });
+    close = openPopover(menu, toggle.getBoundingClientRect(), closed, toggle);
+    toggle.setAttribute("aria-expanded", "true");
+  });
+
+  wrap.append(toggle);
+  row.appendChild(wrap);
+}
+
+/** The ⋯ menu's box, built each time it opens. */
+function buildNodeMenu(
+  layout: MapFamilyNode,
+  onPick: (action: NodeMenuActionId) => void,
+): HTMLElement {
   const menu = document.createElement("div");
   menu.className = "progress-menu";
-  menu.hidden = true;
   menu.setAttribute("role", "menu");
 
   for (const action of NODE_MENU_ACTIONS) {
@@ -236,7 +266,6 @@ function attachNodeMenu(
     item.className = "progress-menu-item";
     item.title = action.detail;
     item.dataset.action = action.id;
-    item.dataset.nodeId = nodeId;
 
     item.textContent = action.label;
 
@@ -248,33 +277,11 @@ function attachNodeMenu(
     if (atEdge) {
       item.disabled = true;
     } else {
-      item.addEventListener("click", (event) => {
-        event.stopPropagation();
-        closeNodeMenu();
-        onMenuAction(action.id, nodeId);
-      });
+      item.addEventListener("click", () => onPick(action.id));
     }
     menu.appendChild(item);
   }
-
-  toggle.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const opening = menu.hidden;
-    closeNodeMenu();
-    if (opening) {
-      // The map stage is CSS-transformed (pan/zoom), which makes it the
-      // containing block for position: fixed — so the open menu lives on
-      // <body>, where viewport coordinates mean the viewport.
-      document.body.appendChild(menu);
-      openNodeMenu = { menu, toggle, home: wrap };
-      menu.hidden = false;
-      toggle.setAttribute("aria-expanded", "true");
-      placePopover(menu, toggle.getBoundingClientRect());
-    }
-  });
-
-  wrap.append(toggle, menu);
-  row.appendChild(wrap);
+  return menu;
 }
 
 /**
@@ -437,37 +444,6 @@ export function treeWordsElement(
   spine.appendChild(trunk);
 
   wrap.appendChild(spine);
-  ensureNodeMenuCloser();
   queueMicrotask(() => installMapLines(wrap));
   return wrap;
-}
-
-/** The one open ⋯ menu, parked on <body> until it closes. */
-let openNodeMenu: {
-  menu: HTMLElement;
-  toggle: HTMLElement;
-  home: HTMLElement;
-} | null = null;
-
-function closeNodeMenu(): void {
-  if (!openNodeMenu) return;
-  const { menu, toggle, home } = openNodeMenu;
-  menu.hidden = true;
-  toggle.setAttribute("aria-expanded", "false");
-  home.appendChild(menu);
-  openNodeMenu = null;
-}
-
-/** Single set of document listeners for all maps — close ⋯ on outside
- *  click, Escape, or anything that moves the map under it. */
-let nodeMenuCloserInstalled = false;
-function ensureNodeMenuCloser(): void {
-  if (nodeMenuCloserInstalled) return;
-  nodeMenuCloserInstalled = true;
-  document.addEventListener("click", closeNodeMenu);
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeNodeMenu();
-  });
-  document.addEventListener("wheel", closeNodeMenu, { passive: true });
-  window.addEventListener("resize", closeNodeMenu);
 }

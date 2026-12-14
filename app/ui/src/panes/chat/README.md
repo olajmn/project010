@@ -10,7 +10,7 @@ The right column: the chat about the open project, and its Current state panel a
 - `chatToggle.ts`: the button that shows and hides the chat.
 - `currentState/`: the Current state panel.
 
-What it needs: `api/chat.ts`, `shell/` and `dataShapes.ts`. What it gives: the column, and its install functions, to `index.ts`.
+What it needs: `api/chat.ts`, `shell/`, the popover box in `shared/`, and `dataShapes.ts`. What it gives: the column, and its install functions, to `index.ts`.
 
 ## Rules
 

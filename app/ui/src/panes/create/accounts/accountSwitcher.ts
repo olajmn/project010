@@ -29,9 +29,6 @@ export type AccountSwitcherOptions = {
 export function installAccountSwitcher(opts: AccountSwitcherOptions): void {
   const { brand } = opts;
   let close: (() => void) | null = null;
-  // A click on the brand while open first closes the menu as an outside
-  // click; this keeps that same click from opening it again.
-  let closedByThisClick = false;
 
   const setOpen = (open: boolean): void => {
     brand.classList.toggle("is-active", open);
@@ -49,7 +46,10 @@ export function installAccountSwitcher(opts: AccountSwitcherOptions): void {
 
   brand.addEventListener("click", (event) => {
     event.stopPropagation();
-    if (closedByThisClick) return;
+    if (close) {
+      finish();
+      return;
+    }
 
     const box = document.createElement("div");
     box.className = "progress-menu account-switcher";
@@ -81,14 +81,15 @@ export function installAccountSwitcher(opts: AccountSwitcherOptions): void {
     manage.textContent = "Manage accounts";
     box.append(rule, manage);
 
-    close = openPopover(box, brand.getBoundingClientRect(), () => {
-      close = null;
-      setOpen(false);
-      closedByThisClick = true;
-      setTimeout(() => {
-        closedByThisClick = false;
-      }, 0);
-    });
+    close = openPopover(
+      box,
+      brand.getBoundingClientRect(),
+      () => {
+        close = null;
+        setOpen(false);
+      },
+      brand,
+    );
     setOpen(true);
   });
 }

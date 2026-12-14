@@ -21,7 +21,7 @@ import {
 import type { ProjectView, SavedTreeView } from "../../../dataShapes.js";
 import type { NodeMenuContext } from "../nodeMenu.js";
 import { askToConfirm } from "../../../shared/confirmPopover.js";
-import { placePopover } from "../../../shared/placePopover.js";
+import { openPopover } from "../../../shared/openPopover.js";
 
 // 1. Public API
 
@@ -103,18 +103,19 @@ export async function openSavedTreesPicker(target: PickerTarget): Promise<void> 
     );
   }
 
-  document.body.appendChild(picker);
-  placePopover(picker, target.anchor?.getBoundingClientRect() ?? null);
-  openPicker = picker;
-  document.addEventListener("click", onOutside, true);
-  document.addEventListener("keydown", onKey);
-  document.addEventListener("wheel", onWheel, { passive: true });
-  window.addEventListener("resize", closePicker);
+  closeOpen = openPopover(
+    picker,
+    target.anchor?.getBoundingClientRect() ?? null,
+    () => {
+      closeOpen = null;
+    },
+  );
 }
 
 // 2. Picker
 
-let openPicker: HTMLElement | null = null;
+/** Closes the one open picker. */
+let closeOpen: (() => void) | null = null;
 
 function buildRow(
   projectId: string,
@@ -161,28 +162,7 @@ function buildRow(
   return row;
 }
 
-/** A click outside the picker closes it. */
-function onOutside(event: MouseEvent): void {
-  const target = event.target as Node;
-  if (!openPicker || openPicker.contains(target)) return;
-  closePicker();
-}
-
-function onKey(event: KeyboardEvent): void {
-  if (event.key === "Escape") closePicker();
-}
-
-/** Scrolling the list itself must not close it. */
-function onWheel(event: WheelEvent): void {
-  if (openPicker && !openPicker.contains(event.target as Node)) closePicker();
-}
-
 function closePicker(): void {
-  if (!openPicker) return;
-  openPicker.remove();
-  openPicker = null;
-  document.removeEventListener("click", onOutside, true);
-  document.removeEventListener("keydown", onKey);
-  document.removeEventListener("wheel", onWheel);
-  window.removeEventListener("resize", closePicker);
+  closeOpen?.();
+  closeOpen = null;
 }

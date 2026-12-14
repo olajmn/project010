@@ -1,6 +1,6 @@
 /* The small box every popover uses, and its rows: the node ⋯ menu, + Add,
- * the saved-tree picker, the account switcher, the "are you sure?" box
- * and Send to. Mirrors src/shared/ (placePopover.ts, openPopover.ts,
+ * the saved-tree picker, the / menu, the account switcher, the "are you
+ * sure?" box and Send to. Mirrors src/shared/ (placePopover.ts, openPopover.ts,
  * confirmPopover.ts); an area's own file adds only what its box needs.
  *
  * Contents
@@ -22,7 +22,6 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-popover);
   background: var(--surface-lifted);
-  /* Same surface as the chat / command menu. */
   box-shadow: var(--shadow-popover);
 }
 

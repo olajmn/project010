@@ -7,6 +7,7 @@
  */
 
 import { setTip } from "../../../shell/tip.js";
+import { openPopover } from "../../../shared/openPopover.js";
 import { CHAT_COMMANDS } from "./catalog.js";
 
 type CommandMenuOpts = {
@@ -28,59 +29,54 @@ export function installCommandMenu(opts: CommandMenuOpts): void {
   toggle.setAttribute("aria-haspopup", "listbox");
   toggle.setAttribute("aria-expanded", "false");
 
-  const panel = document.createElement("div");
-  panel.className = "chat-command-menu-panel";
-  panel.hidden = true;
-  panel.setAttribute("role", "listbox");
-  panel.setAttribute("aria-label", "Chat commands");
-
-  for (const cmd of CHAT_COMMANDS) {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className = "chat-command-menu-item";
-    item.setAttribute("role", "option");
-    const slash = document.createElement("span");
-    slash.className = "chat-command-menu-slash";
-    slash.textContent = cmd.slash;
-    const blurb = document.createElement("span");
-    blurb.className = "chat-command-menu-blurb";
-    blurb.textContent = cmd.blurb;
-    item.append(slash, blurb);
-    item.addEventListener("click", () => {
-      close();
-      opts.input.value = `${cmd.slash} `;
-      opts.input.dispatchEvent(new Event("input"));
-      opts.input.focus();
-      const end = opts.input.value.length;
-      opts.input.setSelectionRange(end, end);
-    });
-    panel.appendChild(item);
-  }
-
-  const close = (): void => {
-    panel.hidden = true;
+  let close: (() => void) | null = null;
+  const closed = (): void => {
+    close = null;
     toggle.setAttribute("aria-expanded", "false");
   };
 
-  const open = (): void => {
-    panel.hidden = false;
-    toggle.setAttribute("aria-expanded", "true");
+  const pick = (slash: string): void => {
+    close?.();
+    closed();
+    opts.input.value = `${slash} `;
+    opts.input.dispatchEvent(new Event("input"));
+    opts.input.focus();
+    const end = opts.input.value.length;
+    opts.input.setSelectionRange(end, end);
   };
 
   toggle.addEventListener("click", (event) => {
     event.preventDefault();
-    if (panel.hidden) open();
-    else close();
+    if (close) {
+      close();
+      closed();
+      return;
+    }
+    const panel = document.createElement("div");
+    panel.className = "progress-menu chat-command-menu-panel";
+    panel.setAttribute("role", "listbox");
+    panel.setAttribute("aria-label", "Chat commands");
+
+    for (const cmd of CHAT_COMMANDS) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "chat-command-menu-item";
+      item.setAttribute("role", "option");
+      const slash = document.createElement("span");
+      slash.className = "chat-command-menu-slash";
+      slash.textContent = cmd.slash;
+      const blurb = document.createElement("span");
+      blurb.className = "chat-command-menu-blurb";
+      blurb.textContent = cmd.blurb;
+      item.append(slash, blurb);
+      item.addEventListener("click", () => pick(cmd.slash));
+      panel.appendChild(item);
+    }
+
+    close = openPopover(panel, toggle.getBoundingClientRect(), closed, toggle);
+    toggle.setAttribute("aria-expanded", "true");
   });
 
-  document.addEventListener("click", (event) => {
-    if (!wrap.contains(event.target as Node)) close();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") close();
-  });
-
-  wrap.append(toggle, panel);
+  wrap.append(toggle);
   opts.host.appendChild(wrap);
 }
