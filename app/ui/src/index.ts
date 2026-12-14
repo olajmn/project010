@@ -16,10 +16,7 @@ import { installChatResize, installSidebarResize } from "./shell/columnWidths.js
 import { installAccountsPanel } from "./panes/create/accounts/panel.js";
 import { renderAccountsBrand } from "./panes/create/accounts/brandButton.js";
 import { installAccountSwitcher } from "./panes/create/accounts/accountSwitcher.js";
-import {
-  ensureSelectionInActiveUser,
-  type SelectionState,
-} from "./panes/create/projectsForAccount.js";
+import { projectToOpen } from "./panes/create/projectsForAccount.js";
 import { installCreatePanel } from "./panes/create/createForm.js";
 import { installChatPane } from "./panes/chat/chatPane.js";
 import { installCommandMenu } from "./panes/chat/commands/menu.js";
@@ -69,19 +66,53 @@ const chatResize = document.getElementById("chat-resize") as HTMLElement;
 
 let projects: ProjectView[] = [];
 let users: AccountView[] = [];
-const selection: SelectionState = {
+/** The open project, and what is picked in it: a node or a day of changes
+ *  (YYYY-MM-DD), never both. Written only by openProject(), selectNode()
+ *  and selectDay(). */
+const selection: {
+  selectedId: string | null;
+  selectedNodeId: string | null;
+  selectedNodeLabel: string | null;
+  selectedDay: string | null;
+} = {
   selectedId: null,
   selectedNodeId: null,
   selectedNodeLabel: null,
   selectedDay: null,
 };
 
+/** Opens `projectId`, or none, with nothing picked in it. */
+function openProject(projectId: string | null): void {
+  selection.selectedId = projectId;
+  selection.selectedNodeId = null;
+  selection.selectedNodeLabel = null;
+  selection.selectedDay = null;
+}
+
+/** Picks a node, or none; a node lets a picked day go. */
+function selectNode(nodeId: string | null, label: string | null): void {
+  selection.selectedNodeId = nodeId;
+  selection.selectedNodeLabel = label;
+  if (nodeId) selection.selectedDay = null;
+}
+
+/** Picks a day, or none; a day lets a picked node go. */
+function selectDay(day: string | null): void {
+  selection.selectedDay = day;
+  if (day) {
+    selection.selectedNodeId = null;
+    selection.selectedNodeLabel = null;
+  }
+}
+
 function selected(): ProjectView | null {
   return projects.find((p) => p.project_id === selection.selectedId) ?? null;
 }
 
+/** Keeps a project of the active account open (projectToOpen()). */
 function ensureSel(): void {
-  ensureSelectionInActiveUser(projects, selection);
+  const projectId = projectToOpen(projects, selection.selectedId);
+  if (projectId !== selection.selectedId) openProject(projectId);
 }
 
 /** Keep the chat's About frame marked as the selection changes. */
@@ -163,10 +194,7 @@ const accountsPanel = installAccountsPanel({
     if (target.account_id != null) {
       setActiveUserId(target.account_id);
     }
-    selection.selectedId = projectId;
-    selection.selectedNodeId = null;
-    selection.selectedNodeLabel = null;
-    selection.selectedDay = null;
+    openProject(projectId);
     createPanel.close();
     chatPane.clearIsolate();
     renderAll();
@@ -181,7 +209,7 @@ const createPanel = installCreatePanel({
       created,
       ...projects.filter((p) => p.project_id !== created.project_id),
     ];
-    selection.selectedId = created.project_id;
+    openProject(created.project_id);
     renderAll();
   },
 });
@@ -199,25 +227,16 @@ const mapPane = installMapPane({
   getSelectedNodeId: () => selection.selectedNodeId,
   getSelectedNodeLabel: () => selection.selectedNodeLabel,
   setSelectedNode: (nodeId, label) => {
-    selection.selectedNodeId = nodeId;
-    selection.selectedNodeLabel = label;
-    if (nodeId) selection.selectedDay = null;
+    selectNode(nodeId, label);
     markChosenFrame();
   },
   getSelectedDay: () => selection.selectedDay,
   setSelectedDay: (day) => {
-    selection.selectedDay = day;
-    if (day) {
-      selection.selectedNodeId = null;
-      selection.selectedNodeLabel = null;
-    }
+    selectDay(day);
     markChosenFrame();
   },
   onCloseProject: () => {
-    selection.selectedId = null;
-    selection.selectedNodeId = null;
-    selection.selectedNodeLabel = null;
-    selection.selectedDay = null;
+    openProject(null);
     chatPane.clearIsolate();
     renderAll();
   },
@@ -240,14 +259,10 @@ function replaceProject(updated: ProjectView): void {
   if (updated.cancelled) {
     projects = projects.filter((p) => p.project_id !== updated.project_id);
     ensureSel();
-  } else {
-    selection.selectedId = updated.project_id;
+  } else if (updated.project_id !== selection.selectedId) {
+    openProject(updated.project_id);
   }
-  if (updated.select) {
-    selection.selectedNodeId = updated.select.id;
-    selection.selectedNodeLabel = updated.select.label;
-    selection.selectedDay = null;
-  }
+  if (updated.select) selectNode(updated.select.id, updated.select.label);
   if (updated.toggle_map_ids) toggleMapIds();
   renderAll();
 }
@@ -263,12 +278,12 @@ async function load(startProjectId: string | null = null): Promise<void> {
   syncActiveAccount(users);
   const params = new URLSearchParams(window.location.search);
   const want = params.get("id");
-  if (want && projects.some((p) => p.project_id === want)) {
-    const wanted = projects.find((p) => p.project_id === want)!;
+  const wanted = want ? projects.find((p) => p.project_id === want) : undefined;
+  if (wanted) {
     if (wanted.account_id != null) {
       setActiveUserId(wanted.account_id);
     }
-    selection.selectedId = want;
+    openProject(wanted.project_id);
   } else {
     // Demo: a first visit (nothing opened before in this browser) starts
     // on the project the server names.
@@ -278,7 +293,7 @@ async function load(startProjectId: string | null = null): Promise<void> {
       && activeId !== null
       && getLastProjectId(activeId) === null
     ) {
-      selection.selectedId = startProjectId;
+      openProject(startProjectId);
     }
     ensureSel();
   }

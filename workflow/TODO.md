@@ -148,8 +148,16 @@ One item at a time.
           "(error: …)" in the empty main, which is not an error line,
           and Directory's Create, which U34 does not name. Type check,
           build and `project_check` pass.
-       n. The selection fields in `index.ts` set and cleared in one
-          place (U11).
+       n. Done: the selection fields in `index.ts` set and cleared in
+          one place (U11). `openProject()`, `selectNode()` and
+          `selectDay()` are the only writers of the four fields, whose
+          type moved from `panes/create/projectsForAccount.ts`, where
+          `ensureSelectionInActiveUser()` became `projectToOpen()`,
+          which returns the project to open. A new project, or an
+          answer for another project than the open one, now opens with
+          nothing picked. `load()` finds the wanted project once.
+          `app/ui/README.md` names `errorLine.ts` and `dateText.ts`,
+          missed in m. Type check, build and `project_check` pass.
        o. Chat turns by label only (U19): the fallback taken out on
           both sides. `panes/chat/showOnlyThis.ts`,
           `panes/chat/chatPane.ts`,

@@ -4,7 +4,7 @@
 //  1. Filter
 //      - projectsForActiveUser()
 //  2. Selection
-//      - ensureSelectionInActiveUser()
+//      - projectToOpen()
 
 import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import { getActiveUserId, getLastProjectId } from "../../user/activeAccount.js";
@@ -19,40 +19,18 @@ export function projectsForActiveUser(projects: ProjectView[]): ProjectView[] {
 
 // 2. Selection
 
-export type SelectionState = {
-  selectedId: string | null;
-  selectedNodeId: string | null;
-  selectedNodeLabel: string | null;
-  /** A selected day of changes (YYYY-MM-DD); never set with a node. */
-  selectedDay: string | null;
-};
-
-/**
- * If the current selection is not under the active account, pick the
- * last project seen under that account (or newest). Clears node focus
- * when the project changes. Mutates `state` in place.
- */
-export function ensureSelectionInActiveUser(
-  projects: ProjectView[],
-  state: SelectionState,
-): void {
+/** The project to open: `currentId` while it is under the active account;
+ *  otherwise the last one seen under that account, or its newest, or
+ *  none. */
+export function projectToOpen(projects: ProjectView[], currentId: string | null): string | null {
   const visible = projectsForActiveUser(projects);
-  if (
-    state.selectedId !== null
-    && visible.some((p) => p.project_id === state.selectedId)
-  ) {
-    return;
+  if (currentId !== null && visible.some((p) => p.project_id === currentId)) {
+    return currentId;
   }
   const activeUserId = getActiveUserId();
   const lastId = activeUserId !== null ? getLastProjectId(activeUserId) : null;
   const resumed = visible.find((p) => p.project_id === lastId);
-  state.selectedId = resumed
-    ? resumed.project_id
-    : visible.length > 0
-      ? visible[visible.length - 1].project_id
-      : null;
-  state.selectedNodeId = null;
-  state.selectedNodeLabel = null;
-  state.selectedDay = null;
+  if (resumed) return resumed.project_id;
+  return visible.length > 0 ? visible[visible.length - 1].project_id : null;
 }
 
