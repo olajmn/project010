@@ -18,7 +18,6 @@ import { renderAccountsBrand } from "./panes/create/accounts/brandButton.js";
 import { installAccountSwitcher } from "./panes/create/accounts/accountSwitcher.js";
 import {
   ensureSelectionInActiveUser,
-  syncActiveUser,
   type SelectionState,
 } from "./panes/create/projectsForAccount.js";
 import { installCreatePanel } from "./panes/create/createForm.js";
@@ -30,7 +29,12 @@ import { installInputGrow } from "./panes/chat/growInput.js";
 import { installChatToggle } from "./panes/chat/chatToggle.js";
 import { installSendMessage } from "./panes/chat/sendMessage.js";
 import { installMapPane } from "./panes/canvas/mapPane.js";
-import { getActiveUserId, getLastProjectId, setActiveUserId } from "./user/activeAccount.js";
+import {
+  getActiveUserId,
+  getLastProjectId,
+  setActiveUserId,
+  syncActiveAccount,
+} from "./user/activeAccount.js";
 import { applyStoredTheme } from "./user/theme.js";
 import { toggleMapIds } from "./panes/canvas/idView.js";
 import { wireLogoutLink } from "./demo/logoutLink.js";
@@ -256,7 +260,7 @@ async function load(startProjectId: string | null = null): Promise<void> {
   projects = loaded;
   users = allUsers;
 
-  syncActiveUser(users);
+  syncActiveAccount(users);
   const params = new URLSearchParams(window.location.search);
   const want = params.get("id");
   if (want && projects.some((p) => p.project_id === want)) {

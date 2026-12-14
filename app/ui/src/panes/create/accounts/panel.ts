@@ -8,10 +8,7 @@
 //  2. Public API
 //      - installAccountsPanel()
 
-import {
-  getActiveUserId,
-  setActiveUserId,
-} from "../../../user/activeAccount.js";
+import { syncActiveAccount } from "../../../user/activeAccount.js";
 import type { AccountView, ProjectView } from "../../../dataShapes.js";
 import { buildProjectList } from "./projectList.js";
 
@@ -45,20 +42,13 @@ export function installAccountsPanel(
 
   const rebuild = (): void => {
     panel.innerHTML = "";
-    const users = opts.getUsers().filter((u) => !u.archived);
-    let activeId = getActiveUserId();
-    if (activeId !== null && !users.some((u) => u.id === activeId)) {
-      activeId = null;
-      setActiveUserId(null);
-    }
+    // Null only when there is no live account.
+    const activeId = syncActiveAccount(opts.getUsers());
 
     if (activeId === null) {
       const empty = document.createElement("p");
       empty.className = "sidebar-empty";
-      empty.textContent =
-        users.length === 0
-          ? "No accounts yet — create one in Settings → Directory."
-          : "Pick an account above.";
+      empty.textContent = "No accounts yet — create one in Settings → Directory.";
       panel.appendChild(empty);
       return;
     }

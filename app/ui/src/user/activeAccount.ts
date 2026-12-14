@@ -24,6 +24,26 @@ export function setActiveUserId(id: string | null): void {
   localStorage.setItem(STORAGE_KEY, id);
 }
 
+type AccountState = { id: string; archived?: boolean };
+
+/** The live account the stored id names, or null. */
+export function activeAccount<A extends AccountState>(accounts: A[]): A | null {
+  const id = getActiveUserId();
+  return accounts.find((a) => a.id === id && !a.archived) ?? null;
+}
+
+/** Keep the active account live: when it is gone, the newest live one
+ *  takes its place (the server lists accounts oldest first), or none.
+ *  Returns the active id. */
+export function syncActiveAccount(accounts: AccountState[]): string | null {
+  const active = activeAccount(accounts);
+  if (active) return active.id;
+  const live = accounts.filter((a) => !a.archived);
+  const next = live.length > 0 ? live[live.length - 1].id : null;
+  setActiveUserId(next);
+  return next;
+}
+
 const LAST_PROJECT_KEY_PREFIX = "lastProjectId:";
 
 /** Last project viewed under a given account — survives page refresh. */

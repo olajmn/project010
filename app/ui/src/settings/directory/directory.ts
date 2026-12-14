@@ -22,7 +22,7 @@ import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import {
   getActiveUserId,
-  setActiveUserId,
+  syncActiveAccount,
   userLabel,
 } from "../../user/activeAccount.js";
 import type { AccountView, ProjectView } from "../../dataShapes.js";
@@ -120,12 +120,7 @@ function accountRows(
       setButtonBusy(btn, true);
       try {
         await archiveAccount(user.id);
-        if (getActiveUserId() === user.id) {
-          const live = (await fetchAccounts()).filter((u) => !u.archived);
-          const fallback =
-            live.length > 0 ? live.reduce((a, b) => (a.id > b.id ? a : b)).id : null;
-          setActiveUserId(fallback);
-        }
+        syncActiveAccount(await fetchAccounts());
         await repaint();
       } catch (err) {
         setButtonBusy(btn, false);

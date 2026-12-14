@@ -1,21 +1,14 @@
 // Which projects belong to the active account, and which one to open.
-// Keeps the active account valid when seats are added or deleted.
 
 // Contents
 //  1. Filter
 //      - projectsForActiveUser()
 //  2. Selection
 //      - ensureSelectionInActiveUser()
-//  3. Active account
-//      - syncActiveUser()
 
 import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
-import {
-  getActiveUserId,
-  getLastProjectId,
-  setActiveUserId,
-} from "../../user/activeAccount.js";
-import type { AccountView, ProjectView } from "../../dataShapes.js";
+import { getActiveUserId, getLastProjectId } from "../../user/activeAccount.js";
+import type { ProjectView } from "../../dataShapes.js";
 
 // 1. Filter
 
@@ -61,19 +54,5 @@ export function ensureSelectionInActiveUser(
   state.selectedNodeId = null;
   state.selectedNodeLabel = null;
   state.selectedDay = null;
-}
-
-// 3. Active account
-
-/** Keep localStorage active account aligned with non-archived users. */
-export function syncActiveUser(nextUsers: AccountView[]): void {
-  const live = nextUsers.filter((u) => !u.archived);
-  const active = getActiveUserId();
-  if (active !== null && live.some((u) => u.id === active)) return;
-  if (live.length === 0) {
-    setActiveUserId(null);
-    return;
-  }
-  setActiveUserId(live.reduce((a, b) => (a.id > b.id ? a : b)).id);
 }
 

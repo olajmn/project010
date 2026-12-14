@@ -5,7 +5,7 @@
 //  1. Public API
 //      - renderAccountsBrand()
 
-import { getActiveUserId, userLabel } from "../../../user/activeAccount.js";
+import { activeAccount, userLabel } from "../../../user/activeAccount.js";
 import type { AccountView } from "../../../dataShapes.js";
 
 // 1. Public API
@@ -15,7 +15,7 @@ export function renderAccountsBrand(
   brand: HTMLButtonElement,
   users: AccountView[],
 ): void {
-  const active = users.find((u) => u.id === getActiveUserId() && !u.archived);
+  const active = activeAccount(users);
   brand.textContent = active ? userLabel(active) : "Choose an account";
   brand.setAttribute(
     "aria-label",
