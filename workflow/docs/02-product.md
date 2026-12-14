@@ -81,9 +81,8 @@ helps but does not take over.
   always a message, never turned into nodes (that is the map's Paste).
 - **Current state:** the panel above the chat shows the project, when
   it was created, its last change, the size of the map, and changes per
-  day (creating the project is not counted as a change); node names in
-  it select that node on the map, and a day with changes selects that
-  day for the conversation. The conversation is given the same
+  day (creating the project is not counted as a change); a day with
+  changes selects that day for the conversation. The conversation is given the same
   summary rows and the changes themselves.
 - **Commands:** type `/` or use the `/` button next to Send.
   `/add Name` or `/add Parent / Child` adds a node;

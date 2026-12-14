@@ -19,13 +19,13 @@ given to the chat's model (`current_state_text()`, `changes_text()`,
 #      - changes_text()
 #      - changes_on_day_text() / day_name()
 #  3. Summary facts / day pulse
-#      - _summary() / _change_pulse() / _map_size()
+#      - _summary() / _change_pulse() / _map_depth()
 
 from collections import Counter
 from datetime import date, datetime, timedelta
 
 from backend.project.changes.describe import describe_changes
-from backend.project.node import nodes_of
+from backend.project.node import count_nodes, nodes_of
 from backend.project.timeline import to_event
 from backend.storage import clock
 
@@ -59,7 +59,7 @@ def build_current_state(
     now: datetime | None = None,
     current: dict | None = None,
 ) -> dict:
-    """{summary: [{label, text, nodes}], history: [{day, date, text,
+    """{summary: [{label, text}], history: [{day, date, text,
     changes}], earlier: int} for one project's events, oldest
     first on disk. `history` here is one row per calendar day (change
     count; chat excluded). `current` is the SoT record; when omitted,
@@ -69,8 +69,7 @@ def build_current_state(
     now = now or clock.now().astimezone()
     latest = current if current is not None else history[-1]
     name = latest.get("name") or history[-1].get("name") or "untitled"
-    events = [to_event(record, name) for record in history]
-    work = [e for e in events if e.get("event") not in _CHAT_EVENTS]
+    work = _without_chat([to_event(record, name) for record in history])
     pulse, earlier = _change_pulse(work, now)
     return {
         "summary": _summary(work, now, latest),
@@ -152,6 +151,10 @@ def _work_events(history: list[dict]) -> list[dict]:
         if record.get("id") in described:
             event["text"] = described[record["id"]]
         events.append(event)
+    return _without_chat(events)
+
+
+def _without_chat(events: list[dict]) -> list[dict]:
     return [e for e in events if e.get("event") not in _CHAT_EVENTS]
 
 
@@ -282,8 +285,9 @@ def _summary(
         rows.append(_row("Last change", f"{_day(last, now)} {last:%H:%M}"))
 
     nodes = nodes_of(latest)
-    count, depth = _map_size(nodes)
+    count = count_nodes(nodes)
     if count:
+        depth = _map_depth(nodes)
         levels = "level" if depth == 1 else "levels"
         rows.append(_row("Map", f"{count} nodes, {depth} {levels}"))
     else:
@@ -291,22 +295,20 @@ def _summary(
     return rows
 
 
-def _map_size(nodes: list) -> tuple[int, int]:
-    """(node count, depth) of the stored map."""
-    count, depth = 0, 0
-    stack = [(s, 1) for s in nodes if isinstance(s, dict)]
-    while stack:
-        node, level = stack.pop()
-        count += 1
-        depth = max(depth, level)
-        stack.extend(
-            (c, level + 1) for c in node.get("children") or [] if isinstance(c, dict)
-        )
-    return count, depth
+def _map_depth(nodes: list) -> int:
+    """Levels in the stored map; 0 when it is empty."""
+    return max(
+        (
+            1 + _map_depth(node.get("children") or [])
+            for node in nodes
+            if isinstance(node, dict)
+        ),
+        default=0,
+    )
 
 
-def _row(label: str, text: str, nodes: list[str] | None = None) -> dict:
-    return {"label": label, "text": text, "nodes": nodes or []}
+def _row(label: str, text: str) -> dict:
+    return {"label": label, "text": text}
 
 
 def _event_when(at: str | None) -> datetime | None:

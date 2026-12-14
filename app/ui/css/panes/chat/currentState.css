@@ -141,24 +141,6 @@
   color: var(--color-text-muted);
 }
 
-/* A node name: reads as text, underlined on hover, selects it on the map. */
-.current-state-panel .current-state-node {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  padding: 0;
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-
-.current-state-panel .current-state-node:hover {
-  text-decoration-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
 /* 4. Resize handle */
 
 .project-chat .current-state-resize {

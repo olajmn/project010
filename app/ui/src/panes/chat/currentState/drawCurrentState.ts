@@ -1,21 +1,12 @@
 // Draws a project's current state: summary rows, then a day-by-day change
-// pulse (chat excluded). Node names in the summary become buttons that
-// select that node on the map; a day with changes selects that day for
-// the chat, and a second click on it, or a click on empty space in the
+// pulse (chat excluded). A day with changes selects that day for the
+// chat, and a second click on it, or a click on empty space in the
 // panel, lets it go (the map lets it go the same way, mapPane.ts).
-//
-// Contents
-//  1. drawCurrentState()
-//  2. Clickable node names
-//      - withNodeButtons()
 
 import type { CurrentState } from "../../../dataShapes.js";
 
-// 1. drawCurrentState()
-
 export function drawCurrentState(
   state: CurrentState,
-  onNode: (label: string) => void,
   selectedDay: string | null,
   onDay: (day: string | null) => void,
 ): HTMLElement {
@@ -24,7 +15,7 @@ export function drawCurrentState(
   if (selectedDay) {
     // Empty space lets the selected day go, like empty map lets a node go.
     root.addEventListener("click", (event) => {
-      if ((event.target as Element).closest(".is-selectable, button")) return;
+      if ((event.target as Element).closest(".is-selectable")) return;
       onDay(null);
     });
   }
@@ -35,7 +26,7 @@ export function drawCurrentState(
     const label = document.createElement("dt");
     label.textContent = row.label;
     const value = document.createElement("dd");
-    value.append(...withNodeButtons(row.text, row.nodes, onNode));
+    value.textContent = row.text;
     summary.append(label, value);
   }
   root.append(summary);
@@ -90,31 +81,4 @@ export function drawCurrentState(
     root.append(earlier);
   }
   return root;
-}
-
-// 2. Clickable node names
-
-/** `text` split into plain text and buttons, one button per mention of a
- * name in `nodes` (longest names first, so "Roof tiles" wins over "Roof"). */
-function withNodeButtons(
-  text: string,
-  nodes: string[],
-  onNode: (label: string) => void,
-): Node[] {
-  const names = [...new Set(nodes.filter(Boolean))].sort((a, b) => b.length - a.length);
-  if (names.length === 0) return [document.createTextNode(text)];
-  const escaped = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const parts = text.split(new RegExp(`(${escaped.join("|")})`));
-  return parts
-    .filter((part) => part !== "")
-    .map((part) => {
-      if (!names.includes(part)) return document.createTextNode(part);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "current-state-node";
-      button.textContent = part;
-      button.title = `Select "${part}" on the map`;
-      button.addEventListener("click", () => onNode(part));
-      return button;
-    });
 }

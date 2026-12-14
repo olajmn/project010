@@ -56,11 +56,14 @@ One item at a time.
           the error once; `projectFromFolder.ts`'s "root beads" and its
           wrong empty-name comment are fixed (U15, U16). Type check
           passes.
-       e. Node names in Current state (B24, U18, B25): `nodes` filled or
-          taken out on both sides. Open: which.
-          `backend/project/current_state/build_current_state.py`,
-          `dataShapes.ts`, `panes/chat/currentState/drawCurrentState.ts`,
-          `panes/chat/chatPane.ts`.
+       e. Done: node names in Current state are taken out on both
+          sides, since no summary row names a node (B24, U18): `_row()`
+          gives `{label, text}`, and `withNodeButtons()`, `onNode`, the
+          `.current-state-node` rules and the line in
+          `docs/02-product.md` are gone. `_summary()` counts the map with
+          `count_nodes()` and `_map_depth()`, and `_without_chat()`
+          leaves chat lines out in one place (B25). pytest, type check
+          and `project_check` pass.
        f. Backend comments and docstrings that no longer match: B1, B2,
           B8, B9, B11, B12, B13, B26, B38, and B15's line on
           `timeline.py`.

@@ -44,9 +44,9 @@ export interface ChatMessage {
 
 /** A project's current state (backend/project/current_state/build_current_state.py): the
  * summary on top, then a day-by-day change pulse (newest first; chat
- * excluded). `nodes` on summary rows are clickable map labels. */
+ * excluded). */
 export interface CurrentState {
-  summary: { label: string; text: string; nodes: string[] }[];
+  summary: { label: string; text: string }[];
   history: {
     day: string;
     /** The row's calendar day, YYYY-MM-DD — what a click selects. */

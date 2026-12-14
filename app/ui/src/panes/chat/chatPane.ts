@@ -87,7 +87,7 @@ export function installChatPane(opts: ChatPaneOpts): ChatPane {
       resolveNodeIdLive = null;
       labelForNodeIdLive = null;
       fillPlaceholder(placeholder);
-      currentStatePanel.fill(null, () => {});
+      currentStatePanel.fill(null);
     },
     fillProject: ({ project, onSelectNode, resolveNodeId, labelForNodeId, selectedNodeId, selectedDay, onSelectDay }) => {
       resolveNodeIdLive = resolveNodeId;
@@ -98,16 +98,7 @@ export function installChatPane(opts: ChatPaneOpts): ChatPane {
         (nodeId, label) => onSelectNode(nodeId, label),
         (day) => onSelectDay(day),
       );
-      currentStatePanel.fill(
-        project.current_state,
-        (label) => {
-          const nodeId = resolveNodeId(label);
-          if (!nodeId) return;
-          onSelectNode(nodeId, label);
-        },
-        selectedDay,
-        onSelectDay,
-      );
+      currentStatePanel.fill(project.current_state, selectedDay, onSelectDay);
     },
   };
 }

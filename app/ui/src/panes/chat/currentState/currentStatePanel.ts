@@ -21,11 +21,10 @@ const OPEN_KEY = "projects.statusOpen";
 // 1. Types
 
 export type CurrentStatePanel = {
-  /** Show one project's current state. `onNode` runs when a node name is
-   * clicked, `onDay` when a day is picked (null lets it go). */
+  /** Show one project's current state. `onDay` runs when a day is picked
+   * (null lets it go). */
   fill: (
     state: CurrentState | null,
-    onNode: (label: string) => void,
     selectedDay?: string | null,
     onDay?: (day: string | null) => void,
   ) => void;
@@ -41,7 +40,6 @@ export function createCurrentStatePanel(
   installPanelResize(panel, handle);
 
   let lastState: CurrentState | null = null;
-  let lastOnNode: ((label: string) => void) | null = null;
   let lastSelectedDay: string | null = null;
   let lastOnDay: (day: string | null) => void = () => {};
   let open = readOpen();
@@ -62,20 +60,19 @@ export function createCurrentStatePanel(
     panel.hidden = !open;
     handle.hidden = !open;
     if (!open) return;
-    if (!lastState || lastState.summary.length === 0 || !lastOnNode) {
+    if (!lastState || lastState.summary.length === 0) {
       // Keep the pinned height with nothing to show, so the handle stays usable.
       applyStoredPanelHeight(panel, { clampToContent: false });
       return;
     }
-    panel.appendChild(drawCurrentState(lastState, lastOnNode, lastSelectedDay, lastOnDay));
+    panel.appendChild(drawCurrentState(lastState, lastSelectedDay, lastOnDay));
     applyStoredPanelHeight(panel);
     panel.scrollTop = scrolled;
   }
 
   return {
-    fill: (state, onNode, selectedDay = null, onDay = () => {}) => {
+    fill: (state, selectedDay = null, onDay = () => {}) => {
       lastState = state;
-      lastOnNode = onNode;
       lastSelectedDay = selectedDay;
       lastOnDay = onDay;
       paint();
