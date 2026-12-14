@@ -12,8 +12,8 @@ from backend.api.demo import check as g
 from backend.api.demo import settings
 from backend.api.demo.limits import RateLimit
 from backend.api.demo.sessions import Sessions
-from backend.project.panes.create.lifecycle import create_project
-from backend.project.panes.create.resolver import get_latest_for_all_projects
+from backend.project.record.lifecycle import create_project
+from backend.project.record.resolver import get_latest_for_all_projects
 from backend.storage import paths, sandboxes
 from backend.storage.accounts_persistence import load_accounts, save_account
 

@@ -1,6 +1,6 @@
 /**
  * Slash commands the chat UI can show in the `/` menu.
- * Keep in sync with backend `panes/chat/commands/` `_COMMANDS`
+ * Keep in sync with backend `project/chat/commands/` `_COMMANDS`
  * (canonical names in the menu; aliases count for typing highlight).
  */
 

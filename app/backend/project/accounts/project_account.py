@@ -5,7 +5,7 @@ whether an account still holds any.
 
 from backend.project.accounts.account_log import record_transfer
 from backend.project.node import nodes_of
-from backend.project.panes.create.resolver import (
+from backend.project.record.resolver import (
     get_latest_for_all_projects,
     get_latest_for_project,
 )

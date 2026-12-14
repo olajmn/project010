@@ -1,21 +1,35 @@
 """
-Undo and redo, read from the log as a stack. Each undo reverses the
-latest change not yet undone and is saved as a new record (`undoes`);
-each redo does the latest undone change again (`redoes`). A new edit
-ends what can be redone. Nothing in the log is erased
+Undo and redo, read from the log as a stack and saved as a new record.
+Each undo reverses the latest change not yet undone (`undoes`); each
+redo does the latest undone change again (`redoes`). A new edit ends
+what can be redone. Nothing in the log is erased
 (workflow/docs/05-decisions.md #84).
 
 Undo reaches only lines after `since`: the log's last line number when
 the project was opened in the page, so a visit undoes its own changes.
 Line numbers are each log line's `id` (1, 2, … per project).
+
+The tree changes the way a replay would (replay.py), and the result is
+saved like any map edit (tree/edit_map.py). No model call.
 """
 
 # Contents
 #  1. The stack
 #      - next_undo(), next_redo(), undo_state(), base_feedback()
 #
-#  2. Reading the log
+#  2. Undo and redo on the map
+#      - undo_map_change(), redo_map_change()
+#
+#  3. Reading the log
 #      - _stacks()
+
+import copy
+
+from backend.project.changes import records
+from backend.project.changes.replay import apply_change
+from backend.project.node import nodes_of
+from backend.project.tree.edit_map import save_map_edit
+from backend.storage.project_persistence import load_project_events
 
 # ============================================================
 # 1. The stack
@@ -62,7 +76,41 @@ def base_feedback(line: dict) -> str:
 
 
 # ============================================================
-# 2. Reading the log
+# 2. Undo and redo on the map
+# ============================================================
+
+
+def undo_map_change(latest: dict, since: int) -> dict:
+    """Reverse the latest change made after log line `since`. Raises
+    ValueError when there is none."""
+    line = next_undo(load_project_events(latest["project_id"]), since)
+    if line is None:
+        raise ValueError("nothing to undo")
+    change = records.reversed_change(line["change"])
+    return _save(latest, change, f"Undid: {base_feedback(line)}", "undone")
+
+
+def redo_map_change(latest: dict, since: int) -> dict:
+    """Do again the latest change undone after log line `since`. Raises
+    ValueError when there is none."""
+    line = next_redo(load_project_events(latest["project_id"]), since)
+    if line is None:
+        raise ValueError("nothing to redo")
+    change = records.repeated_change(line["change"])
+    return _save(latest, change, f"Redid: {base_feedback(line)}", "redone")
+
+
+def _save(latest: dict, change: dict, feedback: str, event: str) -> dict:
+    tree = copy.deepcopy(nodes_of(latest))
+    apply_change(tree, change)
+    # A move or rename names its node, so that node's chat shows it.
+    return save_map_edit(
+        latest, tree, feedback, event, change, focus_node_id=change.get("node_id")
+    )
+
+
+# ============================================================
+# 3. Reading the log
 # ============================================================
 
 

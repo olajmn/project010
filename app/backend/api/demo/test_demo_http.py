@@ -2,7 +2,7 @@
 app (conftest.py), middleware included."""
 
 from backend.api.demo import check
-from backend.project.panes.chat import reply as reply_module
+from backend.project.chat import reply as reply_module
 
 
 def login(api, password="secret") -> int:

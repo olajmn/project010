@@ -2,7 +2,7 @@
 order, children; no ids) in a per-account library, and inserted later
 under any node as new nodes with fresh ids.
 
-Above panes, like project/node/: canvas's ⋯ menu is only one face.
+Like project/node/, it belongs to no screen: the map's ⋯ menu is only one way in.
 What is copied (structure, never ids): structure_of() in project/node/,
 described in project/node/README.md. Decision: workflow/docs/05-decisions.md #54.
 

@@ -1,5 +1,5 @@
 """
-The list of messages shown in the chat panel.
+The saved chat as a list of messages, for the page.
 
 Built from saved chat - no model call. A line saved with
 `event: "chat"` is one user line (its `message`) and one agent line
@@ -12,10 +12,10 @@ model/brief/conversation.past_turns().
 """
 
 from backend.project.node import find_path
-from backend.project.panes.create.resolver import get_history_for_project
+from backend.project.record.resolver import get_history_for_project
 
 # A node rename is saved as "Renamed node: <old> → <new>"
-# (panes/canvas/edit_map.rename_map_node()).
+# (tree/edit_map.rename_map_node()).
 _RENAME_PREFIX = "Renamed node: "
 _RENAME_ARROW = " → "
 

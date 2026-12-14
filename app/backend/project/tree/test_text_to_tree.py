@@ -2,7 +2,7 @@
 
 import pytest
 
-from backend.project.panes.canvas.text_to_tree import parse_outline
+from backend.project.tree.text_to_tree import parse_outline
 
 
 def labels(nodes: list[dict]) -> list:

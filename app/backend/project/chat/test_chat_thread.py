@@ -1,6 +1,6 @@
 """thread_messages() only - no model call."""
 
-from backend.project.panes.chat.screen.chat_thread import thread_messages
+from backend.project.chat.chat_thread import thread_messages
 
 
 def test_only_chat_turns_show() -> None:

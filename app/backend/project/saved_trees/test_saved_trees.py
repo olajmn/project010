@@ -2,7 +2,7 @@
 
 import pytest
 
-import backend.project.panes.canvas.edit_map as edit_map
+import backend.project.tree.edit_map as edit_map
 import backend.storage.saved_trees_persistence as store
 from backend.project.saved_trees import (
     insert_saved_tree,

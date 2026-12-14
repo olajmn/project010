@@ -7,7 +7,7 @@ fresh ids and sibling-label numbering come from there.
 """
 
 from backend.project.node import find_node, nodes_of, structure_of
-from backend.project.panes.canvas.edit_map import import_map_outline
+from backend.project.tree.edit_map import import_map_outline
 from backend.storage.saved_trees_persistence import (
     add_saved_tree,
     delete_saved_tree,

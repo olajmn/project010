@@ -18,7 +18,7 @@ Details page in Settings shows. See workflow/docs/04-current-state.md § 2.
 #      - project_timeline()
 #      - to_event()
 
-from backend.project.panes.create.resolver import (
+from backend.project.record.resolver import (
     get_history_for_project,
 )
 from backend.storage.project_persistence import (

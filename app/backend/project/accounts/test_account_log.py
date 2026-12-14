@@ -7,13 +7,13 @@ import pytest
 
 from backend.project.accounts.account_log import account_log
 from backend.project.accounts.project_account import set_project_user
-from backend.project.panes.create.lifecycle import (
+from backend.project.record.lifecycle import (
     cancel_project,
     create_project,
     delete_project,
     restore_project,
 )
-from backend.project.panes.create.rename import rename_project
+from backend.project.record.rename import rename_project
 from backend.storage import accounts_persistence as ap
 from backend.storage import paths as storage_paths
 from backend.storage import project_persistence as pp

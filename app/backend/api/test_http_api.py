@@ -8,7 +8,7 @@ HTTP, so they hold for any implementation of the same routes.
 
 import pytest
 
-from backend.project.panes.chat import reply as reply_module
+from backend.project.chat import reply as reply_module
 
 
 def ids(node: dict) -> dict[str, str]:

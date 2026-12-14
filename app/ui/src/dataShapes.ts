@@ -115,7 +115,7 @@ export interface ModelView {
 
 /** One line of a details page's log: a project's saved change
  * (backend/project/timeline.py, /api/projects/<id>/timeline), or a line
- * of an account's own log (panes/create/account_log.py,
+ * of an account's own log (backend/project/accounts/account_log.py,
  * /api/accounts/<id>/log). `event` is what happened ("node_added",
  * "project_sent", …); `kind` is its group, shown before it; `focus` is
  * the map node a chat was about; `account` is the other account in a

@@ -9,8 +9,8 @@ No model.
 """
 
 from backend.identity import short_id
+from backend.project.chat.commands.result import CommandResult
 from backend.project.node import find_path, nodes_of
-from backend.project.panes.chat.commands.result import CommandResult
 
 _TOGGLED = "Map switched between node ids and names. Type /id again to switch back."
 

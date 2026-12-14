@@ -6,7 +6,7 @@ timeline keeps every name it has had. The chat does not show it.
 """
 
 from backend.project.node import nodes_of
-from backend.project.panes.create.resolver import get_latest_for_project
+from backend.project.record.resolver import get_latest_for_project
 from backend.storage.project_persistence import save_project
 
 

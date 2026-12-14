@@ -76,26 +76,16 @@ from backend.project.accounts.accounts import (
     restore_account,
 )
 from backend.project.accounts.project_account import set_project_user
-from backend.project.panes.canvas.add_folder import choose_folder
-from backend.project.panes.canvas.edit_map import (
-    add_map_node,
-    import_map_folder,
-    import_map_outline,
-    move_map_node,
-    remove_map_node,
-    rename_map_node,
-)
-from backend.project.panes.canvas.text_to_tree import parse_outline
-from backend.project.panes.canvas.undo import redo_map_change, undo_map_change
-from backend.project.panes.chat.reply import reply
-from backend.project.panes.create.lifecycle import (
+from backend.project.changes.undo import redo_map_change, undo_map_change
+from backend.project.chat.reply import reply
+from backend.project.record.lifecycle import (
     cancel_project,
     create_project,
     delete_project,
     restore_project,
 )
-from backend.project.panes.create.rename import rename_project
-from backend.project.panes.create.resolver import get_latest_for_project
+from backend.project.record.rename import rename_project
+from backend.project.record.resolver import get_latest_for_project
 from backend.project.saved_trees import (
     insert_saved_tree,
     remove_saved_tree,
@@ -103,6 +93,16 @@ from backend.project.saved_trees import (
     saved_trees_for,
 )
 from backend.project.timeline import project_timeline
+from backend.project.tree.add_folder import choose_folder
+from backend.project.tree.edit_map import (
+    add_map_node,
+    import_map_folder,
+    import_map_outline,
+    move_map_node,
+    remove_map_node,
+    rename_map_node,
+)
+from backend.project.tree.text_to_tree import parse_outline
 
 # ============================================================
 # 1. App and errors

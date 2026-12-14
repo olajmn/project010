@@ -11,66 +11,12 @@ at the end.
 
 One item at a time.
 
-91. **The hall's parts named for what they do, not for the screen**
-    - Kind: Step
-    - Status: agreed
-    - From: 90 (i. a. to c., i. e., iii. a.)
-
-    `backend/project/panes/` follows the browser's three columns
-    ("mirrors the three columns on the Projects page"), so the hall
-    names a side (The front), and its users reach across siblings: the
-    one write path for the tree (`panes/canvas/edit_map.py`, used by
-    chat, `saved_trees/`, `seed/` and API) sits in canvas, the reader of
-    project history (`panes/create/resolver.py`, used by `timeline.py`,
-    chat, `lifecycle.py`, `rename.py`, `accounts/project_account.py`,
-    `seed/`) in create,
-    and undo is split between `changes/undo.py` (picks the change) and
-    `panes/canvas/undo.py` (applies it). The UI's `panes/` keeps its
-    names. Done when the hall's folders are named for its parts (the
-    tree, its history, the chat turn, project records), each used part
-    sits where its users reach it without crossing a sibling, undo is
-    one part of `changes/`, `backend/project/` has its readme
-    ([[05-decisions]] #96), and [[03-architecture]] § 3 says the new
-    layout.
-
-    Folders move with `git mv`; file and function names stay, except
-    `screen/`, which names the screen. `timeline.py`, `current_state/`,
-    `saved_trees/`, `node/` and `accounts/` stay where they are.
-    `changes/undo.py` will import `tree/edit_map.save_map_edit` while
-    `tree/` imports `changes/records`: the two folders import each
-    other, no module does; the `changes/` readme names it a relation
-    across.
-
-    i. `panes/create/` (`lifecycle.py`, `rename.py`, `resolver.py`) to
-       `project/record/`, a project's record: made, read, renamed,
-       archived. Every import and path mention follows: code, tests,
-       `tools/project_check.py`'s import list, `accounts/README.md`.
-    ii. `panes/canvas/` (`edit_map.py`, `text_to_tree.py`,
-       `add_folder/`, tests) to `project/tree/`, every write to the
-       tree; imports follow.
-    iii. `panes/chat/` to `project/chat/`, with `screen/chat_thread.py`
-       and its test moved up into `chat/`; imports follow.
-    iv. `panes/canvas/undo.py` (`undo_map_change()`,
-       `redo_map_change()`) into `changes/undo.py` as its second
-       section; `api/app.py` follows; `panes/` removed.
-    v. Readmes (#96): `project/README.md`, and `record/`, `tree/`,
-       `chat/`, `changes/`; their `__init__.py` docstrings shrink to one
-       line.
-    vi. Docs: [[03-architecture]] § 3 table, § 1 without 91;
-       [[04-current-state]] § 2; [[chat]], [[ui]], `node/README.md`,
-       `identity/README.md`; paths in 92 and 95. Dated decisions keep
-       their paths.
-    vii. Checks: `workflow.tools.project_check`, the full pytest run,
-       `docs_lint.py`.
-    viii. Review (`REVIEW.md`), with the whole-project look (§ 3).
-
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 91 — The hall's parts named for what they do, not for the screen (active)
 - 92 — What the model is sent: the hall's or Model's
 - 93 — One clock
 - 96 — Shared UI pieces out of the panes
@@ -138,7 +84,7 @@ waits until it is chosen.
     - Status: raised
     - From: 90 (ii. b.)
 
-    Hall and Model import each other: `panes/chat/reply.py` uses
+    Hall and Model import each other: `chat/reply.py` uses
     `model/brief/`, and `model/brief/conversation.py` reads
     `project/current_state/` and `project/node/`. What the model is
     sent is built from the project, so either the brief is hall work
@@ -151,7 +97,7 @@ waits until it is chosen.
     - From: 90 (ii. c.)
 
     `storage/paths.py` `now_utc()` is the clock for the hall
-    (`panes/chat/reply.py`, `accounts/account_log.py`), while
+    (`chat/reply.py`, `accounts/account_log.py`), while
     `current_state/` calls `datetime.now()` itself, and
     `seed/build.py` `_use_clock()` swaps `now_utc` in every module that
     imported it. Done when one clock, held by the hall or given to it,
@@ -162,7 +108,7 @@ waits until it is chosen.
     - Status: raised
     - From: 90 (i. d.)
 
-    `panes/canvas/add_folder/choose.py` opens a macOS dialog from the
+    `tree/add_folder/choose.py` opens a macOS dialog from the
     server, a setting inside the hall (The front); it works only when
     the server runs on the user's Mac. Done when it is decided where
     the dialog belongs (the setting, `app/server.py`'s side, or the
@@ -260,7 +206,7 @@ waits until it is chosen.
 53. **`/select` gives no hint when it fails** (Step) — matching stays
     exact on purpose; the reply should say where a name actually sits,
     or suggest the closest name for a typo
-    (`panes/chat/commands/node_path.py`).
+    (`chat/commands/node_path.py`).
 45. **Copy one branch as ASCII** (Step) — Copy as ASCII
     (`copyAsText.ts`) always copies the whole tree. Add Copy branch to
     the node ⋯ menu, or copy only the selected subtree. Not a chat
@@ -367,7 +313,7 @@ choice.
   adds them (model-proposed children were removed, [[05-decisions]] #60,
   #63; was 12).
 - **A chat command that re-reads the project** — a product twin of this
-  repo's `/full-check`, under `panes/chat/commands/` (was 39).
+  repo's `/full-check`, under `chat/commands/` (was 39).
 - **2D box-diagram import** — paste reads indented outlines only
   (`text_to_tree.py`); box diagrams need another path (was 25).
 - **Export / share a structure** — a branch or project as a file others
@@ -397,8 +343,17 @@ choice.
   `ui/src/settings/rows.ts` has a § 2 Formatting (`shortDate()`,
   `madeAndChanged()`, `projectState()`) beside the rows, likely for 80;
   `project/node/tree_as_text.py` holds the lookups `find_path()` and
-  `find_node()`, likely for 91; `ui/src/user/activeAccount.ts` also
-  keeps the last project opened per account.
+  `find_node()`, not taken by 91; `ui/src/user/activeAccount.ts` also
+  keeps the last project opened per account. From 91's whole-project
+  look: `api/answers_to_browser.py` says "a simulated user" but also
+  shapes accounts and saved trees, and its Contents says "account"
+  where its section says "user"; `ui/src/api.ts` says the routes are
+  those "server.py exposes", but they are in `api/app.py` (likely for
+  99).
+- **Readmes one level further down in the hall** — `tree/add_folder/`
+  and `chat/commands/` each hold more than one part, so [[05-decisions]]
+  #96 asks for a readme; 91 left them to the readmes of `tree/` and
+  `chat/`.
 
 ## Done
 
@@ -407,6 +362,26 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 91 — 2026-12-14 — The hall's parts named for what they do, not for
+  the screen. `backend/project/panes/` is gone: `create/` is
+  `record/`, `canvas/` is `tree/`, `chat/` is `project/chat/` with
+  `screen/chat_thread.py` moved up into it, and
+  `undo_map_change()`/`redo_map_change()` are § 2 of
+  `changes/undo.py`, so undo is one part. Readmes for `project/`,
+  `record/`, `tree/`, `chat/` and `changes/` ([[05-decisions]] #96),
+  their `__init__.py` docstrings one line. Imports, tests,
+  `tools/project_check.py`, the readmes of `accounts/`, `node/` and
+  `identity/`, UI comments naming backend paths, [[03-architecture]]
+  § 1 and § 3, [[04-current-state]] § 2, [[chat]], and 53, 92, 93 and
+  95 follow. Beyond the plan: `undo.py` passed through `tree/` between
+  ii. and iv.; [[ui]] needed nothing (UI paths only); a stale path in
+  `dataShapes.ts` fixed. Checked with `workflow.tools.project_check`
+  (no problems), 185 tests passed, `tsc` clean. The review found
+  `create/resolver.py` in `storage/project_persistence.py`, "panes" in
+  `saved_trees/__init__.py`, and "canvas"/"chat panel" in
+  `lifecycle.py` and `chat_thread.py` (fixed); readmes for
+  `tree/add_folder/` and `chat/commands/`, and two outgrown first
+  lines, went to Ideas.
 - 87 — 2026-12-14 — API reads Model's settings directly. Settled as
   a decision, not moved: `GET /api/model` reads the setting from
   `model/client.py` ([[05-decisions]] #99), named in
@@ -508,13 +483,6 @@ line; their history is in `docs/05-decisions.md` and git.
   `workflow.tools.project_check` (no problems), 218 tests passed, the
   copies with `diff`; the whole-project review found no file grown past
   its first line. The misfits found are 86 to 89.
-- 85 — 2026-12-13 — The workflow in `workflow/`, as in solidopals.
-  Everything about the way of working moved into `workflow/`; the
-  brief renamed `docs/00-brief.md`; tools, hook, references and
-  `CLAUDE.md` follow ([[05-decisions]] #94, reopening #93). Checked with
-  `workflow.tools.project_check` (exit 0), 218 tests passed, `tsc`
-  clean, the hook live from its new path.
-
 ## Parallel paths
 
 Dual code is allowed; **unnamed** dual code is not. Update this table

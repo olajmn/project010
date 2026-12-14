@@ -74,9 +74,9 @@ PY_SCAN_FILES = ["server.py"]
 # Real entry points worth confirming still import - not dynamically
 # discovered.
 SMOKE_IMPORT_MODULES = [
-    "backend.project.panes.chat.reply",
-    "backend.project.panes.create.lifecycle",
-    "backend.project.panes.create.resolver",
+    "backend.project.chat.reply",
+    "backend.project.record.lifecycle",
+    "backend.project.record.resolver",
     "backend.storage.paths",
     "backend.storage.project_persistence",
     "backend.storage.accounts_persistence",

@@ -2,7 +2,7 @@
 A project's lifecycle: mint one, abandon one, restore or erase.
 
 Identity and current state stay in resolver.py - this module only
-writes. Mint is create_project() — a name and an empty canvas, no
+writes. Mint is create_project() — a name and an empty tree, no
 engine. Renaming the label is rename.py. Cancelling never does.
 The account is given at birth; changing it later is
 set_project_user() in project/accounts/project_account.py.
@@ -20,7 +20,7 @@ import re
 
 from backend.project.accounts.account_log import record_project_event
 from backend.project.node import nodes_of
-from backend.project.panes.create.resolver import (
+from backend.project.record.resolver import (
     get_latest_for_all_projects,
     get_latest_for_project,
 )
@@ -39,7 +39,7 @@ from backend.storage.project_persistence import (
 
 def create_project(typed_text: str, account_id: str) -> dict | None:
     """
-    Mint a project: a name and an empty canvas. No engine.
+    Mint a project: a name and an empty tree. No engine.
 
     The typed text is only a label. The tree arrives afterwards —
     built by hand, pasted, or walked in from a folder. Empty text gets

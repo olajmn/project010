@@ -12,7 +12,7 @@ from pathlib import Path
 
 from backend.project.changes.replay import replay
 from backend.project.node import nodes_of
-from backend.project.panes.create.resolver import (
+from backend.project.record.resolver import (
     get_history_for_project,
     get_latest_for_all_projects,
     get_latest_for_project,

@@ -1,7 +1,7 @@
 /**
  * Display of default names. The names themselves ("New project N") are
  * picked server side — `next_default_name()` in
- * backend/project/panes/create/lifecycle.py.
+ * backend/project/record/lifecycle.py.
  */
 
 /** Show "New project 4" even if stored as "New project #4". */

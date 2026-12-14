@@ -2,7 +2,7 @@
 
 import pytest
 
-from backend.project.panes.canvas.add_folder.walk import folder_tree
+from backend.project.tree.add_folder.walk import folder_tree
 
 
 def test_folder_tree(tmp_path) -> None:

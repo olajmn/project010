@@ -2,7 +2,7 @@
 Project persistence: current.json (SoT for map/chat) + events.jsonl
 (slim change tape for Current state/Logs) under data/projects/{id}/.
 
-Identity grouping for display lives in create/resolver.py. A new
+Identity grouping for display lives in project/record/resolver.py. A new
 project's id comes from backend/identity/ and is also its folder name.
 Accounts live in accounts_persistence.py and are only referenced via
 optional account_id.

@@ -4,7 +4,7 @@ move_map_node() and rename_map_node() - no files, no model.
 
 import pytest
 
-import backend.project.panes.canvas.edit_map as edit_map
+import backend.project.tree.edit_map as edit_map
 
 
 @pytest.fixture

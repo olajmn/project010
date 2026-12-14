@@ -29,7 +29,7 @@ Not parts of the backend:
 
 The API reaches Storage only through the hall, except where it sets the demo's setting: `api/demo/check.py` points Storage at a visitor's sandbox ([[05-decisions]] #98). Likewise it reaches Model only through the hall, except where it reads the setting: `GET /api/model` shows the provider, model and temperature from `model/client.py` ([[05-decisions]] #99).
 
-Where the code does not fit yet is `TODO.md` 91 to 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+Where the code does not fit yet is `TODO.md` 92, 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
 
 ## 2. The layers
 
@@ -58,17 +58,19 @@ Arrows show who calls whom; every answer returns the same way.
 | Folder | What it holds |
 |---|---|
 | `node/` | What a node is: identity, children, rules ([[05-decisions]] #52) |
-| `changes/` | Each map edit as a full record, replaying a log into its tree, and which change undo and redo act on ([[05-decisions]] #80, #83, #84) |
-| `saved_trees/` | Saving a branch as structure and inserting it again ([[05-decisions]] #54) |
+| `tree/` | Every write to a project's tree: add, remove, move, rename, paste, folder |
+| `changes/` | Each map edit as a full record, replaying a log into its tree, and undo and redo ([[05-decisions]] #80, #83, #84) |
+| `record/` | A project's record: made, read, renamed, archived |
 | `accounts/` | The holders of projects: what can be done to an account, its own log, and which account holds a project ([[05-decisions]] #89, #90) |
-| `panes/create/` | Creating, naming, archiving projects, and reading their records |
-| `panes/canvas/` | Changing the map: add, remove, paste, folder |
-| `panes/chat/` | A chat turn, slash commands, and the thread as shown |
+| `chat/` | A chat turn, slash commands, and the saved chat as a thread |
+| `saved_trees/` | Saving a branch as structure and inserting it again ([[05-decisions]] #54) |
 | `current_state/` | The Current state summary (shown to the user and the model) |
 | `timeline.py` | A project's history, read from its saved events |
 
-`node/` sits above the panes: canvas and chat are two ways of showing and
-changing the same nodes; neither owns them.
+The folders are named for what they do, not for the screen: the map and
+the chat are two ways of showing and changing the same nodes, and
+neither owns them. Each folder's readme says what it needs and gives
+(`backend/project/README.md`).
 
 ## 4. Rules at the boundaries
 
@@ -90,7 +92,7 @@ One place, behind `backend/model/client.py`:
 
 | Use | Code |
 |---|---|
-| A chat reply | `panes/chat/reply.py` |
+| A chat reply | `project/chat/reply.py` |
 
 Everything else — adding and removing nodes, paste, folders, saved
 trees, ids, `/add`, `/select`, `/id`, logs — is deterministic.

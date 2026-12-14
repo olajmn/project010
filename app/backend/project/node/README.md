@@ -39,7 +39,7 @@ Three different things (`workflow/docs/05-decisions.md` #52):
   may share a label.
 - **Name path** (`Parent / Child`) is an addressing mechanism: `/add`
   and `/select` resolve it to an id (`id_at_path` in
-  `panes/chat/commands/node_path.py`, first match per level).
+  `chat/commands/node_path.py`, first match per level).
 
 To see ids: the chat's `/id` with a node selected replies with its short
 id and path; with none selected it switches the map between showing
@@ -63,7 +63,7 @@ Stored as plain dicts under `nodes` in
 `data/projects/{id}/current.json`.
 Read them with `nodes_of(record)` in `node.py`, the one place that
 knows where they sit on a record; all writes go through
-`panes/canvas/edit_map.py`. `tree_as_text.py` turns a tree into
+`tree/edit_map.py`. `tree_as_text.py` turns a tree into
 indented labels for the model.
 
 ## Related and open

@@ -147,7 +147,7 @@ def test_project_erase() -> None:
 
 
 def test_empty_create_name_becomes_next_new_project() -> None:
-    from backend.project.panes.create.lifecycle import cancel_project, create_project
+    from backend.project.record.lifecycle import cancel_project, create_project
 
     a, b, c = (ap.save_account(text)["id"] for text in ("A", "B", "C"))
     assert create_project("", a)["name"] == "New project 1"
@@ -161,7 +161,7 @@ def test_empty_create_name_becomes_next_new_project() -> None:
 
 
 def test_a_project_is_never_made_without_an_account() -> None:
-    from backend.project.panes.create.lifecycle import create_project
+    from backend.project.record.lifecycle import create_project
 
     archived = ap.save_account("Old")["id"]
     ap.archive_account(archived)

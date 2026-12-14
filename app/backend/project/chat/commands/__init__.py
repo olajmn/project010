@@ -9,10 +9,10 @@ Add a command: one module + one entry in `_COMMANDS` below.
 
 from collections.abc import Callable
 
-from backend.project.panes.chat.commands.add import run as run_add
-from backend.project.panes.chat.commands.node_id import run as run_id
-from backend.project.panes.chat.commands.result import CommandResult
-from backend.project.panes.chat.commands.select import run as run_select
+from backend.project.chat.commands.add import run as run_add
+from backend.project.chat.commands.node_id import run as run_id
+from backend.project.chat.commands.result import CommandResult
+from backend.project.chat.commands.select import run as run_select
 
 _Runner = Callable[..., CommandResult]
 

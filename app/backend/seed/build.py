@@ -44,18 +44,18 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from backend.project.accounts.accounts import create_account
+from backend.project.chat.reply import save_chat_turn
 from backend.project.node import nodes_of
-from backend.project.panes.canvas.edit_map import (
+from backend.project.record.lifecycle import create_project
+from backend.project.record.resolver import get_latest_for_project
+from backend.project.saved_trees.saved_trees import save_tree_from_node
+from backend.project.tree.edit_map import (
     add_map_node,
     import_map_outline,
     move_map_node,
     remove_map_node,
     rename_map_node,
 )
-from backend.project.panes.chat.reply import save_chat_turn
-from backend.project.panes.create.lifecycle import create_project
-from backend.project.panes.create.resolver import get_latest_for_project
-from backend.project.saved_trees.saved_trees import save_tree_from_node
 from backend.seed import story
 from backend.seed.replay_check import mismatch
 from backend.storage import paths, sandboxes

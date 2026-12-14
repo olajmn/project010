@@ -14,7 +14,7 @@ rename_map_node() — give a node a new label, keeping its id, so chat
 turns about it stay attached (workflow/docs/05-decisions.md #52, #71).
 
 New nodes get their ids from backend/identity/. Undo and redo are
-undo.py, saved through the same save_map_edit().
+changes/undo.py, saved through the same save_map_edit().
 
 """
 
@@ -32,8 +32,8 @@ from backend.project.node import (
     sibling_label_clash,
     unique_sibling_label,
 )
-from backend.project.panes.canvas.add_folder import folder_tree
-from backend.project.panes.canvas.text_to_tree import parse_outline
+from backend.project.tree.add_folder import folder_tree
+from backend.project.tree.text_to_tree import parse_outline
 from backend.storage.project_persistence import save_project
 
 
@@ -282,7 +282,7 @@ def save_map_edit(
 ) -> dict:
     """Save one map edit: the new tree, its line for Logs and the chat
     (`feedback`), and its full record (`change`, project/changes/). Every
-    edit here and every undo and redo (undo.py) saves through this."""
+    edit here and every undo and redo (changes/undo.py) saves through this."""
     return save_project(
         latest["name"],
         tree,
