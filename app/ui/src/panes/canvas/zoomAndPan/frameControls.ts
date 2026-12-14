@@ -27,7 +27,6 @@
  *    - syncChrome()
  *    - applyGrain()
  *    - measureNatural()
- *    - frameInner()
  *    - anchorRow()
  *    - keepAnchor()
  *    - pickOverviewGrain()
@@ -41,7 +40,7 @@
 
 import { setTip } from "../../../shell/tip.js";
 import { mapStartDepth } from "../../../demo/mapStartDepth.js";
-import { markHiddenSelection } from "../hiddenSelection.js";
+import { markHiddenSelection, nearestVisibleRow } from "../hiddenSelection.js";
 import { installMapCamera, type CameraPose } from "./panAndZoom.js";
 import { measureMapContent } from "../lines/svgHelpers.js";
 import {
@@ -309,18 +308,6 @@ export function installMapScale(
     return size;
   };
 
-  const frameInner = (): { w: number; h: number } => {
-    const cs = getComputedStyle(viewport);
-    const pl = parseFloat(cs.paddingLeft) || 0;
-    const pr = parseFloat(cs.paddingRight) || 0;
-    const pt = parseFloat(cs.paddingTop) || 0;
-    const pb = parseFloat(cs.paddingBottom) || 0;
-    return {
-      w: Math.max(viewport.clientWidth - pl - pr, 1),
-      h: Math.max(viewport.clientHeight - pt - pb, 1),
-    };
-  };
-
   /**
    * Topmost row that starts inside the frame, with its on-screen y.
    * A row merely straddling the top edge is a poor anchor: its own new
@@ -348,17 +335,9 @@ export function installMapScale(
    * after the rows are re-hidden but before the camera paints.
    */
   const keepAnchor = (anchor: RowAnchor): void => {
-    // A collapse can hide the anchor itself — climb to its nearest
-    // still-visible ancestor, which occupies the same spot on screen.
-    let row: HTMLElement | null = anchor.row;
-    while (row && row.classList.contains("is-grain-hidden")) {
-      const parentId: string | undefined = row.dataset.parentId;
-      row = parentId
-        ? (mapEl.querySelector(
-            `.progress-row[data-node-id="${CSS.escape(parentId)}"]`,
-          ) as HTMLElement | null)
-        : null;
-    }
+    // A collapse can hide the anchor itself; its nearest visible ancestor
+    // occupies the same spot on screen.
+    const row = nearestVisibleRow(mapEl, anchor.row);
     if (!row) return;
     camera.nudgePan(anchor.top - row.getBoundingClientRect().top);
   };
@@ -369,7 +348,7 @@ export function installMapScale(
       const candidate: Grain = g === maxD ? null : g;
       applyGrain(candidate);
       const { w, h } = measureNatural();
-      const a = frameInner();
+      const a = camera.frameSize();
       const needed = Math.min(1, a.w / w, a.h / h);
       if (needed >= OVERVIEW_READABLE || g === 0) return candidate;
     }

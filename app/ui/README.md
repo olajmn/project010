@@ -8,7 +8,7 @@ Behaviour is in `src/<area>/`, its look in `css/<area>/`, with the same names on
 
 - `panes/`: the workspace's three columns, one folder each: `create/` (the sidebar: accounts and projects), `canvas/` (the map) and `chat/` (the chat and Current state).
 - `settings/`: the Settings pages, one folder per tab, and `details/` below them.
-- `shared/`: what more than one area uses: the popover box (`placePopover.ts`, `openPopover.ts`, `confirmPopover.ts`), a project's order and short id (`projectOrder.ts`), and default names (`defaultNames.ts`).
+- `shared/`: what more than one area uses: the popover box (`placePopover.ts`, `openPopover.ts`, `confirmPopover.ts`), and a project's order and short id (`projectOrder.ts`).
 - `shell/`: the frame around the columns: their widths, the chat curtain, hover tips, a busy button.
 - `user/`: what the browser remembers for the user: the active account and the theme.
 - `demo/`: the public demo only: login, Log out, the map's start depth.

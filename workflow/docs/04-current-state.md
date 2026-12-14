@@ -84,8 +84,8 @@ The parts in the principle's words (§ 1 Form), the layers and their rules are i
 | Demo mode: login, sessions, limits | `api/demo/` | `demo/`, `ui/demo/login.html` |
 
 Backend paths are under `app/backend/`, UI paths under `app/ui/src/`.
-What more than one UI area uses (the popover box, project order,
-default names) is in `app/ui/src/shared/`, with its CSS in
+What more than one UI area uses (the popover box, project order)
+is in `app/ui/src/shared/`, with its CSS in
 `app/ui/css/shared/`; the areas and their import rules are in
 `app/ui/README.md`. The backend and the UI each have their hall, ways in
 and parts in [[03-architecture]] § 1, which also lists every folder

@@ -107,10 +107,6 @@ def post_rename_node(
 def post_outline_preview(
     body: Annotated[TextBody, Body(default_factory=TextBody)],
 ) -> dict:
-    """The pasted text read both ways (title line dropped / kept). Nothing
-    is saved; no project needed."""
-    pasted = body.text or ""
-    return {
-        "stripped": parse_outline(pasted, unwrap=True),
-        "kept": parse_outline(pasted, unwrap=False),
-    }
+    """The pasted text read as written, title line kept. Nothing is saved;
+    no project needed."""
+    return {"kept": parse_outline(body.text or "", unwrap=False)}

@@ -47,7 +47,7 @@ Levels are relative to `app/ui/`, the nine. `index.ts`, `dataShapes.ts` and `ids
 | User | `ui/src/user/` | six | portico to the browser's storage | the active account, the theme |
 | Settings | `ui/src/settings/` | six | serves the hall: which accounts and projects it shows | one folder per tab, the rows, Send… |
 | Shell | `ui/src/shell/` | six | serves the hall: the frame around the columns | widths, the chat curtain, tips, the busy button |
-| Shared | `ui/src/shared/` | six | serves the hall: what more than one area uses | the popover box, project order, default names |
+| Shared | `ui/src/shared/` | six | serves the hall: what more than one area uses | the popover box, project order |
 | Demo | `ui/src/demo/` | six | the setting, not a part of the hall | login, Log out, the map's start depth |
 
 ### Readmes

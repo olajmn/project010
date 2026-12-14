@@ -201,8 +201,7 @@ export async function mountDirectory(host: HTMLElement): Promise<void> {
           ),
         );
         lists.appendChild(settingsSection("Accounts", ...groups));
-      }
-      if (active.length === 0) {
+      } else {
         lists.appendChild(settingsHint("No accounts yet — create one above."));
       }
     } catch (err) {

@@ -1,5 +1,5 @@
 /**
- * Paste a tree into the Projects map: textarea, live preview with
+ * Paste a tree into the map: textarea, live preview with
  * per-node exclude toggles, Import / Cancel.
  */
 

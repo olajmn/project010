@@ -249,8 +249,10 @@ def test_parse_outline_preview(api) -> None:
         "/api/parse-outline-preview", {"text": "Plan\n- A\n- B\n"}
     )
     assert status == 200
-    assert [n["label"] for n in preview["stripped"]] == ["A", "B"]
-    assert [n["label"] for n in preview["kept"]] == ["Plan"]
+    assert list(preview) == ["kept"]
+    [plan] = preview["kept"]
+    assert plan["label"] == "Plan"
+    assert [n["label"] for n in plan["children"]] == ["A", "B"]
 
 
 def test_add_folder(api, project, tmp_path) -> None:

@@ -6,7 +6,6 @@ What more than one area uses, and none owns.
 
 - The popover box, a small box next to what it is about: `placePopover.ts` places it, `openPopover.ts` opens it, `confirmPopover.ts` asks "are you sure?" with it.
 - `projectOrder.ts`: an account's projects in order, and a project's short id for the map.
-- `defaultNames.ts`: how a default name ("New project N") is shown.
 
 What it needs: `ids.ts` and `dataShapes.ts`. What it gives: the above, to the areas.
 

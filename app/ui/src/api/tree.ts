@@ -96,9 +96,9 @@ export async function pasteText(
   return (await res.json()) as ProjectView;
 }
 
-/** Dry-run parse_outline() both ways (title line dropped / kept) so
- * the paste form can show what would be created before committing -
- * no project needed, nothing saved. */
+/** The pasted text read as written, title line kept, so the paste form
+ * can show what would be created before committing - no project
+ * needed, nothing saved. */
 export async function previewPaste(text: string): Promise<PastePreview> {
   const res = await fetch("/api/parse-outline-preview", {
     method: "POST",

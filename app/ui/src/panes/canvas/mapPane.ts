@@ -15,8 +15,7 @@ import { renameProject } from "../../api/record.js";
 import { addNode, removeNode } from "../../api/tree.js";
 import { getActiveUserId, setLastProjectId } from "../../user/activeAccount.js";
 import { markHiddenSelection } from "./hiddenSelection.js";
-import { displayProjectTitle } from "../../shared/defaultNames.js";
-import { projectChromeId } from "../../shared/projectOrder.js";
+import { projectShortId } from "../../shared/projectOrder.js";
 import { installTitleRename } from "../create/renameProject.js";
 import type { ChatPane } from "../chat/chatPane.js";
 import {
@@ -37,8 +36,6 @@ const DEFAULT_CHAT_PLACEHOLDER = "Talk about this project…";
 
 export type MapPane = {
   render: () => void;
-  clearNodeSelection: (scope?: ParentNode) => void;
-  nodeIdForLabel: (label: string) => string | null;
 };
 
 type MapPaneOpts = {
@@ -74,7 +71,7 @@ function beadLabel(row: Element | null | undefined): string | null {
   return bead?.dataset.label ?? bead?.textContent ?? null;
 }
 
-export function nodeIdForLabel(
+function nodeIdForLabel(
   host: ParentNode,
   label: string,
 ): string | null {
@@ -91,7 +88,7 @@ export function nodeIdForLabel(
 
 /** Every node under `nodeId`, at any depth; 0 when it has none or is
  *  not in the tree. */
-export function countUnder(root: MapNode | null | undefined, nodeId: string): number {
+function countUnder(root: MapNode | null | undefined, nodeId: string): number {
   const all = (n: MapNode): number =>
     n.children.reduce((sum, c) => sum + 1 + all(c), 0);
   const find = (n: MapNode): MapNode | null => {
@@ -206,8 +203,8 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
     };
 
     const removeBead = async (nodeId: string) => {
-      // Removing takes everything under the node with it and there is
-      // no undo yet (TODO 54), so a node with children asks first.
+      // Removing takes everything under the node with it, so a node
+      // with children asks first.
       const under = countUnder(project.node, nodeId);
       if (under > 0) {
         const parts = under === 1 ? "the 1 part" : `the ${under} parts`;
@@ -247,6 +244,14 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
       onArchived: () => opts.onArchived(project.project_id),
     });
 
+    // A node picked on the map or in the chat: marked, and the open
+    // paste or folder form told where it would add.
+    const selectNode = (nodeId: string, label: string): void => {
+      markSelected(nodeId, `Looking at: ${label}`);
+      if (bar.paste.isOpen()) bar.paste.updatePasteHint();
+      if (bar.folder.isOpen()) bar.folder.updateFolderHint();
+    };
+
     const onMenuAction = async (
       action: NodeMenuActionId,
       nodeId: string,
@@ -277,20 +282,15 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
     };
 
     line = treeWordsElement(
-      displayProjectTitle(project.name),
+      project.name,
       middle,
       canSelect
-        ? (nodeId: string) => {
-            markSelected(nodeId, `Looking at: ${nodeLabel(nodeId)}`);
-            if (bar.paste.isOpen()) bar.paste.updatePasteHint();
-            if (bar.folder.isOpen()) bar.folder.updateFolderHint();
-          }
+        ? (nodeId: string) => selectNode(nodeId, nodeLabel(nodeId))
         : undefined,
       addBead,
-      removeBead,
       opts.getSelectedNodeId(),
       canSelect ? onMenuAction : undefined,
-      projectChromeId(project),
+      projectShortId(project),
     );
     const nameText = line.querySelector(".progress-name-label");
     if (nameText instanceof HTMLElement) {
@@ -349,11 +349,7 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
       labelForNodeId: (nodeId) => beadLabel(
         line.querySelector(`.progress-row[data-node-id="${CSS.escape(nodeId)}"]`),
       ),
-      onSelectNode: (nodeId, label) => {
-        markSelected(nodeId, `Looking at: ${label}`);
-        if (bar.paste.isOpen()) bar.paste.updatePasteHint();
-        if (bar.folder.isOpen()) bar.folder.updateFolderHint();
-      },
+      onSelectNode: selectNode,
     });
     const heldId = opts.getSelectedNodeId();
     const heldDay = opts.getSelectedDay();
@@ -371,9 +367,5 @@ export function installMapPane(opts: MapPaneOpts): MapPane {
     }
   };
 
-  return {
-    render,
-    clearNodeSelection,
-    nodeIdForLabel: (label) => nodeIdForLabel(opts.projectMain, label),
-  };
+  return { render };
 }

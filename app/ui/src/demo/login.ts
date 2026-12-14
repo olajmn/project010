@@ -2,9 +2,9 @@
 // the app. Only reachable in demo mode (workflow/docs/demo.md).
 
 import { logIn } from "../api/setting.js";
-import { applyStoredTheme } from "../user/theme.js";
+import { applyTheme } from "../user/theme.js";
 
-applyStoredTheme();
+applyTheme();
 
 // Every demo login gets a fresh copy of the data, so it also starts where
 // a first visit does: the browser forgets the last project, each map's

@@ -35,13 +35,13 @@ import {
   setActiveUserId,
   syncActiveAccount,
 } from "./user/activeAccount.js";
-import { applyStoredTheme } from "./user/theme.js";
+import { applyTheme } from "./user/theme.js";
 import { toggleMapIds } from "./panes/canvas/idView.js";
 import { wireLogoutLink } from "./demo/logoutLink.js";
 import { setMapStartDepth } from "./demo/mapStartDepth.js";
 import type { AccountView, ProjectView } from "./dataShapes.js";
 
-applyStoredTheme();
+applyTheme();
 
 // 1. Shell + state
 

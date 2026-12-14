@@ -150,7 +150,7 @@ def test_empty_create_name_becomes_next_new_project() -> None:
     assert create_project("", a)["name"] == "New project 1"
     assert create_project("  ", a)["name"] == "New project 2"
     assert create_project("", b)["name"] == "New project 1"  # per account
-    pp.save_project("New project #7", [{"label": "x"}], account_id=a)  # legacy form
+    pp.save_project("New project 7", [{"label": "x"}], account_id=a)
     assert create_project("", a)["name"] == "New project 8"
     assert create_project("Typed", a)["name"] == "Typed"
     cancel_project(create_project("", c)["project_id"])

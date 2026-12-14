@@ -10,6 +10,7 @@ export function getTheme(): Theme {
   return raw === "light" ? "light" : "dark";
 }
 
+/** Show `theme`, by default the stored one (call early on each page entry). */
 export function applyTheme(theme: Theme = getTheme()): void {
   document.documentElement.setAttribute("data-theme", theme);
 }
@@ -17,9 +18,4 @@ export function applyTheme(theme: Theme = getTheme()): void {
 export function setTheme(theme: Theme): void {
   localStorage.setItem(STORAGE_KEY, theme);
   applyTheme(theme);
-}
-
-/** Apply stored theme (call early on each page entry). */
-export function applyStoredTheme(): void {
-  applyTheme(getTheme());
 }

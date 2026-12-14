@@ -1,7 +1,7 @@
 /**
  * Write the words on the live project map (DOM rows + controls).
  * Layout: [[ui]] § 2 — `id` → title → spine beads; depth under beads.
- * Who-under-who from nodeFamily; lines from mapLines; indent from spacing.ts.
+ * Who-under-who from nodeFamily; lines from lines/addLines.ts; indent from spacing.ts.
  */
 
 import { shortId } from "../../ids.js";
@@ -21,7 +21,6 @@ import {
 export type PlanClickHandler = (nodeId: string) => void;
 /** parentId omitted/undefined = add at project root. */
 export type AddNodeHandler = (label: string, parentId?: string) => void;
-export type RemoveNodeHandler = (nodeId: string) => void;
 export type NodeMenuActionId =
   | "register"
   | "remove"
@@ -86,13 +85,14 @@ const NODE_MENU_ACTIONS: {
   },
 ];
 
-function childGuide(_parentContinues: boolean): string {
-  // Indent width only; SVG draws connectors. Kept for stem length → depth.
-  return "    ";
-}
-
-function indentWidth(depth: number): string {
-  return indentRem(depth);
+/** A drawn node's place in the family; every node under the title has one. */
+function familyOf(
+  byId: Map<string, MapFamilyNode>,
+  nodeId: string,
+): MapFamilyNode {
+  const family = byId.get(nodeId);
+  if (!family) throw new Error(`node ${nodeId} is not in the map's family`);
+  return family;
 }
 
 /** Inline + form that calls onAddNode(label, parentId).
@@ -160,9 +160,6 @@ function attachAddControl(
     if (label) onAddNode(label, parentId);
   });
 
-  // Menu “Add here” finds this to open the form without a visible +.
-  form.dataset.addForm = "1";
-
   host.append(add, form);
 }
 
@@ -170,11 +167,10 @@ function attachAddControl(
 function fillBeadUnit(
   row: HTMLElement,
   node: MapNode,
+  layout: MapFamilyNode,
   onNodeClick?: PlanClickHandler,
   onAddNode?: AddNodeHandler,
-  _onRemoveNode?: RemoveNodeHandler,
   onMenuAction?: NodeMenuHandler,
-  layout?: MapFamilyNode,
 ): void {
   const unit = document.createElement("div");
   unit.className = "progress-bead-unit";
@@ -215,8 +211,8 @@ function fillBeadUnit(
 function attachNodeMenu(
   row: HTMLElement,
   nodeId: string,
-  onMenuAction?: NodeMenuHandler,
-  layout?: MapFamilyNode,
+  onMenuAction: NodeMenuHandler,
+  layout: MapFamilyNode,
 ): void {
   const wrap = document.createElement("div");
   wrap.className = "progress-menu-wrap";
@@ -246,10 +242,10 @@ function attachNodeMenu(
 
     // The first node cannot go up, the last cannot go down.
     const atEdge =
-      (action.id === "move_up" && layout?.siblingIndex === 0) ||
-      (action.id === "move_down" && layout?.isLastSibling === true);
+      (action.id === "move_up" && layout.siblingIndex === 0) ||
+      (action.id === "move_down" && layout.isLastSibling);
 
-    if (!onMenuAction || atEdge) {
+    if (atEdge) {
       item.disabled = true;
     } else {
       item.addEventListener("click", (event) => {
@@ -282,66 +278,47 @@ function attachNodeMenu(
 }
 
 /**
- * Append nested rows under a trunk parent. Hierarchy facts come from
- * familyById — not re-derived from stem string length alone.
+ * Append nested rows under a trunk parent, each indented by its depth
+ * in the family (familyById).
  */
 function appendAsciiDepth(
   spine: HTMLElement,
   children: MapNode[],
-  stem: string,
   byId: Map<string, MapFamilyNode>,
   onNodeClick?: PlanClickHandler,
   onAddNode?: AddNodeHandler,
-  onRemoveNode?: RemoveNodeHandler,
   selectedId?: string | null,
   onMenuAction?: NodeMenuHandler,
 ): void {
-  children.forEach((child, i) => {
-    const isLast = i === children.length - 1;
-    const layout = byId.get(child.id);
+  for (const child of children) {
+    const layout = familyOf(byId, child.id);
     const row = document.createElement("div");
     row.className = "progress-row progress-depth-row";
-    if (layout) {
-      applyFamilyAttrs(row, layout);
-    } else {
-      row.dataset.nodeId = child.id;
-      row.dataset.depth = String(Math.floor(stem.length / 4) + 1);
-    }
+    applyFamilyAttrs(row, layout);
     if (selectedId && child.id === selectedId) {
       row.classList.add("is-selected");
     }
 
     const prefix = document.createElement("span");
     prefix.className = "progress-branch";
-    const depth = layout?.depth ?? Math.floor(stem.length / 4) + 1;
-    prefix.style.width = indentWidth(depth);
+    prefix.style.width = indentRem(layout.depth);
     row.appendChild(prefix);
 
-    fillBeadUnit(
-      row,
-      child,
-      onNodeClick,
-      onAddNode,
-      onRemoveNode,
-      onMenuAction,
-      layout,
-    );
+    fillBeadUnit(row, child, layout, onNodeClick, onAddNode, onMenuAction);
 
     spine.appendChild(row);
     if (child.children.length > 0) {
       appendAsciiDepth(
         spine,
         child.children,
-        `${stem}${childGuide(!isLast)}`,
         byId,
         onNodeClick,
         onAddNode,
-        onRemoveNode,
         selectedId,
         onMenuAction,
       );
     }
-  });
+  }
 }
 
 /**
@@ -354,7 +331,6 @@ export function treeWordsElement(
   middle: MapNode[],
   onNodeClick?: PlanClickHandler,
   onAddNode?: AddNodeHandler,
-  onRemoveNode?: RemoveNodeHandler,
   selectedId?: string | null,
   onMenuAction?: NodeMenuHandler,
   identityLabel?: string | null,
@@ -414,34 +390,21 @@ export function treeWordsElement(
   for (const node of middle) {
     const block = document.createElement("div");
     block.className = "progress-trunk-block";
-    const nodeLayout = byId.get(node.id);
+    const nodeLayout = familyOf(byId, node.id);
 
     const row = document.createElement("div");
     row.className = "progress-row progress-bead";
-    if (nodeLayout) {
-      applyFamilyAttrs(row, nodeLayout);
-    } else {
-      row.dataset.nodeId = node.id;
-      row.dataset.depth = "0";
-    }
+    applyFamilyAttrs(row, nodeLayout);
     if (selectedId && node.id === selectedId) {
       row.classList.add("is-selected");
     }
 
     const prefix = document.createElement("span");
     prefix.className = "progress-branch";
-    prefix.style.width = indentWidth(0);
+    prefix.style.width = indentRem(0);
     row.appendChild(prefix);
 
-    fillBeadUnit(
-      row,
-      node,
-      onNodeClick,
-      onAddNode,
-      onRemoveNode,
-      onMenuAction,
-      nodeLayout,
-    );
+    fillBeadUnit(row, node, nodeLayout, onNodeClick, onAddNode, onMenuAction);
 
     block.appendChild(row);
 
@@ -449,11 +412,9 @@ export function treeWordsElement(
       appendAsciiDepth(
         block,
         node.children,
-        childGuide(false),
         byId,
         onNodeClick,
         onAddNode,
-        onRemoveNode,
         selectedId,
         onMenuAction,
       );
@@ -467,7 +428,7 @@ export function treeWordsElement(
 
     const prefix = document.createElement("span");
     prefix.className = "progress-branch";
-    prefix.style.width = indentWidth(0);
+    prefix.style.width = indentRem(0);
     addWrap.appendChild(prefix);
     attachAddControl(addWrap, onAddNode);
     trunk.appendChild(addWrap);

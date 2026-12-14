@@ -10,8 +10,7 @@
 //      - iconButton() / setIcon()
 
 import { archiveProject } from "../../api/record.js";
-import { displayProjectTitle } from "../../shared/defaultNames.js";
-import { projectChromeId } from "../../shared/projectOrder.js";
+import { projectShortId } from "../../shared/projectOrder.js";
 import { setTip } from "../../shell/tip.js";
 import { buildAddMenu } from "./addMenu.js";
 import { copyAsText } from "./copyAsText.js";
@@ -65,7 +64,7 @@ export function mountBottomBar(opts: BottomBarOpts): BottomBar {
     const text = copyAsText(
       project.name,
       middle,
-      projectChromeId(project),
+      projectShortId(project),
     );
     // Brief feedback in the icon itself (a check), then back to copy.
     try {
@@ -125,7 +124,7 @@ export function mountBottomBar(opts: BottomBarOpts): BottomBar {
 
   const archiveBtn = iconButton(
     "archive",
-    `Archive “${displayProjectTitle(project.name)}”`,
+    `Archive “${project.name}”`,
   );
   archiveBtn.addEventListener("click", async () => {
     archiveBtn.disabled = true;

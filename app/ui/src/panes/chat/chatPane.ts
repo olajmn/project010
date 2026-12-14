@@ -1,8 +1,8 @@
 // Fills the chat column for one project: Current state panel and message thread.
 //
 // Selection state stays in index.ts. This pane only draws the column and
-// calls back when a Current state node name or an About-frame should select a map
-// node, or a Current state day should select that day's changes.
+// calls back when an About frame should select a map node, or a Current
+// state day should select that day's changes.
 //
 // Contents
 //  1. Types
@@ -39,7 +39,6 @@ export type ChatPane = {
   markChosen: (chosen: ChosenFocus) => void;
   /** The removed node whose conversation is shown alone, if any. */
   removedFocus: () => RemovedFocus | null;
-  readonly threadEl: HTMLDivElement;
 };
 
 type ChatPaneOpts = {
@@ -79,7 +78,6 @@ export function installChatPane(opts: ChatPaneOpts): ChatPane {
   };
 
   return {
-    threadEl: opts.threadEl,
     clearIsolate: () => isolateChat.clear(),
     markChosen: (chosen) => isolateChat.markChosen(chosen),
     removedFocus: () => isolateChat.removedFocus(),

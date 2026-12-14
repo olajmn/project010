@@ -36,9 +36,7 @@ export function copyAsText(
   name: string,
   middle: MapNode[],
   identityLabel?: string | null,
-  options?: { airBetweenSiblings?: boolean },
 ): string {
-  const air = options?.airBetweenSiblings !== false;
   const lines: string[] = [];
   const identity = (identityLabel || "").trim();
   const underName = Boolean(identity);
@@ -55,8 +53,6 @@ export function copyAsText(
     const n = layout[i];
     const stem = fullStem(n, underName);
     lines.push(`${stem}${branch(n.isLastSibling)}${n.label}`);
-
-    if (!air) continue;
 
     const nextDepth =
       i + 1 < layout.length ? layout[i + 1].depth : -1;

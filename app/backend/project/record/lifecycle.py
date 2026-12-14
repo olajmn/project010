@@ -61,8 +61,8 @@ def create_project(typed_text: str, account_id: str) -> dict | None:
     return record
 
 
-# Bare "New project" and legacy "New project #4" count too.
-_DEFAULT_NAME_RE = re.compile(r"^new project(?: #?(\d+))?$", re.IGNORECASE)
+# Bare "New project" counts as 1.
+_DEFAULT_NAME_RE = re.compile(r"^new project(?: (\d+))?$", re.IGNORECASE)
 
 
 def next_default_name(account_id: str | None) -> str:

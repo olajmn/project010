@@ -5,18 +5,13 @@
 import { shortId } from "../ids.js";
 
 const STORAGE_KEY = "activeAccountId";
-// Name before the account_id rename; read once so the choice survives.
-const LEGACY_STORAGE_KEY = "activeSimUserId";
 
 export function getActiveUserId(): string | null {
-  const raw =
-    localStorage.getItem(STORAGE_KEY) ??
-    localStorage.getItem(LEGACY_STORAGE_KEY);
+  const raw = localStorage.getItem(STORAGE_KEY);
   return raw ? raw : null;
 }
 
 export function setActiveUserId(id: string | null): void {
-  localStorage.removeItem(LEGACY_STORAGE_KEY);
   if (id == null) {
     localStorage.removeItem(STORAGE_KEY);
     return;

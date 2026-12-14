@@ -1,9 +1,9 @@
 // Settings → Archive page entry.
 
-import { applyStoredTheme } from "../../user/theme.js";
+import { applyTheme } from "../../user/theme.js";
 import { mountArchive } from "./archive.js";
 
-applyStoredTheme();
+applyTheme();
 
 const host = document.getElementById("archive");
 if (host) {

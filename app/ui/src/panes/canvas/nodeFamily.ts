@@ -1,6 +1,7 @@
 /**
  * Who-under-who for the project map (parent / sibling / depth).
- * mapLines and copyAsText consume this; they don't re-derive hierarchy.
+ * drawNodes and copyAsText read it, and lines/ the row attributes it
+ * stamps; none re-derives hierarchy.
  */
 
 import type { MapNode } from "../../dataShapes.js";
@@ -14,13 +15,8 @@ export interface MapFamilyNode {
   /** null = direct child of the project name. */
   parentId: string | null;
   siblingIndex: number;
-  siblingCount: number;
   isLastSibling: boolean;
   hasChildren: boolean;
-  /** Same as hasChildren — can be a parent. */
-  isParent: boolean;
-  /** depth > 0 — can be a child. */
-  isChild: boolean;
   /**
    * For each ancestor from root toward parent: whether that ancestor
    * still has later siblings (classic ASCII │ column).
@@ -46,11 +42,8 @@ export function layoutFamily(
       depth,
       parentId,
       siblingIndex: i,
-      siblingCount: count,
       isLastSibling: isLast,
       hasChildren,
-      isParent: hasChildren,
-      isChild: depth > 0,
       ancestorContinues: ancestorContinues.slice(),
     };
     out.push(entry);
@@ -73,7 +66,7 @@ export function familyById(
   return new Map(layout.map((n) => [n.id, n]));
 }
 
-/** Stamp structural attrs on a map row element. */
+/** Stamp the node's id, depth and parent on its map row. */
 export function applyFamilyAttrs(
   row: HTMLElement,
   node: MapFamilyNode,
@@ -81,11 +74,6 @@ export function applyFamilyAttrs(
   row.dataset.nodeId = node.id;
   row.dataset.depth = String(node.depth);
   row.dataset.parentId = node.parentId ?? "";
-  row.dataset.siblingIndex = String(node.siblingIndex);
-  row.dataset.isLast = node.isLastSibling ? "1" : "0";
-  row.dataset.hasChildren = node.hasChildren ? "1" : "0";
-  row.dataset.isParent = node.isParent ? "1" : "0";
-  row.dataset.isChild = node.isChild ? "1" : "0";
 }
 
 /** Classic ASCII stem before ├── / └── for this family node. */

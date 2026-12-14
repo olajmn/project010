@@ -7,7 +7,7 @@
 //  2. Projects and chat
 //  3. Simulated users
 //  4. Paste
-//  5. Model boundary (Settings → General)
+//  5. Model (Settings → General)
 //  6. Logs (Settings → Details)
 //  7. Saved trees
 //  8. Demo session
@@ -97,14 +97,14 @@ export interface PastedNode {
   children: PastedNode[];
 }
 
+/** The pasted text read as written, title line included. */
 export interface PastePreview {
-  stripped: PastedNode[];
   kept: PastedNode[];
 }
 
-// 5. Model boundary (Settings → General)
+// 5. Model (Settings → General)
 
-/** Read-only peek at model.client dials (GET /api/model). */
+/** Which model answers the chat (GET /api/model). */
 export interface ModelView {
   provider: string;
   model: string;

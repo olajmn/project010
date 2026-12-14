@@ -73,6 +73,8 @@ const OUT_PAST_FIT = 0.4;
 export type CameraPose = { zoom: number; panY: number };
 
 export type MapCameraHandle = {
+  /** The frame's size inside its padding, in screen px. */
+  frameSize: () => { w: number; h: number };
   getPose: () => CameraPose;
   setPose: (pose: CameraPose) => void;
   setEnabled: (on: boolean) => void;
@@ -341,6 +343,11 @@ export function installMapCamera(
   viewport.addEventListener("dblclick", onDblClick);
 
   return {
+    frameSize: () => {
+      const { w, h } = frameInner();
+      return { w, h };
+    },
+
     getPose: () => ({ zoom, panY }),
 
     /** Restore a pose from before a re-render, without painting: it
