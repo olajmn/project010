@@ -55,6 +55,10 @@ waits until it is chosen.
        the badge staying put through a rename or a Send…, and telling
        two same-named things apart; the full id on hover or copy; one
        sentence saying every thing keeps its id for good.
+    4. **`settings/rows.ts` has two jobs.** Its first line says rows;
+       its § 2 formats dates and a project's state (`shortDate()`,
+       `madeAndChanged()`, `projectState()`). Whichever answer 1 to 3
+       get, § 2 moves to its own file or the first line names it.
 
 101. **The panes wired together in `index.ts`**
     - Kind: Step
@@ -333,7 +337,10 @@ line; their history is in `docs/05-decisions.md` and git.
   principle's words. Checked with `workflow.tools.project_check` (no
   problems), 185 tests passed, `npm run build` clean; the review found
   `pyproject.toml`'s pytest settings missing from the readme (added).
-  Not checked: the image build, until the next `fly deploy`.
+  Not checked: the image build, until the next `fly deploy`. The
+  whole-project look found a stale comment and first line in
+  `user/activeAccount.ts` (fixed), `settings/rows.ts`'s second job
+  (80.4), and the old browser key in `activeAccount.ts` (P11).
 - 103 — 2026-12-14 — The folder dialog and the walk in the API. The
   dialog, the walk, its rules and its test moved from
   `project/tree/add_folder/` to `backend/api/folder/`, with its readme;
@@ -459,6 +466,7 @@ when a path is deleted, rewired, or reclassified.
 | P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `backend/model/client.py` `send_chat()` picks one by `CHAT_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
 | P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/ui/` (`index.html`, `settings/*.html`, `demo/login.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
 | P10 | Short id for display: Python vs TypeScript | Deliberate, one per side | `backend/identity/ids.py` `short_id()` (the `/id` command) and `ui/src/ids.ts` `shortId()` (the map, Settings) both drop the kind and keep 8 characters (`SHORT_LENGTH`); the page shows ids without asking the server. A change to the length or form goes in both |
+| P11 | Active account: old and new browser key | Temporary, until no browser still holds the old key | `ui/src/user/activeAccount.ts` reads `activeAccountId`, and falls back to `activeSimUserId`, the key's name before the `account_id` rename; saving removes the old one. It can go when the old key no longer needs to survive |
 
 ## How an item moves
 

@@ -1,5 +1,6 @@
-// Active simulated account seat. Wire: account_id. Display: Accounts /
-// its name, or account <short id> without one (userLabel).
+// The active simulated account, and the last project opened under each
+// account. Wire: account_id. Display: its name, or account <short id>
+// without one (userLabel).
 
 import { shortId } from "../ids.js";
 
@@ -7,7 +8,6 @@ const STORAGE_KEY = "activeAccountId";
 // Name before the account_id rename; read once so the choice survives.
 const LEGACY_STORAGE_KEY = "activeSimUserId";
 
-/** Top sidebar brand — opens the accounts panel. */
 export function getActiveUserId(): string | null {
   const raw =
     localStorage.getItem(STORAGE_KEY) ??
