@@ -19,8 +19,9 @@ def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]
     user line (the note) and one agent line (the reply).
 
     When a turn was map-focused (Talk about this / Looking at), both
-    lines carry `focus: "<node label>"` and `focus_node_id`, so the UI can frame that stretch, show where it ends, and re-select
-    the node from the frame. A turn about a day of changes carries
+    lines carry `focus: "<node label>"` and `focus_node_id`, so the UI
+    can frame that stretch, show where it ends, and re-select the node
+    from the frame. A turn about a day of changes carries
     `focus_day` (YYYY-MM-DD) instead.
 
     Each message carries `at`, when it happened: the agent line the

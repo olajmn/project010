@@ -1,4 +1,4 @@
-// About-frame isolation for the Projects chat thread: "Show only this"
+// About frame isolation for the chat's thread: "Show only this"
 // filters to one focus (a node, or a day of changes); leaving isolation
 // restores scroll. A node's frame follows its id, not its label, and is
 // headed by the node's current name, so a rename does not split it
@@ -75,7 +75,7 @@ function frameTitle(frame: Frame): string {
   return frame.context ? `“${frame.name}” (in ${frame.context})` : `“${frame.name}”`;
 }
 
-/** What a message's About-frame is: its node, by id, or its day of
+/** What a message's About frame is: its node, by id, or its day of
  * changes. `key` groups messages; `name` is shown: the node's current
  * label when the map still has it. */
 function frameOf(
