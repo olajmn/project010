@@ -8,7 +8,7 @@ How this project answers the principle in `global-standards/STELLATA.md`, in its
 
 - **The hall** is `backend/project/`: a project kept as a persistent tree of parts, which can be read and changed.
 - **The porticos** are API, Storage and Model, each facing one thing outside: the browser, `data/`, and the language model.
-- **The front:** the hall has none. It names no setting: the public demo lives in `api/demo/` and `storage/sandboxes.py`, the provider in `backend/model/`, and the hall is the same locally and in the demo.
+- **The front:** the hall has none. It names no setting: the public demo lives in `api/demo/` and `storage/sandboxes.py`, the provider in `backend/model/`, the folders on the server's machine in `api/folder/` ([[05-decisions]] #102), and the hall is the same locally and in the demo.
 
 Levels are relative to `app/backend/`, the nine; each file in a six is a three relative to it.
 
@@ -17,7 +17,7 @@ Levels are relative to `app/backend/`, the nine; each file in a six is a three r
 | Backend | `app/backend/` | nine | the whole | the sixes below |
 | Project | `backend/project/` | six | the hall | the parts in § 3 |
 | Identity | `backend/identity/` | six | part of the hall; Storage uses it too, a relation across | `ids.py` |
-| API | `backend/api/` | six | portico to the browser | `routes/` (one file per part of the hall), the answers, `demo/` |
+| API | `backend/api/` | six | portico to the browser | `routes/` (one file per part of the hall), the answers, `demo/`, `folder/` |
 | Storage | `backend/storage/` | six | portico to `data/` | one file for each kind of record, and the setting: `sandboxes.py` (the folder), `clock.py` (the time) |
 | Model | `backend/model/` | six | portico to the language model | `client.py`, the providers, `budget.py` |
 
@@ -31,7 +31,7 @@ The API reaches Storage only through the hall, except where it sets the demo's s
 
 What the model is sent is built in the hall (`project/chat/conversation.py`), and Model fits it to the context and sends it, so the hall imports Model and Model imports nothing of the hall ([[05-decisions]] #100).
 
-Where the code does not fit yet is `TODO.md` 96, 98, 99 and 103. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+Where the code does not fit yet is `TODO.md` 98. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
 
 ## 2. The layers
 

@@ -9,7 +9,7 @@ What gets left out, and when the walk stops, is `rules.py`.
 
 from pathlib import Path
 
-from backend.project.tree.add_folder.rules import MAX_NODES, skipped
+from backend.api.folder.rules import MAX_NODES, skipped
 
 
 def folder_tree(folder: str) -> list[dict]:

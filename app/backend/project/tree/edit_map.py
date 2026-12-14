@@ -5,8 +5,9 @@ add_map_node() — one node the user named (no LLM), at the
 root or under a parent_id.
 import_map_outline() — a whole pasted outline/ASCII tree,
 parsed by text_to_tree.py (no LLM), appended the same way.
-import_map_folder() — one folder on disk, walked by
-add_folder/walk.py, appended the same way. Each node keeps its path.
+import_map_folder() — a forest of names and paths, walked from a folder
+by the API (backend/api/folder/), appended the same way. Each node keeps
+its path.
 remove_map_node() — drop a node by id (no LLM).
 move_map_node() — swap a node with the sibling above or below it,
 keeping its id and everything under it (no LLM).
@@ -32,7 +33,6 @@ from backend.project.node import (
     sibling_label_clash,
     unique_sibling_label,
 )
-from backend.project.tree.add_folder import folder_tree
 from backend.project.tree.text_to_tree import parse_outline
 from backend.storage.project_persistence import save_project
 
@@ -149,15 +149,15 @@ def import_map_outline(
 
 def import_map_folder(
     latest: dict,
-    folder: str,
+    forest: list[dict],
     parent_id: str | None = None,
 ) -> dict:
-    """Walk one folder into beads and append them. No model call.
-    Same append-not-replace shape as import_map_outline()."""
+    """Append a walked folder's forest; each node keeps its path. Logged
+    as `folder_added`, otherwise import_map_outline()."""
     return import_map_outline(
         latest,
         parent_id=parent_id,
-        forest=folder_tree(folder),
+        forest=forest,
         event="folder_added",
     )
 

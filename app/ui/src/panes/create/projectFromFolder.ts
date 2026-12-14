@@ -7,7 +7,8 @@
  */
 
 import { createProject } from "../../api/record.js";
-import { chooseFolder, addFolder } from "../../api/tree.js";
+import { chooseFolder } from "../../api/setting.js";
+import { addFolder } from "../../api/tree.js";
 import type { ProjectView } from "../../dataShapes.js";
 
 export async function mintFromFolder(opts: {

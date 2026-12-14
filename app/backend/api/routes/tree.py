@@ -1,13 +1,14 @@
 """
 The routes for a project's tree: adding, importing, removing, moving and
-renaming nodes, the outline preview, and the folder dialog. No model call
-in any of these.
+renaming nodes, the outline preview, and a folder walked into nodes. No
+model call in any of these.
 """
 
 from typing import Annotated
 
 from fastapi import APIRouter, Body
 
+from backend.api.folder import folder_tree
 from backend.api.request_bodies import (
     AddFolder,
     AddNode,
@@ -16,7 +17,6 @@ from backend.api.request_bodies import (
     TextBody,
 )
 from backend.api.routes.common import clean, fail, load_project, map_change, text
-from backend.project.tree.add_folder import choose_folder
 from backend.project.tree.edit_map import (
     add_map_node,
     import_map_folder,
@@ -65,12 +65,13 @@ def post_import_outline(
 def post_add_folder(
     project_id: str, body: Annotated[AddFolder, Body(default_factory=AddFolder)]
 ) -> dict:
-    """One folder on this computer becomes nodes."""
+    """One folder on this computer becomes nodes. The walk is here, so the
+    hall reads no disk (workflow/docs/05-decisions.md #102)."""
     latest = load_project(project_id)
     return map_change(
         lambda: import_map_folder(
             latest,
-            body.path or "",
+            folder_tree(body.path or ""),
             parent_id=clean(body.parent_id),
         )
     )
@@ -114,12 +115,3 @@ def post_outline_preview(
         "stripped": parse_outline(pasted, unwrap=True),
         "kept": parse_outline(pasted, unwrap=False),
     }
-
-
-@router.post("/api/choose-folder")
-def post_choose_folder() -> dict:
-    """Opens the macOS folder dialog. Cancel returns an empty path."""
-    try:
-        return {"path": choose_folder()}
-    except ValueError as e:
-        raise fail(422, str(e)) from e

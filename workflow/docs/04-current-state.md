@@ -68,7 +68,8 @@ The parts in the principle's words (§ 1 Form), the layers and their rules are i
 | Create, rename, archive, restore projects | `project/record/` (`lifecycle.py`, `rename.py`) | `ui/src/panes/create/` |
 | Accounts and which one holds a project (always one; archiving an account keeps its projects with it; Send… on a project row moves it to another) | `project/accounts/` (`accounts.py`, `project_account.py`; see its `README.md`) | `panes/create/accounts/`, `settings/directory/`, `settings/sendTo.ts` |
 | What a node is; ids; sibling names | `project/node/` (see its `README.md`) | — |
-| Add, remove, move, rename, paste, folder | `project/tree/` (`edit_map.py`, `text_to_tree.py`, `add_folder/`) | `panes/canvas/` |
+| Add, remove, move, rename, paste, folder | `project/tree/` (`edit_map.py`, `text_to_tree.py`) | `panes/canvas/` |
+| Add folder: the macOS dialog and the walk of a folder on the server's machine ([[05-decisions]] #102) | `api/folder/` | `panes/canvas/folderForm.ts`, `panes/create/projectFromFolder.ts` |
 | Undo and redo of map edits (arrows in the map's top bar, Ctrl+Z / Ctrl+Shift+Z) | `project/changes/undo.py` | `panes/canvas/undo.ts` |
 | Saved trees | `project/saved_trees/`, `storage/saved_trees_persistence.py` | `panes/canvas/savedTrees/` |
 | The map as drawn | `api/answers_to_browser.py` (`map_tree()`) | `panes/canvas/drawNodes.ts`, `lines/`, `zoomAndPan/` |

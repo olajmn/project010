@@ -1,13 +1,16 @@
 """
-The routes that tell the page its setting: whether it runs as the public
-demo, and which model answers. Not the hall's; read from api/demo/ and
-model/client.py (workflow/docs/03-architecture.md § 1).
+The routes for the setting the hall runs in: whether it runs as the public
+demo, which model answers, and the folder dialog on the server's machine.
+Not the hall's; read from api/demo/, model/client.py and api/folder/
+(workflow/docs/03-architecture.md § 1).
 """
 
 from fastapi import APIRouter
 
 from backend.api import demo
 from backend.api.answers_to_browser import active_projects
+from backend.api.folder import choose_folder
+from backend.api.routes.common import fail
 from backend.model.client import MODEL_IN_USE, PROVIDER, TEMPERATURE
 
 router = APIRouter()
@@ -35,3 +38,12 @@ def _start_project_id() -> str | None:
 def get_model() -> dict:
     # The setting, read from Model without the hall (workflow/docs/05-decisions.md #99).
     return {"provider": PROVIDER, "model": MODEL_IN_USE, "temperature": TEMPERATURE}
+
+
+@router.post("/api/choose-folder")
+def post_choose_folder() -> dict:
+    """Opens the macOS folder dialog. Cancel returns an empty path."""
+    try:
+        return {"path": choose_folder()}
+    except ValueError as e:
+        raise fail(422, str(e)) from e

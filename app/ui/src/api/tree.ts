@@ -1,6 +1,6 @@
 // The calls for a project's tree (backend/api/routes/tree.py): adding,
 // importing, removing, moving and renaming nodes, the paste preview, and
-// the folder dialog.
+// a folder walked into nodes.
 
 import type { PastedNode, PastePreview, ProjectView } from "../dataShapes.js";
 import { fetch, httpErrorMessage } from "./request.js";
@@ -135,17 +135,6 @@ export async function pasteNodes(
     throw new Error(detail.slice(0, 200) || `request failed: ${res.status}`);
   }
   return (await res.json()) as ProjectView;
-}
-
-/** macOS folder dialog. Empty string means the user cancelled. */
-export async function chooseFolder(): Promise<string> {
-  const res = await fetch("/api/choose-folder", { method: "POST" });
-  if (!res.ok) {
-    const detail = (await res.text()).trim();
-    throw new Error(detail.slice(0, 200) || `request failed: ${res.status}`);
-  }
-  const body = (await res.json()) as { path?: string };
-  return body.path ?? "";
 }
 
 export async function addFolder(

@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 103 — The folder dialog and the walk in the API
 - 98 — The demo's setting kept together, and `app/`'s readme
 - 80 — Settings: rows, Archive, and details pages
 
@@ -84,18 +83,6 @@ waits until it is chosen.
     down.
 
 ### Backend and code
-
-103. **The folder dialog and the walk in the API**
-    - Kind: Step
-    - Status: agreed
-    - From: 95
-
-    `choose.py`, `walk.py`, `rules.py` and `test_walk.py` move from
-    `project/tree/add_folder/` to `api/folder/`, with its readme;
-    `/api/choose-folder` moves to `routes/setting.py`, and
-    `import_map_folder()` takes a forest of names and paths, walked by
-    the API ([[05-decisions]] #102). Done when the hall reads no disk
-    and Add folder works as before.
 
 77. **Everything is held, and projects are nodes** (Step, **parked**
     2026-10-26 for the user-experience pass; next large step) — a
@@ -337,10 +324,10 @@ choice.
   where its section says "user"; `ui/src/api.ts` says the routes are
   those "server.py exposes", but they are in `api/app.py` (likely for
   99).
-- **Readmes one level further down in the hall** — `tree/add_folder/`
-  and `chat/commands/` each hold more than one part, so [[05-decisions]]
-  #96 asks for a readme; 91 left them to the readmes of `tree/` and
-  `chat/`.
+- **Readmes one level further down in the hall** — `chat/commands/`
+  holds more than one part, so [[05-decisions]] #96 asks for a readme;
+  91 left it to the readme of `chat/`. (`tree/add_folder/` left the hall
+  with 103.)
 
 ## Done
 
@@ -349,6 +336,19 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 103 — 2026-12-14 — The folder dialog and the walk in the API. The
+  dialog, the walk, its rules and its test moved from
+  `project/tree/add_folder/` to `backend/api/folder/`, with its readme;
+  `/api/choose-folder` moved to `routes/setting.py` (`chooseFolder()`
+  to `ui/src/api/setting.ts`), and the folder route walks the path and
+  hands `import_map_folder()` a forest ([[05-decisions]] #102). The
+  hall reads no disk and imports nothing from the API.
+  `project/tree/README.md`, [[03-architecture]] § 1 (which also still
+  listed 96 and 99 as not fitting), [[04-current-state]] and the Ideas
+  entry on readmes follow. Checked with `workflow.tools.project_check`
+  (no problems), 185 tests passed, `tsc --noEmit` clean, and in the
+  running app: a project made from a folder. The review and the
+  whole-project look found nothing.
 - 95 — 2026-12-14 — The folder dialog in the server process.
   Answered: the dialog, the walk and its rules move to `api/folder/`,
   and the hall gets a forest of names and paths ([[05-decisions]]
@@ -464,21 +464,6 @@ line; their history is in `docs/05-decisions.md` and git.
   `workflow.tools.project_check` (no problems), 185 tests passed; the
   review found a stale "Judgment" line in `project_account.py`
   (removed), and the whole-project look nothing new.
-- 88 — 2026-12-14 — The replay check out of the hall. The check
-  (`mismatch()`, `main()`) moved from `project/changes/replay.py` to
-  the tool `backend/seed/replay_check.py` and reads through Storage;
-  Storage points at any data folder with `use_folder()` in
-  `storage/sandboxes.py`, which `seed/build.py` now uses in place of
-  swapping `sandboxes.ROOT`. The seed's direct Storage calls are named
-  as a tool's (its docstring, `backend/seed/README.md`,
-  [[03-architecture]] § 1). `project_check.py`,
-  [[04-current-state]] and `changes/__init__.py` follow. Checked with
-  `workflow.tools.project_check` (no problems), 185 tests passed, and
-  by hand: the check fails on a copy with one node renamed. The
-  whole-project look gave `seed/__init__.py` its new first line and
-  took the old `current/` targets out of `tools/docs_lint.py`; the
-  other outgrown first lines it found are in 80, 86, 91, 93 and 95.
-  The account calls go through the hall with 86.
 
 ## Parallel paths
 

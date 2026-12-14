@@ -1,6 +1,6 @@
 // The calls for the setting (backend/api/routes/setting.py and the demo's
 // login): whether the server runs as the public demo, logging in and
-// out, and which model answers.
+// out, which model answers, and the folder dialog on the server's machine.
 
 import type { ModelView, SessionView } from "../dataShapes.js";
 import { fetch, httpErrorMessage } from "./request.js";
@@ -36,4 +36,15 @@ export async function fetchModel(): Promise<ModelView> {
     throw new Error(`request failed: ${res.status}`);
   }
   return (await res.json()) as ModelView;
+}
+
+/** macOS folder dialog. Empty string means the user cancelled. */
+export async function chooseFolder(): Promise<string> {
+  const res = await fetch("/api/choose-folder", { method: "POST" });
+  if (!res.ok) {
+    const detail = (await res.text()).trim();
+    throw new Error(detail.slice(0, 200) || `request failed: ${res.status}`);
+  }
+  const body = (await res.json()) as { path?: string };
+  return body.path ?? "";
 }
