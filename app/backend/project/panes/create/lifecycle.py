@@ -5,7 +5,7 @@ Identity and current state stay in resolver.py - this module only
 writes. Mint is create_project() — a name and an empty canvas, no
 engine. Renaming the label is rename.py. Cancelling never does.
 The account is given at birth; changing it later is
-project_account.set_project_user().
+set_project_user() in project/accounts/project_account.py.
 """
 
 # Contents
@@ -18,8 +18,8 @@ project_account.set_project_user().
 
 import re
 
+from backend.project.accounts.account_log import record_project_event
 from backend.project.node import nodes_of
-from backend.project.panes.create.account_log import record_project_event
 from backend.project.panes.create.resolver import (
     get_latest_for_all_projects,
     get_latest_for_project,

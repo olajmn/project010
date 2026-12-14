@@ -23,11 +23,13 @@ Levels are relative to `app/backend/`, the nine; each file in a six is a three r
 
 Not parts of the backend:
 
-- `backend/seed/` holds tools: `build.py` builds the demo's data through the hall, run by hand, and `replay_check.py` checks that each project's log replays to its tree ([[05-decisions]] #83). As tools, both call Storage directly where the hall has no code for them, and point it at the folder they work on (`use_folder()` in `storage/sandboxes.py`).
+- `backend/seed/` holds tools: `build.py` builds the demo's data through the hall, run by hand, and `replay_check.py` checks that each project's log replays to its tree ([[05-decisions]] #83). Both read and write through the hall, and call Storage only for the setting they run in: the folder (`use_folder()` in `storage/sandboxes.py`) and, for the build, the clock.
 - `app/ui/` lies beyond the API portico, `data/` and `demo_seed/` beyond Storage, Ollama and OpenRouter beyond Model.
 - `app/server.py` starts the process and picks its host (localhost unless `HOST` is set): the setting, not a part.
 
-Where the code does not fit yet is `TODO.md` 86, 87, 91 to 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
+The API reaches Storage only through the hall, except where it sets the demo's setting: `api/demo/check.py` points Storage at a visitor's sandbox ([[05-decisions]] #98).
+
+Where the code does not fit yet is `TODO.md` 87, 91 to 93, 95, 96, 98 and 99. A folder that holds more than one part gets its own readme with the Step that tidies it ([[05-decisions]] #96).
 
 ## 2. The layers
 
@@ -58,7 +60,8 @@ Arrows show who calls whom; every answer returns the same way.
 | `node/` | What a node is: identity, children, rules ([[05-decisions]] #52) |
 | `changes/` | Each map edit as a full record, replaying a log into its tree, and which change undo and redo act on ([[05-decisions]] #80, #83, #84) |
 | `saved_trees/` | Saving a branch as structure and inserting it again ([[05-decisions]] #54) |
-| `panes/create/` | Creating, naming, archiving projects; which account holds one, and the account's own log |
+| `accounts/` | The holders of projects: what can be done to an account, its own log, and which account holds a project ([[05-decisions]] #89, #90) |
+| `panes/create/` | Creating, naming, archiving projects, and reading their records |
 | `panes/canvas/` | Changing the map: add, remove, paste, folder |
 | `panes/chat/` | A chat turn, slash commands, and the thread as shown |
 | `current_state/` | The Current state summary (shown to the user and the model) |

@@ -4,9 +4,10 @@ running each action through the app's own functions, with a clock set to
 the action's time. Every map edit therefore saves the same change record
 it would in use, and the log replays to each tree (replay_check.py).
 
-As a tool, it also calls Storage itself where the hall has no code to
-call: it saves the account, reads each project back, and points
-storage at the folder it builds.
+Everything else goes through the hall too. As a tool, it touches
+Storage itself only for the setting it runs in: the folder storage
+writes to (sandboxes.use_folder()) and the clock its saves read
+(paths.now_utc).
 
 Dates move forward by whole weeks so the story ends on the last working
 day before today; rerun it when they grow old. Ids are new on every run.
@@ -42,6 +43,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from backend.project.accounts.accounts import create_account
 from backend.project.node import nodes_of
 from backend.project.panes.canvas.edit_map import (
     add_map_node,
@@ -52,12 +54,11 @@ from backend.project.panes.canvas.edit_map import (
 )
 from backend.project.panes.chat.reply import save_chat_turn
 from backend.project.panes.create.lifecycle import create_project
+from backend.project.panes.create.resolver import get_latest_for_project
 from backend.project.saved_trees.saved_trees import save_tree_from_node
 from backend.seed import story
 from backend.seed.replay_check import mismatch
 from backend.storage import paths, sandboxes
-from backend.storage.accounts_persistence import save_account
-from backend.storage.project_persistence import load_current
 
 # ============================================================
 # 1. Time
@@ -113,7 +114,7 @@ def build(out: Path, today: date) -> None:
     sandboxes.use_folder(folder)
     try:
         clock.set(clock.day(story.PROJECTS[0][1][0][0]), time(8, 20))
-        account_id = save_account(story.ACCOUNT)["id"]
+        account_id = create_account(story.ACCOUNT)["id"]
         for name, days in story.PROJECTS:
             project_id = _run_project(name, days, account_id, clock)
             why = mismatch(project_id)
@@ -148,7 +149,7 @@ def _run_project(name: str, days: list, account_id: str, clock: Clock) -> str:
                     raise ValueError(f"{name}: no account {account_id}")
                 project_id = created["project_id"]
             else:
-                _do(action, load_current(project_id) or {}, clock)
+                _do(action, get_latest_for_project(project_id) or {}, clock)
     return project_id
 
 

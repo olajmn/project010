@@ -23,7 +23,6 @@ from backend.project.panes.create.resolver import (
     get_history_for_project,
     get_latest_for_all_projects,
 )
-from backend.storage.project_persistence import record_project_id
 
 # ============================================================
 # 1. Project, project list, user
@@ -44,7 +43,7 @@ def project_view(
     `toggle_map_ids` (from `/id` with no node selected) tells the UI to
     switch the map between ids and labels.
     """
-    pid = record_project_id(record)
+    pid = record.get("project_id")
     try:
         node = map_tree(record)
     except Exception as e:

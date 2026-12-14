@@ -6,7 +6,7 @@ that project's log (project_persistence.py).
 
 A line is {at, user_id, event, project_id, project, from_account?,
 to_account?}: accounts by id only, the project's name as it was. Which
-lines are written, and when, is account_log.py's (project/panes/create/).
+lines are written, and when, is account_log.py's (project/accounts/).
 """
 
 # Contents

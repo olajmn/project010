@@ -1184,6 +1184,18 @@ Also decided the same day: `world/` remains separate from `foundation/`. World r
 
 **Reversible?** Yes; the branch holds the folder as it was.
 
+## 98. 2026-12-14 — The demo's sandbox is chosen by the API, in Storage
+
+**Decision:** `api/demo/check.py` points Storage at a visitor's sandbox, and makes and removes sandboxes, by calling `storage/sandboxes.py` directly, not through the hall. It is the one place the API reaches Storage without the hall; accounts, the account log and project ids go through `backend/project/` (`project/accounts/`). The seed tools likewise call Storage only to set the folder they work on (`use_folder()`) and the build's clock. `TODO.md` 86.
+
+**Date:** 2026-12-14
+
+**Alternatives considered:** a hall function that the API calls to choose the sandbox (the hall would then name the demo, a setting); moving the choice into Storage itself, read from the request (Storage would then know about sessions, which are the API's).
+
+**Why this choice:** The sandbox is the setting the hall runs in, not something the hall does. The center names no setting (`global-standards/FORM.md` § 3, The front), so the setting is chosen outside it: by the API, which knows the session, in Storage, which knows the folders.
+
+**Reversible?** Yes; one import in `api/demo/check.py`.
+
 ## See also
 
 - [[03-architecture]]

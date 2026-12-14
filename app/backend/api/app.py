@@ -1,7 +1,7 @@
 """
 The HTTP API as a FastAPI app: which address runs what, and the JSON
 that goes in and out. Each route only reads the request (its body shape
-from request_bodies.py), calls Project or Storage, and answers with
+from request_bodies.py), calls Project, and answers with
 answers_to_browser.py's views (workflow/docs/03-architecture.md § 4).
 
 Errors are plain text with the reason as the body, because the UI shows
@@ -64,6 +64,18 @@ from backend.api.request_bodies import (
     UndoRedo,
 )
 from backend.model.client import MODEL_IN_USE, PROVIDER, TEMPERATURE
+from backend.project.accounts.account_log import account_log
+from backend.project.accounts.accounts import (
+    StillHoldsProjects,
+    archive_account,
+    create_account,
+    delete_account,
+    get_account,
+    load_accounts,
+    rename_account,
+    restore_account,
+)
+from backend.project.accounts.project_account import set_project_user
 from backend.project.panes.canvas.add_folder import choose_folder
 from backend.project.panes.canvas.edit_map import (
     add_map_node,
@@ -76,16 +88,11 @@ from backend.project.panes.canvas.edit_map import (
 from backend.project.panes.canvas.text_to_tree import parse_outline
 from backend.project.panes.canvas.undo import redo_map_change, undo_map_change
 from backend.project.panes.chat.reply import reply
-from backend.project.panes.create.account_log import account_log
 from backend.project.panes.create.lifecycle import (
     cancel_project,
     create_project,
     delete_project,
     restore_project,
-)
-from backend.project.panes.create.project_account import (
-    holds_projects,
-    set_project_user,
 )
 from backend.project.panes.create.rename import rename_project
 from backend.project.panes.create.resolver import get_latest_for_project
@@ -96,16 +103,6 @@ from backend.project.saved_trees import (
     saved_trees_for,
 )
 from backend.project.timeline import project_timeline
-from backend.storage.account_log_persistence import delete_account_log
-from backend.storage.accounts_persistence import (
-    archive_account,
-    delete_account,
-    get_account,
-    load_accounts,
-    rename_account,
-    restore_account,
-    save_account,
-)
 
 # ============================================================
 # 1. App and errors
@@ -475,7 +472,7 @@ def post_chat(
 def post_create_account(
     body: Annotated[TextBody, Body(default_factory=TextBody)],
 ) -> dict:
-    return account_view(save_account(_text(body)))
+    return account_view(create_account(_text(body)))
 
 
 @app.get("/api/accounts/{account_id}/log")
@@ -506,11 +503,10 @@ def post_restore_account(account_id: str) -> dict:
 
 @app.post("/api/accounts/{account_id}/delete")
 def post_delete_account(account_id: str) -> dict:
-    if holds_projects(account_id):
-        raise fail(409, "the account still holds projects")
-    deleted = _account_or_404(delete_account(account_id))
-    delete_account_log(account_id)  # the log is the user's data too
-    return deleted
+    try:
+        return _account_or_404(delete_account(account_id))
+    except StillHoldsProjects:
+        raise fail(409, "the account still holds projects") from None
 
 
 # ============================================================

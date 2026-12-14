@@ -15,7 +15,7 @@ operator of this app, not the multi-account filter.
 
 Permanent delete leaves a tombstone ({id, user_id, deleted, deleted_at})
 so the deletion stays on record. Refusing to delete an account that still
-holds projects is the caller's (project_account.holds_projects()).
+holds projects is the caller's (project/accounts/accounts.py).
 Tombstones are invisible to every other function here.
 """
 

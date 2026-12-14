@@ -17,7 +17,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 86 — API reaches Storage only through the hall
 - 87 — API reads Model's settings directly
 - 91 — The hall's parts named for what they do, not for the screen
 - 92 — What the model is sent: the hall's or Model's
@@ -82,24 +81,6 @@ waits until it is chosen.
 
 ### Backend and code
 
-86. **API reaches Storage only through the hall**
-    - Kind: Step
-    - Status: raised
-    - From: 84 ([[03-architecture]] § 1), 90 (i. f., ii. a.)
-
-    Porticos meet only in the hall, but `api/app.py` (accounts, the
-    account log), `api/answers_to_browser.py` (`record_project_id`) and
-    `api/demo/check.py` (`sandboxes`) import from `backend/storage/`
-    directly. The larger part is accounts: `api/app.py` § 7 makes,
-    renames, archives, restores and deletes them through
-    `storage/accounts_persistence.py`, with no hall code between, while
-    the account log (`panes/create/account_log.py`,
-    `project_account.py`) sits among a project's panes, although an
-    account holds projects. Accounts get a part of their own in the
-    hall, such as `project/accounts/`, with its readme ([[05-decisions]]
-    #96). Tied to 77. Done when each import goes through
-    `backend/project/`, or the reason it should not is a decision.
-
 87. **API reads Model's settings directly**
     - Kind: Step
     - Status: raised
@@ -121,7 +102,8 @@ waits until it is chosen.
     one write path for the tree (`panes/canvas/edit_map.py`, used by
     chat, `saved_trees/`, `seed/` and API) sits in canvas, the reader of
     project history (`panes/create/resolver.py`, used by `timeline.py`,
-    chat, `lifecycle.py`, `rename.py`, `project_account.py`) in create,
+    chat, `lifecycle.py`, `rename.py`, `accounts/project_account.py`,
+    `seed/`) in create,
     and undo is split between `changes/undo.py` (picks the change) and
     `panes/canvas/undo.py` (applies it). The UI's `panes/` keeps its
     names. Done when the hall's folders are named for its parts (the
@@ -149,7 +131,7 @@ waits until it is chosen.
     - From: 90 (ii. c.)
 
     `storage/paths.py` `now_utc()` is the clock for the hall
-    (`panes/chat/reply.py`, `panes/create/account_log.py`), while
+    (`panes/chat/reply.py`, `accounts/account_log.py`), while
     `current_state/` calls `datetime.now()` itself, and
     `seed/build.py` `_use_clock()` swaps `now_utc` in every module that
     imported it. Done when one clock, held by the hall or given to it,
@@ -405,6 +387,23 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 86 — 2026-12-14 — API reaches Storage only through the hall.
+  Accounts are a part of the hall, `project/accounts/` with its
+  readme: a new `accounts.py` (make, list, read, rename, archive,
+  restore, and `delete_account()`, which refuses while the account
+  holds projects and erases its log), and `account_log.py`,
+  `project_account.py` and its test moved there from `panes/create/`.
+  `api/app.py` § 7 calls it; `answers_to_browser.py` reads
+  `record["project_id"]`. `api/demo/check.py` keeps calling
+  `storage/sandboxes.py`, as the setting ([[05-decisions]] #98).
+  Beyond the plan: the seed also reads through the hall
+  (`get_latest_for_project()` and the rest of `resolver.py`), so it
+  calls Storage only for its folder and clock; `resolver.py` had the
+  functions already. [[03-architecture]] § 1 and § 3,
+  [[04-current-state]], and 91's and 93's text follow. Checked with
+  `workflow.tools.project_check` (no problems), 185 tests passed; the
+  review found a stale "Judgment" line in `project_account.py`
+  (removed), and the whole-project look nothing new.
 - 88 — 2026-12-14 — The replay check out of the hall. The check
   (`mismatch()`, `main()`) moved from `project/changes/replay.py` to
   the tool `backend/seed/replay_check.py` and reads through Storage;

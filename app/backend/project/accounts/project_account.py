@@ -1,12 +1,10 @@
 """
 Which account holds a project: send one to another account, and tell
 whether an account still holds any.
-
-Identity writes, not reasoning. Judgment does not own this.
 """
 
+from backend.project.accounts.account_log import record_transfer
 from backend.project.node import nodes_of
-from backend.project.panes.create.account_log import record_transfer
 from backend.project.panes.create.resolver import (
     get_latest_for_all_projects,
     get_latest_for_project,

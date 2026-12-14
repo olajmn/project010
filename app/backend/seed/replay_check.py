@@ -1,7 +1,7 @@
 """
 A tool that checks a data folder: each project's log, replayed
 (project/changes/replay.py), gives exactly the tree in its current.json
-(workflow/docs/05-decisions.md #83). Reads through Storage.
+(workflow/docs/05-decisions.md #83). Reads through the hall.
 
 Run from app/ to check every project under a data folder:
     python -m backend.seed.replay_check data
@@ -12,23 +12,22 @@ from pathlib import Path
 
 from backend.project.changes.replay import replay
 from backend.project.node import nodes_of
-from backend.storage import sandboxes
-from backend.storage.project_persistence import (
-    load_all_currents,
-    load_current,
-    load_project_events,
-    record_project_id,
+from backend.project.panes.create.resolver import (
+    get_history_for_project,
+    get_latest_for_all_projects,
+    get_latest_for_project,
 )
+from backend.storage import sandboxes
 
 
 def mismatch(project_id: str) -> str | None:
     """Why replaying this project's log does not give its current.json,
     or None when it does. Reads the folder storage points at."""
-    current = load_current(project_id)
+    current = get_latest_for_project(project_id)
     if current is None:
         return "no current.json"
     try:
-        rebuilt = replay(load_project_events(project_id))
+        rebuilt = replay(get_history_for_project(project_id))
     except ValueError as err:
         return str(err)
     saved = nodes_of(current)
@@ -41,8 +40,8 @@ def main(data_root: Path) -> int:
     problems = 0
     sandboxes.use_folder(data_root.resolve())
     try:
-        for current in load_all_currents():
-            project_id = record_project_id(current) or "(no project_id)"
+        for current in get_latest_for_all_projects():
+            project_id = current.get("project_id") or "(no project_id)"
             why = mismatch(project_id)
             if why:
                 problems += 1

@@ -66,7 +66,7 @@ The parts in the principle's words (§ 1 Form), the layers and their rules are i
 | Feature | Backend | UI |
 |---|---|---|
 | Create, rename, archive, restore projects | `project/panes/create/` (`lifecycle.py`, `rename.py`) | `ui/src/panes/create/` |
-| Accounts and which one holds a project (always one; archiving an account keeps its projects with it; Send… on a project row moves it to another) | `storage/accounts_persistence.py`, `panes/create/project_account.py` | `panes/create/accounts/`, `settings/directory/`, `settings/sendTo.ts` |
+| Accounts and which one holds a project (always one; archiving an account keeps its projects with it; Send… on a project row moves it to another) | `project/accounts/` (`accounts.py`, `project_account.py`; see its `README.md`) | `panes/create/accounts/`, `settings/directory/`, `settings/sendTo.ts` |
 | What a node is; ids; sibling names | `project/node/` (see its `README.md`) | — |
 | Add, remove, move, rename, paste, folder | `panes/canvas/edit_map.py`, `text_to_tree.py`, `add_folder/` | `panes/canvas/` |
 | Undo and redo of map edits (arrows in the map's top bar, Ctrl+Z / Ctrl+Shift+Z) | `panes/canvas/undo.py`, `project/changes/undo.py` | `panes/canvas/undo.ts` |
@@ -76,8 +76,8 @@ The parts in the principle's words (§ 1 Form), the layers and their rules are i
 | Slash commands | `panes/chat/commands/` | `panes/chat/commands/` |
 | The chat thread and its About frames (node by id, or day); rename notes | `panes/chat/screen/chat_thread.py` | `panes/chat/showOnlyThis.ts`, `currentState/` |
 | Current state panel | `project/current_state/` | `panes/chat/currentState/` |
-| A project's or account's details page and its log (a project's saved changes; an account's own log, empty until something happens after 2026-10-25) | `project/timeline.py`, `panes/create/account_log.py` | `settings/details/` |
-| Archive (restore / delete; an archived account's projects listed under it, to send or delete; an account that holds projects is not deleted) | `panes/create/lifecycle.py`, `panes/create/project_account.py`, `storage/accounts_persistence.py` | `settings/archive/` |
+| A project's or account's details page and its log (a project's saved changes; an account's own log, empty until something happens after 2026-10-25) | `project/timeline.py`, `project/accounts/account_log.py` | `settings/details/` |
+| Archive (restore / delete; an archived account's projects listed under it, to send or delete; an account that holds projects is not deleted) | `panes/create/lifecycle.py`, `project/accounts/` | `settings/archive/` |
 | Column widths: the sidebar keeps pixels, the chat a share of the window and lies over the map past the map's floor ([[ui]] § 1) | — | `shell/columnWidths.ts`, `shell/chatCurtain.ts`, `shell/collapseToRail.ts` |
 | Every HTTP route | `api/app.py` (FastAPI) | `api.ts` |
 | Demo mode: login, sessions, limits | `api/demo/` | `demo/`, `ui/login.html` |
