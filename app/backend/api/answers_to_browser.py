@@ -1,6 +1,6 @@
 """
 Shapes the data sent back to the browser: a project with its map tree
-and chat, the project list, a simulated user. Only reads and reshapes;
+and chat, the project list, an account. Only reads and reshapes;
 no product rules.
 """
 

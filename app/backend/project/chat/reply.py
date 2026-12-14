@@ -1,5 +1,5 @@
 """
-You send a message, you get a reply back.
+One chat turn: a slash command or a model reply, saved with the message.
 
 Cases:
 - A slash-command (`/add`, `/select`, …): chat/commands/ runs it; same save

@@ -1,11 +1,10 @@
 """
-A project's lifecycle: mint one, abandon one, restore or erase.
+A project made, archived, restored and deleted; each is also a line in
+its account's log.
 
-Identity and current state stay in resolver.py - this module only
-writes. Mint is create_project() — a name and an empty tree, no
-engine. Renaming the label is rename.py. Cancelling never does.
-The account is given at birth; changing it later is
-set_project_user() in project/accounts/project_account.py.
+create_project() makes a name and an empty tree. Renaming is
+rename.py. The account is given when the project is made; changing it
+later is set_project_user() in project/accounts/project_account.py.
 """
 
 # Contents

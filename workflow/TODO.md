@@ -69,8 +69,14 @@ One item at a time.
           `timeline.py`). "About frame" is kept, since the thread still
           draws one (`showOnlyThis.ts`); "About-focus" now says it.
           Comments only; pytest, Ruff, mypy and `project_check` pass.
-       g. Backend first lines and Contents blocks: B4, B5, B15, B17's
-          first lines, B19, B23, B30, B33, B34.
+       g. Done: backend first lines and Contents blocks say what each
+          file holds (B4, B5, B15, B17's first lines, B19, B23, B30,
+          B33, B34). `PROJECTS_DIR` is in `project_persistence.py`'s
+          section 2; `resolver.py`, small, has no section comments;
+          `build_current_state.py`'s private helpers are in its section
+          3, Helpers, and `_TALLY_WORDS` in Settings; the `__init__.py`
+          files no longer list their files. No behaviour changed;
+          pytest, Ruff, mypy and `project_check` pass.
        h. Storage done twice: B3, B6, B7, B15's aliases, B16.
           `backend/storage/`, `backend/project/record/resolver.py`,
           `backend/project/record/timeline.py`, `backend/api/conftest.py`

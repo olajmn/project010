@@ -5,9 +5,6 @@ under any node as new nodes with fresh ids.
 Like project/node/, it belongs to no screen: the map's ⋯ menu is only one way in.
 What is copied (structure, never ids): structure_of() in project/node/,
 described in project/node/README.md. Decision: workflow/docs/05-decisions.md #54.
-
-Files:
-  saved_trees.py — save from a node, list, insert, delete
 """
 
 from backend.project.saved_trees.saved_trees import (

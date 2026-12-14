@@ -1,17 +1,17 @@
 """
-Project persistence: current.json (SoT for map/chat) + events.jsonl
-(slim change tape for Current state/Logs) under data/projects/{id}/.
+Saves and reads each project under data/projects/{id}/: current.json,
+the project now, and events.jsonl, its log.
 
-Identity grouping for display lives in project/record/resolver.py. A new
-project's id comes from backend/identity/ and is also its folder name.
-Accounts live in accounts_persistence.py and are only referenced via
-optional account_id.
+A new project's id comes from backend/identity/ and is also its folder
+name. Accounts live in accounts_persistence.py and are only referenced
+via optional account_id.
 """
 
 # Contents
 #  1. Identity
-#      - PROJECTS_DIR / record_project_id()
-#  2. Project records (current.json + events.jsonl)
+#      - record_project_id()
+#  2. Project records (data/projects/{id}/current.json + events.jsonl)
+#      - PROJECTS_DIR
 #      - project_dir() / current_path() / events_path()
 #      - _slim_event()
 #      - load_current() / load_project_events() / save_project()
@@ -26,9 +26,6 @@ from backend.storage import sandboxes
 from backend.storage.clock import now_utc
 from backend.storage.jsonl import append_jsonl, read_jsonl
 from backend.storage.paths import DATA_DIR, DEFAULT_USER_ID
-
-PROJECTS_DIR = DATA_DIR / "projects"
-
 
 # ============================================================
 # 1. Identity
@@ -45,9 +42,10 @@ def record_project_id(record: dict) -> str | None:
 # 2. Project records (data/projects/{id}/current.json + events.jsonl)
 # ============================================================
 #
-# Current is the source of truth for map/chat. Events are a slim change
-# tape for Current state/Logs. Each save updates current and appends one event
-# (no full map on the tape).
+# Each save rewrites current.json and appends one line to events.jsonl;
+# the line holds what changed, never the whole map.
+
+PROJECTS_DIR = DATA_DIR / "projects"
 
 
 def _projects_dir() -> Path:

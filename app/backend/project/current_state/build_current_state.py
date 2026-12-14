@@ -1,8 +1,8 @@
 """
-A project's current state: where it stands now (summary) and a day-by-day
-change pulse (history). Summary facts come from the current SoT;
-the pulse counts non-chat events per calendar day — no model, nothing
-saved — so it can never disagree with the tape.
+A project's current state: a summary of where it stands now, and the
+number of changes on each day (the pulse), chat left out. The summary
+reads the project's current record, the pulse its log; no model and
+nothing saved, so it always matches the log.
 
 Shown in the UI as the **Current state** panel (`build_current_state()`) and
 given to the chat's model (`current_state_text()`, `changes_text()`,
@@ -12,14 +12,17 @@ given to the chat's model (`current_state_text()`, `changes_text()`,
 # Contents
 #  1. Settings
 #      - HISTORY_DAYS / DAY_CHANGES
-#      - _CHAT_EVENTS / _NOT_CHANGES
+#      - _CHAT_EVENTS / _NOT_CHANGES / _TALLY_WORDS
 #  2. The current state
 #      - build_current_state()
 #      - current_state_text()
 #      - changes_text()
 #      - changes_on_day_text() / day_name()
-#  3. Summary facts / day pulse
-#      - _summary() / _change_pulse() / _map_depth()
+#  3. Helpers
+#      - _work_events() / _without_chat()
+#      - _tally() / _change_lines()
+#      - _change_pulse() / _summary() / _map_depth()
+#      - _event_when() / _day() / _date()
 
 from collections import Counter
 from datetime import date, datetime, timedelta
@@ -48,6 +51,25 @@ _CHAT_EVENTS = frozenset({"chat", "chat_added_nodes"})
 # creating a project is its starting point, not an edit to the map.
 _NOT_CHANGES = frozenset({"created"})
 
+# How each saved event is counted in a day's tally.
+_TALLY_WORDS = {
+    "created": "created",
+    "node_added": "added",
+    "node_removed": "removed",
+    "node_moved": "moved",
+    "node_renamed": "renamed",
+    "pasted": "imported",
+    "tree_inserted": "imported",
+    "folder_added": "imported",
+    "undone": "undone",
+    "redone": "redone",
+    "suggested": "suggested",
+    "renamed": "renamed",
+    "archived": "archived",
+    "restored": "restored",
+    "owner_changed": "sent",
+}
+
 
 # ============================================================
 # 2. The current state
@@ -62,7 +84,7 @@ def build_current_state(
     """{summary: [{label, text}], history: [{day, date, text,
     changes}], earlier: int} for one project's events, oldest
     first on disk. `history` here is one row per calendar day (change
-    count; chat excluded). `current` is the SoT record; when omitted,
+    count; chat excluded). `current` is the current record; when omitted,
     the last history line is used. `now` is only for tests."""
     if not history:
         return {"summary": [], "history": [], "earlier": 0}
@@ -140,6 +162,11 @@ def day_name(day: str, now: datetime | None = None) -> str:
     return _date(datetime(parsed.year, parsed.month, parsed.day), now)
 
 
+# ============================================================
+# 3. Helpers
+# ============================================================
+
+
 def _work_events(history: list[dict]) -> list[dict]:
     """Saved lines as timeline events, oldest first, chat left out. A
     map edit with a change record reads as that record, by names and
@@ -156,26 +183,6 @@ def _work_events(history: list[dict]) -> list[dict]:
 
 def _without_chat(events: list[dict]) -> list[dict]:
     return [e for e in events if e.get("event") not in _CHAT_EVENTS]
-
-
-# How each saved event is counted in a day's tally.
-_TALLY_WORDS = {
-    "created": "created",
-    "node_added": "added",
-    "node_removed": "removed",
-    "node_moved": "moved",
-    "node_renamed": "renamed",
-    "pasted": "imported",
-    "tree_inserted": "imported",
-    "folder_added": "imported",
-    "undone": "undone",
-    "redone": "redone",
-    "suggested": "suggested",
-    "renamed": "renamed",
-    "archived": "archived",
-    "restored": "restored",
-    "owner_changed": "sent",
-}
 
 
 def _tally(events: list[dict]) -> str:
@@ -198,11 +205,6 @@ def _change_lines(events: list[dict], now: datetime) -> list[str]:
         stamp = f"{_day(when, now)} {when:%H:%M}" if when else _day(None, now)
         lines.append(f"  {stamp} — {event.get('text') or event.get('kind')}")
     return lines
-
-
-# ============================================================
-# 3. Summary facts / day pulse
-# ============================================================
 
 
 def _change_pulse(

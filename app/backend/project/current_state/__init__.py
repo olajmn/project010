@@ -1,7 +1,1 @@
-"""Current-state panel text for a project: summary + day-change pulse.
-
-Computed from current SoT + events tape — the same facts shown above
-the chat (UI: "Current state") and given to the chat's model.
-
-build_current_state.py — summary rows + Changes pulse; also plain text for the model
-"""
+"""Current state — a project's summary and changes per day, for the page and the chat's model."""
