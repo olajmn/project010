@@ -1,5 +1,5 @@
 /* Chat show / hide button — src/panes/chat/chatToggle.ts.
- * The collapse itself (width 0, the edge line) is css/shell/columnRail.css. */
+ * The collapse itself (width 0, the edge line) is css/shell/chatColumn.css. */
 
 /* On its own layer over the columns, pinned to the block's top-right
  * corner and centred in the top strip, so it never moves. Filled bubble

@@ -1,22 +1,22 @@
-// Column resize that snaps a column shut when dragged past its minimum
-// (the chat collapses to 0 and is reopened from its show / hide button).
+// The chat's column: its width, and its closing to 0 when dragged past its
+// minimum (it is reopened by dragging back or from its show / hide button).
 // Hard min while open; edge-trigger collapse/expand so one drag can go both ways.
 
 // Contents
 //  1. Types
-//      - CollapseRailOpts
-//      - CollapseRailApi
+//      - ChatColumnOpts
+//      - ChatColumnApi
 //  2. Public API
-//      - installCollapseRail()
+//      - installChatColumn()
 
 import { installPointerDrag } from "./pointerDrag.js";
 
 // 1. Types
 
-export type CollapseRailOpts = {
+export type ChatColumnOpts = {
   container: HTMLElement;
   handle: HTMLElement;
-  /** Pane that gets the collapsed class (chat panel, sidebar, …). */
+  /** The chat, which gets the collapsed class. */
   panel: HTMLElement;
   /** Stores the open width as a share of `shareOf`'s width (0–1), so the
    *  column narrows with the window. */
@@ -28,11 +28,10 @@ export type CollapseRailOpts = {
   /** Writes a width to the page. The open width is capped at the
    *  container's width. */
   applyWidth: (px: number) => void;
-  /** Width when collapsed (0 for the chat). */
-  railWidth: number;
   /** Falling across this while open → collapse (~ half of min). */
   snapThreshold: number;
-  /** Rising across this while collapsed → open (nearer rail than snap). */
+  /** Rising across this while collapsed → open (below the snap
+   *  threshold, so a short pull opens it). */
   expandThreshold: number;
   containerCollapsedClass: string;
   panelCollapsedClass: string;
@@ -41,7 +40,7 @@ export type CollapseRailOpts = {
   widthFromPointer: (clientX: number, rect: DOMRect) => number;
 };
 
-export type CollapseRailApi = {
+export type ChatColumnApi = {
   collapse: () => void;
   expand: () => void;
   /** Re-apply the stored share within today's limits (after the map
@@ -51,7 +50,7 @@ export type CollapseRailApi = {
 
 // 2. Public API
 
-export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
+export function installChatColumn(opts: ChatColumnOpts): ChatColumnApi {
   let collapsed = localStorage.getItem(opts.collapsedStorageKey) === "1";
   /** Open width as a share of `shareOf`; null until the first drag. */
   let openShare = readStoredShare(opts);
@@ -71,7 +70,7 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
     );
 
   const refit = (): void => {
-    opts.applyWidth(collapsed ? opts.railWidth : openPx());
+    opts.applyWidth(collapsed ? 0 : openPx());
   };
 
   const pointerWidth = (event: PointerEvent): number =>
@@ -99,7 +98,7 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
     if (final == null) return;
 
     if (collapsed) {
-      opts.applyWidth(opts.railWidth);
+      opts.applyWidth(0);
       return;
     }
     expand(final);
@@ -108,7 +107,7 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
   const collapse = (): void => {
     collapsed = true;
     localStorage.setItem(opts.collapsedStorageKey, "1");
-    opts.applyWidth(opts.railWidth);
+    opts.applyWidth(0);
     syncDom();
   };
 
@@ -137,7 +136,7 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
         expand(raw);
         return;
       }
-      opts.applyWidth(opts.railWidth);
+      opts.applyWidth(0);
       return;
     }
 
@@ -163,7 +162,7 @@ export function installCollapseRail(opts: CollapseRailOpts): CollapseRailApi {
   return { collapse, expand, refit };
 }
 
-function readStoredShare(opts: CollapseRailOpts): number | null {
+function readStoredShare(opts: ChatColumnOpts): number | null {
   const stored = Number(localStorage.getItem(opts.widthStorageKey));
   return Number.isFinite(stored) && stored > 0 && stored < 1 ? stored : null;
 }

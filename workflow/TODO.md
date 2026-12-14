@@ -168,25 +168,16 @@ One item at a time.
           turn about Beds has its id, as every turn in `data/` and
           `demo_seed/` has. Pytest, type check, build and
           `project_check` pass.
-       p. `shell/collapseToRail.ts` written as what it is, the chat's
-          column (U12). Plan agreed, not started:
-          1. `shell/collapseToRail.ts` becomes `shell/chatColumn.ts`
-             (`installChatColumn()`, `ChatColumnOpts`,
-             `ChatColumnApi`); `railWidth` goes, the closed width
-             being 0; the comments name the chat, not "chat panel,
-             sidebar, …" or a rail. Its numbers still come from `CHAT`
-             in `columnWidths.ts`.
-          2. `css/shell/columnRail.css` becomes `css/shell/chatColumn.css`,
-             mirroring `src/`; `css/style.css`'s import and the
-             comments in it and `css/panes/chat/chatToggle.css`.
-          3. `shell/columnWidths.ts`: the import, `CHAT.railWidthPx`
-             gone, "nearer rail than snap" reworded. `index.ts`:
-             `chatRailApi` becomes `chatColumn`.
-          4. The old name in `shell/README.md`, `app/ui/README.md`,
-             `docs/04-current-state.md` § 2 and Queue 105; the
-             findings and Done keep it.
-          5. Grep for the old names, type check, build,
-             `project_check`, the review. Nothing on the page changes.
+       p. Done: `shell/collapseToRail.ts` written as what it is, the
+          chat's column (U12). It is `shell/chatColumn.ts`
+          (`installChatColumn()`, `ChatColumnOpts`, `ChatColumnApi`),
+          and its look `css/shell/chatColumn.css`; `railWidth` and
+          `CHAT.railWidthPx` are gone, the closed width being 0, and
+          the comments name the chat. `index.ts` calls it `chatColumn`.
+          The new name is in `shell/README.md`, `app/ui/README.md`,
+          `docs/04-current-state.md` § 2 and Queue 105; the findings
+          and Done keep the old one. Nothing on the page changes. Type
+          check, build and `project_check` pass.
     iii. Checks and the review (`REVIEW.md`), with the whole-project
        look.
 
@@ -620,7 +611,7 @@ waits until it is chosen.
     `ui/src/user/` is the UI's way in to the browser's storage
     (`app/ui/README.md`), but five places outside it use the storage
     directly, for what the screen remembers: `shell/columnWidths.ts`,
-    `shell/collapseToRail.ts`, `panes/chat/currentState/`,
+    `shell/chatColumn.ts`, `panes/chat/currentState/`,
     `panes/canvas/zoomAndPan/frameControls.ts` and `demo/login.ts`.
     Done when only `user/` uses the browser's storage.
 

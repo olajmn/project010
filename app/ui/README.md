@@ -31,7 +31,7 @@ What it needs: the API (`app/backend/api/`), reached only through `src/api/`. Wh
 `app/ui/` lies beyond the API portico (`workflow/docs/03-architecture.md` § 1): not a part of the backend, but what the API's way in faces. Seen from itself:
 
 - **The hall** is `src/panes/`, wired by `index.ts`: one project shown as its map and its chat, for the user to read and change. Settings and the demo's login serve it: they choose which accounts and projects there are, and who may see them.
-- **The porticos** are two, each facing one thing outside: `src/api/` faces the server, and `src/user/` the browser's storage. The browser's storage is still also reached directly, for what the screen remembers (column widths, open panels, the map's view): from `shell/columnWidths.ts`, `shell/collapseToRail.ts`, `panes/chat/currentState/`, `panes/canvas/zoomAndPan/frameControls.ts` and `demo/login.ts`.
+- **The porticos** are two, each facing one thing outside: `src/api/` faces the server, and `src/user/` the browser's storage. The browser's storage is still also reached directly, for what the screen remembers (column widths, open panels, the map's view): from `shell/columnWidths.ts`, `shell/chatColumn.ts`, `panes/chat/currentState/`, `panes/canvas/zoomAndPan/frameControls.ts` and `demo/login.ts`.
 - **The front:** none. The hall names no setting; the demo's parts are in `src/demo/`.
 
 - **Word:** a nine

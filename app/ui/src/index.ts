@@ -127,7 +127,7 @@ function renderAll(): void {
   accountsPanel.refresh();
   mapPane.render();
   // The map's top bar sets the columns' limits; re-apply them once drawn.
-  chatRailApi.refit();
+  chatColumn.refit();
   sidebarApi.refit();
 }
 
@@ -162,10 +162,10 @@ installInputGrow(chatInput);
 installEnterToSend(chatInput, chatForm);
 
 const sidebarApi = installSidebarResize(appShell, sidebarResize, projectChat);
-const chatRailApi = installChatResize(workspace, chatResize, projectChat);
+const chatColumn = installChatResize(workspace, chatResize, projectChat);
 installChatToggle(workspace, () => {
-  if (workspace.classList.contains("is-chat-collapsed")) chatRailApi.expand();
-  else chatRailApi.collapse();
+  if (workspace.classList.contains("is-chat-collapsed")) chatColumn.expand();
+  else chatColumn.collapse();
 });
 
 /** After the account switcher picks another account. */

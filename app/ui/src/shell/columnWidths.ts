@@ -10,10 +10,7 @@
 //      - installChatResize()
 
 import { applyChatCurtain } from "./chatCurtain.js";
-import {
-  installCollapseRail,
-  type CollapseRailApi,
-} from "./collapseToRail.js";
+import { installChatColumn, type ChatColumnApi } from "./chatColumn.js";
 import { installPointerDrag } from "./pointerDrag.js";
 
 // 1. Three-column rules (edit here)
@@ -75,10 +72,8 @@ const CHAT = {
   cssVar: "--chat-width",
   /** Hard min while open; first open uses it. Snap = half of this. */
   minPx: 320,
-  /** Collapsed width: 0 — only a double line at the edge is left
-   *  (css/shell/columnRail.css). */
-  railWidthPx: 0,
-  /** Rising across this while collapsed → open (nearer rail than snap). */
+  /** Rising across this while collapsed → open (below the snap
+   *  threshold, so a short pull opens it). */
   expandThresholdPx: 100,
   bodyClass: "is-resizing-chat",
   containerCollapsedClass: "is-chat-collapsed",
@@ -196,8 +191,8 @@ export function installChatResize(
   workspace: HTMLElement,
   handle: HTMLElement,
   panel: HTMLElement,
-): CollapseRailApi {
-  return installCollapseRail({
+): ChatColumnApi {
+  return installChatColumn({
     container: workspace,
     handle,
     panel,
@@ -207,7 +202,6 @@ export function installChatResize(
     minWidth: CHAT.minPx,
     applyWidth: (px) =>
       applyChatCurtain(workspace, CHAT.cssVar, px, mapFloorPx()),
-    railWidth: CHAT.railWidthPx,
     snapThreshold: Math.round(CHAT.minPx / 2),
     expandThreshold: CHAT.expandThresholdPx,
     containerCollapsedClass: CHAT.containerCollapsedClass,

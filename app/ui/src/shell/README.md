@@ -5,7 +5,7 @@ The frame around the workspace's three columns, not what is in them.
 ## What belongs here
 
 - `columnWidths.ts`: the columns' widths and their resize handles.
-- `collapseToRail.ts`: a column that snaps shut when dragged past its minimum.
+- `chatColumn.ts`: the chat's column, which closes when dragged past its minimum.
 - `pointerDrag.ts`: a drag on a handle, for the columns and the Current state panel.
 - `chatCurtain.ts`: the chat lying over the map when the window is too narrow.
 - `tip.ts`: the hover label for buttons that show only a symbol.
