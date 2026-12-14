@@ -11,13 +11,48 @@ at the end.
 
 One item at a time.
 
+93. **One clock**
+    - Kind: Step
+    - Status: agreed
+    - From: 90 (ii. c.)
+
+    `storage/paths.py` `now_utc()` is the clock for Storage and the hall
+    (`chat/reply.py`, `accounts/account_log.py`), while
+    `current_state/` calls `datetime.now()` itself, and
+    `seed/build.py` `_use_clock()` swaps `now_utc` in every module that
+    imported it. Done when one clock serves all of them and the seed
+    sets it in one place.
+
+    The clock is a setting, as the folder is, so it sits in Storage
+    beside it ([[05-decisions]] #101): Storage stamps its own times and
+    cannot import the hall, while the hall already imports Storage.
+    76 is not fixed here; its fix then touches one place.
+
+    i. `storage/clock.py`: `now()`, `now_utc()` (moved from
+       `paths.py`) and `use()`, a ContextVar as in
+       `sandboxes.use_folder()`.
+    ii. The callers read it: `project_persistence.py`,
+       `accounts_persistence.py`, `saved_trees_persistence.py`,
+       `chat/reply.py`, `accounts/account_log.py` call
+       `clock.now_utc()`; `build_current_state.py` calls `clock.now()`,
+       its `now=` kept for tests.
+    iii. `seed/build.py`: `_use_clock()` out, one `clock.use()`;
+       `Clock` gets `now()`; `seed/test_build.py` follows.
+    iv. Text: `paths.py`, `accounts_persistence.py`,
+       `record/resolver.py`, `seed/README.md`, [[03-architecture]] § 1
+       (93 out of the list), [[04-current-state]], [[05-decisions]]
+       #101.
+    v. Checks: `workflow.tools.project_check`, the full pytest run,
+       `docs_lint.py`.
+    vi. Review (`REVIEW.md`).
+
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 93 — One clock
+- 93 — One clock (active)
 - 96 — Shared UI pieces out of the panes
 - 99 — The routes split by the hall's parts
 - 95 — The folder dialog in the server process
@@ -77,18 +112,6 @@ waits until it is chosen.
     Parallel paths P7 follows the move.
 
 ### Backend and code
-
-93. **One clock**
-    - Kind: Step
-    - Status: raised
-    - From: 90 (ii. c.)
-
-    `storage/paths.py` `now_utc()` is the clock for the hall
-    (`chat/reply.py`, `accounts/account_log.py`), while
-    `current_state/` calls `datetime.now()` itself, and
-    `seed/build.py` `_use_clock()` swaps `now_utc` in every module that
-    imported it. Done when one clock, held by the hall or given to it,
-    serves all of them and the seed sets it in one place. Touches 76.
 
 95. **The folder dialog in the server process**
     - Kind: Question
