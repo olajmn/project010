@@ -11,7 +11,7 @@ One file for each kind of record:
 - `account_log_persistence.py`: an account's own log, `data/accounts/{account_id}/events.jsonl`.
 - `saved_trees_persistence.py`: saved trees, `data/saved_trees.json`.
 
-What they share: `paths.py`, the data folder's roots, and `jsonl.py`, the log files, one JSON object per line, appended and never rewritten.
+What they share: `paths.py`, the data folder's roots; `json_file.py`, whole JSON files, rewritten through a temporary file; and `jsonl.py`, the log files, one JSON object per line, appended and never rewritten.
 
 The setting the hall runs in: `sandboxes.py`, which folder is used (`data/`, a demo visitor's sandbox, or a folder a tool chose), and `clock.py`, the time every save is stamped with (`workflow/docs/05-decisions.md` #98, #101).
 

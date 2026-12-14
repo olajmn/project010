@@ -12,7 +12,7 @@ from datetime import datetime
 from backend.storage.project_persistence import (
     load_all_currents,
     load_current,
-    load_project_history,
+    load_project_events,
 )
 
 
@@ -28,7 +28,7 @@ def get_history_for_project(project_id: str) -> list[dict]:
     Return every line of one project's log, oldest first
     (data/projects/{id}/events.jsonl).
     """
-    return load_project_history(project_id)
+    return load_project_events(project_id)
 
 
 def get_latest_for_project(project_id: str) -> dict | None:

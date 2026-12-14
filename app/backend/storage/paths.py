@@ -21,9 +21,3 @@ def data_dir() -> Path:
     """data/, or the visitor's sandbox while a public-demo request runs
     (sandboxes.py)."""
     return sandboxes.current() or DATA_DIR
-
-
-def ensure_data_dir() -> None:
-    """Create data/ (or the sandbox) if it doesn't exist yet. Safe to
-    call repeatedly."""
-    data_dir().mkdir(exist_ok=True)

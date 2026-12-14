@@ -5,7 +5,7 @@ create_project()'s default `New project N` naming, since it only reads
 what storage holds.
 
 Every test runs against its own temporary directory, never the real
-data/: the `data_dir` fixture points the path constants there.
+data/: the `data_dir` fixture points `paths.DATA_DIR` there.
 """
 
 import uuid
@@ -20,9 +20,6 @@ from backend.storage import project_persistence as pp
 @pytest.fixture(autouse=True)
 def data_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(storage_paths, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(pp, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(pp, "PROJECTS_DIR", tmp_path / "projects")
-    monkeypatch.setattr(ap, "ACCOUNTS_FILE", tmp_path / "accounts.json")
     return tmp_path
 
 
@@ -81,7 +78,7 @@ def test_projects_of_one_account() -> None:
     assert "vision_id" not in abs_project
     assert pp.current_path(abs_project["project_id"]).exists()
     assert pp.current_path(cardio_project["project_id"]).exists()
-    assert len(pp.load_project_history(abs_project["project_id"])) == 1
+    assert len(pp.load_project_events(abs_project["project_id"])) == 1
 
 
 def test_saving_again_appends_one_event() -> None:
@@ -160,14 +157,15 @@ def test_empty_create_name_becomes_next_new_project() -> None:
     assert create_project("", c)["name"] == "New project 1"  # archived don't count
 
 
-def test_a_project_is_never_made_without_an_account() -> None:
+def test_a_project_is_never_made_without_an_account(data_dir) -> None:
     from backend.project.record.lifecycle import create_project
 
     archived = ap.save_account("Old")["id"]
     ap.archive_account(archived)
     for account_id in ("", "account_none", archived):
         assert create_project("X", account_id) is None, account_id
-    assert not pp.PROJECTS_DIR.exists() or not any(pp.PROJECTS_DIR.iterdir())
+    projects = data_dir / "projects"
+    assert not projects.exists() or not any(projects.iterdir())
 
 
 def test_a_change_record_goes_to_the_log_not_the_current_state() -> None:

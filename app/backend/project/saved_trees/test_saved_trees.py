@@ -3,7 +3,7 @@
 import pytest
 
 import backend.project.tree.edit_map as edit_map
-import backend.storage.saved_trees_persistence as store
+import backend.storage.paths as storage_paths
 from backend.project.saved_trees import (
     insert_saved_tree,
     remove_saved_tree,
@@ -45,7 +45,7 @@ SOURCE = _project("project_1", "account_7", [RECIPE])
 def library(tmp_path, monkeypatch):
     """An empty saved-tree file per test; project saves return the record
     instead of writing it."""
-    monkeypatch.setattr(store, "SAVED_TREES_FILE", tmp_path / "saved_trees.json")
+    monkeypatch.setattr(storage_paths, "DATA_DIR", tmp_path)
     monkeypatch.setattr(
         edit_map,
         "save_project",

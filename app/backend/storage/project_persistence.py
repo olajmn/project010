@@ -11,21 +11,19 @@ via optional account_id.
 #  1. Identity
 #      - record_project_id()
 #  2. Project records (data/projects/{id}/current.json + events.jsonl)
-#      - PROJECTS_DIR
 #      - project_dir() / current_path() / events_path()
 #      - _slim_event()
 #      - load_current() / load_project_events() / save_project()
 #      - load_all_currents() / delete_project()
 
-import json
 import shutil
 from pathlib import Path
 
 from backend.identity import new_project_id
-from backend.storage import sandboxes
 from backend.storage.clock import now_utc
+from backend.storage.json_file import read_json, write_json
 from backend.storage.jsonl import append_jsonl, read_jsonl
-from backend.storage.paths import DATA_DIR, DEFAULT_USER_ID
+from backend.storage.paths import DEFAULT_USER_ID, data_dir
 
 # ============================================================
 # 1. Identity
@@ -45,13 +43,11 @@ def record_project_id(record: dict) -> str | None:
 # Each save rewrites current.json and appends one line to events.jsonl;
 # the line holds what changed, never the whole map.
 
-PROJECTS_DIR = DATA_DIR / "projects"
-
 
 def _projects_dir() -> Path:
-    """PROJECTS_DIR, or projects/ in the visitor's demo sandbox."""
-    sandbox = sandboxes.current()
-    return sandbox / "projects" if sandbox else PROJECTS_DIR
+    """projects/ under data/, or under the visitor's demo sandbox
+    (paths.data_dir())."""
+    return data_dir() / "projects"
 
 
 def project_dir(project_id: str) -> Path:
@@ -96,23 +92,6 @@ def _slim_event(record: dict) -> dict:
     return event
 
 
-def _write_json(path: Path, data: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    tmp.replace(path)
-
-
-def _read_json(path: Path) -> dict:
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    if not isinstance(data, dict):
-        raise RuntimeError(f"{path} is not a JSON object.")
-    return data
-
-
 def _iter_current_paths() -> list[tuple[str, Path]]:
     """(project_id, current.json path) for every on-disk project folder."""
     projects_dir = _projects_dir()
@@ -136,17 +115,15 @@ def load_current(project_id: str) -> dict | None:
     path = current_path(project_id)
     if not path.exists():
         return None
-    return _read_json(path)
+    data = read_json(path)
+    if not isinstance(data, dict):
+        raise RuntimeError(f"{path} is not a JSON object.")
+    return data
 
 
 def load_project_events(project_id: str) -> list[dict]:
     """Slim change tape for one project, oldest first."""
     return read_jsonl(events_path(project_id))
-
-
-def load_project_history(project_id: str) -> list[dict]:
-    """Compatibility alias: the events tape (Current state/chat/timeline)."""
-    return load_project_events(project_id)
 
 
 def save_project(
@@ -217,7 +194,7 @@ def save_project(
     if reply is not None:
         record["reply"] = reply
 
-    _write_json(current_path(pid), record)
+    write_json(current_path(pid), record)
     line = _slim_event(record)
     if change is not None:
         line["change"] = change

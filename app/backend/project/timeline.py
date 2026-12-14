@@ -20,11 +20,9 @@ Details page in Settings shows. See workflow/docs/04-current-state.md § 2.
 
 from backend.project.record.resolver import (
     get_history_for_project,
+    get_latest_for_project,
 )
-from backend.storage.project_persistence import (
-    load_current,
-    record_project_id,
-)
+from backend.storage.project_persistence import record_project_id
 
 # ============================================================
 # 1. What happened
@@ -69,7 +67,7 @@ def event_name(record: dict) -> str:
 def project_timeline(project_id: str) -> list[dict]:
     """One project's events, oldest first — its whole history."""
     history = get_history_for_project(project_id)
-    current = load_current(project_id)
+    current = get_latest_for_project(project_id)
     name = (current or {}).get("name", "") or (
         history[-1].get("name", "") if history else ""
     )

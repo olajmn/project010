@@ -18,11 +18,8 @@ from backend.api.app import app
 from backend.api.demo import check, settings
 from backend.api.demo.limits import RateLimit
 from backend.api.demo.sessions import Sessions
-from backend.storage import accounts_persistence as ap
 from backend.storage import paths as storage_paths
-from backend.storage import project_persistence as pp
 from backend.storage import sandboxes
-from backend.storage import saved_trees_persistence as st
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -97,10 +94,6 @@ def server():
 @pytest.fixture
 def data_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(storage_paths, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(pp, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(pp, "PROJECTS_DIR", tmp_path / "projects")
-    monkeypatch.setattr(ap, "ACCOUNTS_FILE", tmp_path / "accounts.json")
-    monkeypatch.setattr(st, "SAVED_TREES_FILE", tmp_path / "saved_trees.json")
     return tmp_path
 
 

@@ -16,7 +16,6 @@ from backend.project.record.lifecycle import (
 from backend.project.record.rename import rename_project
 from backend.storage import accounts_persistence as ap
 from backend.storage import paths as storage_paths
-from backend.storage import project_persistence as pp
 from backend.storage.account_log_persistence import (
     append_account_event,
     load_account_events,
@@ -26,9 +25,6 @@ from backend.storage.account_log_persistence import (
 @pytest.fixture(autouse=True)
 def data_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(storage_paths, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(pp, "DATA_DIR", tmp_path)
-    monkeypatch.setattr(pp, "PROJECTS_DIR", tmp_path / "projects")
-    monkeypatch.setattr(ap, "ACCOUNTS_FILE", tmp_path / "accounts.json")
     return tmp_path
 
 

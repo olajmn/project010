@@ -77,10 +77,15 @@ One item at a time.
           3, Helpers, and `_TALLY_WORDS` in Settings; the `__init__.py`
           files no longer list their files. No behaviour changed;
           pytest, Ruff, mypy and `project_check` pass.
-       h. Storage done twice: B3, B6, B7, B15's aliases, B16.
-          `backend/storage/`, `backend/project/record/resolver.py`,
-          `backend/project/record/timeline.py`, `backend/api/conftest.py`
-          and the other tests that replace the constants.
+       h. Done: Storage written once (B3, B6, B7, B15's aliases, B16).
+          `storage/json_file.py` reads and writes the whole JSON files;
+          the three persistence files build their paths from
+          `paths.data_dir()`, so `PROJECTS_DIR`, `ACCOUNTS_FILE`,
+          `SAVED_TREES_FILE` and `ensure_data_dir()` are gone and the
+          tests replace only `paths.DATA_DIR`. `load_project_history()`
+          is gone; `timeline.py` reads the current record through
+          `resolver.py`. Accounts and saved trees now end in a newline.
+          pytest, Ruff, mypy and `project_check` pass.
        i. Other backend code done twice: B10, B14, B27, B28, B29, B32,
           B37, B39.
        j. UI code that is unused, and UI comments that no longer match:

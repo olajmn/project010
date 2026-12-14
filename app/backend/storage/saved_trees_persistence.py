@@ -16,15 +16,11 @@ different kind: random, from backend/identity/.)
 #      - add_saved_tree() / load_saved_trees() / get_saved_tree()
 #      - delete_saved_tree()
 
-import json
 from pathlib import Path
 
-from backend.storage import sandboxes
 from backend.storage.clock import now_utc
-from backend.storage.paths import DATA_DIR, ensure_data_dir
-
-SAVED_TREES_FILE = DATA_DIR / "saved_trees.json"
-
+from backend.storage.json_file import read_json, write_json
+from backend.storage.paths import data_dir
 
 # ============================================================
 # 1. File
@@ -32,9 +28,9 @@ SAVED_TREES_FILE = DATA_DIR / "saved_trees.json"
 
 
 def _saved_trees_file() -> Path:
-    """SAVED_TREES_FILE, or saved_trees.json in the visitor's demo sandbox."""
-    sandbox = sandboxes.current()
-    return sandbox / "saved_trees.json" if sandbox else SAVED_TREES_FILE
+    """saved_trees.json under data/, or under the visitor's demo sandbox
+    (paths.data_dir())."""
+    return data_dir() / "saved_trees.json"
 
 
 def _load() -> dict:
@@ -42,28 +38,15 @@ def _load() -> dict:
     path = _saved_trees_file()
     if not path.exists():
         return {"id_hi": 0, "trees": []}
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-    except json.JSONDecodeError as e:
-        raise RuntimeError(
-            f"{path} is corrupted and can't be read as JSON "
-            f"({e}). It may have been interrupted mid-write. Restore it "
-            "from a backup or fix it by hand before continuing."
-        ) from e
+    data: dict = read_json(path)
     data.setdefault("id_hi", 0)
     data.setdefault("trees", [])
     return data
 
 
 def _save(data: dict) -> None:
-    """Write the whole library — atomic temp-file rename."""
-    ensure_data_dir()
-    path = _saved_trees_file()
-    tmp_file = path.with_suffix(".json.tmp")
-    with open(tmp_file, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-    tmp_file.replace(path)
+    """Write the whole library."""
+    write_json(_saved_trees_file(), data)
 
 
 # ============================================================

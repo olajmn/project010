@@ -24,16 +24,12 @@ Tombstones are invisible to every other function here.
 #      - save_account() / load_accounts() / get_account() / rename_account()
 #      - archive_account() / restore_account() / delete_account()
 
-import json
 from pathlib import Path
 
 from backend.identity import new_account_id
-from backend.storage import sandboxes
 from backend.storage.clock import now_utc
-from backend.storage.paths import DATA_DIR, DEFAULT_USER_ID, ensure_data_dir
-
-ACCOUNTS_FILE = DATA_DIR / "accounts.json"
-
+from backend.storage.json_file import read_json, write_json
+from backend.storage.paths import DEFAULT_USER_ID, data_dir
 
 # ============================================================
 # 1. Accounts (accounts.json)
@@ -41,9 +37,9 @@ ACCOUNTS_FILE = DATA_DIR / "accounts.json"
 
 
 def _accounts_file() -> Path:
-    """ACCOUNTS_FILE, or accounts.json in the visitor's demo sandbox."""
-    sandbox = sandboxes.current()
-    return sandbox / "accounts.json" if sandbox else ACCOUNTS_FILE
+    """accounts.json under data/, or under the visitor's demo sandbox
+    (paths.data_dir())."""
+    return data_dir() / "accounts.json"
 
 
 def _load_all_accounts() -> list[dict]:
@@ -51,26 +47,13 @@ def _load_all_accounts() -> list[dict]:
     path = _accounts_file()
     if not path.exists():
         return []
-    try:
-        with open(path, encoding="utf-8") as f:
-            accounts = json.load(f)
-    except json.JSONDecodeError as e:
-        raise RuntimeError(
-            f"{path} is corrupted and can't be read as JSON ({e}). "
-            "It may have been interrupted mid-write. Restore it from a "
-            "backup or fix it by hand before continuing."
-        ) from e
+    accounts: list[dict] = read_json(path)
     return accounts
 
 
 def _save_all_accounts(accounts: list[dict]) -> None:
-    """Write the full list of accounts — atomic temp-file rename."""
-    ensure_data_dir()
-    path = _accounts_file()
-    tmp_file = path.with_suffix(".json.tmp")
-    with open(tmp_file, "w", encoding="utf-8") as f:
-        json.dump(accounts, f, indent=2, ensure_ascii=False)
-    tmp_file.replace(path)
+    """Write the full list of accounts."""
+    write_json(_accounts_file(), accounts)
 
 
 def _live(accounts: list[dict]) -> list[dict]:
