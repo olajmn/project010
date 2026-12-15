@@ -3,29 +3,34 @@
 # (.dockerignore). Demo settings and secrets come from fly.toml and
 # `fly secrets`, not from this file.
 
-# 1. UI: TypeScript -> ui/dist/
+# 1. UI: TypeScript -> screen/ui/dist/
 FROM node:22-slim AS ui
 WORKDIR /ui
-COPY ui/package.json ui/package-lock.json ./
+COPY screen/ui/package.json screen/ui/package-lock.json ./
 RUN npm ci
-COPY ui/tsconfig.json ./
-COPY ui/src ./src
+COPY screen/ui/tsconfig.json ./
+COPY screen/ui/src ./src
 RUN npx tsc
 
-# 2. Server
+# 2. Server: the roles it runs, not tools/
 FROM python:3.14-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY server.py ./
-COPY backend ./backend
+COPY center ./center
+COPY desk ./desk
+COPY faculties ./faculties
+COPY doors ./doors
+COPY screen/__init__.py ./screen/
+COPY screen/demo ./screen/demo
 COPY demo_seed ./demo_seed
-COPY ui/index.html ./ui/
-COPY ui/css ./ui/css
-COPY ui/settings ./ui/settings
-COPY ui/demo ./ui/demo
-COPY --from=ui /ui/dist ./ui/dist
+COPY screen/ui/index.html ./screen/ui/
+COPY screen/ui/css ./screen/ui/css
+COPY screen/ui/settings ./screen/ui/settings
+COPY screen/ui/demo ./screen/ui/demo
+COPY --from=ui /ui/dist ./screen/ui/dist
 
 # The server only reads /app; sandboxes are written under /tmp.
 RUN useradd --create-home demo

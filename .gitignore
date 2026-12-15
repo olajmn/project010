@@ -4,9 +4,9 @@ __pycache__/
 .DS_Store
 node_modules/
 
-# Compiled from app/ui/src/*.ts - regenerate with `npm install && npx tsc`
-# in app/ui/, not committed as source.
-app/ui/dist/
+# Compiled from app/screen/ui/src/*.ts - regenerate with `npm install &&
+# npx tsc` in app/screen/ui/, not committed as source.
+app/screen/ui/dist/
 
 # Personal data - goals, plans, history. Never commit this, even once
 # the code itself is public. See workflow/docs/05-decisions.md.

@@ -56,7 +56,9 @@ One item at a time.
           `__init__.py` per role folder; the readmes of `backend/`,
           `project/` and `api/` removed, to return as cards in iii.
        c. Imports, `parents[...]` paths and `conftest.py` rewritten.
-       d. `server.py`, `pyproject.toml`, `Dockerfile`, `.gitignore`.
+       d. `server.py`, `pyproject.toml`, `Dockerfile`, `.gitignore`;
+          also `app/.dockerignore`, which names `ui/` paths. The image
+          leaves out `tools/`, which nothing it runs imports.
        e. `workflow/tools/`: `project_check.py`,
           `check_code_structure.py`, `docs_lint.py`, `docs_check.py`.
        f. Old paths in docstrings, readmes, `app/README.md`,

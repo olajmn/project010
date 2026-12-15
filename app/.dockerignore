@@ -7,8 +7,8 @@ data/
 
 # Local environments and build output; the image builds its own.
 .venv/
-ui/node_modules/
-ui/dist/
+screen/ui/node_modules/
+screen/ui/dist/
 **/__pycache__/
 **/*.pyc
 

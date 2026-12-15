@@ -1,8 +1,8 @@
 """
-HTTP process entry for app/ — starts the server that serves ui/ and
-the API.
+HTTP process entry for app/ — starts the server that serves screen/ui/
+and the API.
 
-What each request does lives in backend/api/ (app.py for the app,
+What each request does lives in doors/browser/ (app.py for the app,
 routes/ for the routes, answers_to_browser.py for what they send back).
 This file only starts uvicorn with that app.
 
@@ -26,7 +26,7 @@ import os
 
 import uvicorn
 
-from backend.api.app import app
+from doors.browser.app import app
 
 # 1. Serving
 

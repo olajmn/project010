@@ -2,7 +2,7 @@
 # mypy (workflow/docs/05-decisions.md #72, #74). Not packaging metadata.
 
 [tool.pytest.ini_options]
-testpaths = ["backend"]
+testpaths = ["center", "desk", "faculties", "doors", "screen", "tools"]
 
 [tool.ruff]
 line-length = 88
@@ -17,6 +17,6 @@ ignore = ["E501"]
 [tool.mypy]
 python_version = "3.14"
 ignore_missing_imports = true
-files = ["backend", "server.py"]
+files = ["center", "desk", "faculties", "doors", "screen", "tools", "server.py"]
 # The app's own code: not the tests (they pass stand-ins on purpose).
 exclude = ["test_[^/]*\\.py$", "conftest\\.py$"]
