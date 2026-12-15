@@ -184,6 +184,10 @@ How a message is built and sent, and its rules: [[chat]].
 - No login outside demo mode; accounts are simulated. The server listens
   on localhost unless `HOST` is set.
 - Add folder opens a macOS dialog on the server's machine.
+- Some imports go against the role folders' direction: 8 files in
+  `center/` import `doors/` or `desk/`, and 2 in `doors/browser/`
+  import `screen/`. `app/tools/test_import_direction.py` lists them as
+  known exceptions and fails on any new one.
 - The API reference at `/docs` is generated from the routes: paths and
   body fields, without prose.
 - A node's `resolved` field is stored but nothing sets or shows it; the

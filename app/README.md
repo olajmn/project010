@@ -11,7 +11,7 @@ The source, one Python package per role (`workflow/TODO.md` 115):
 - `faculties/`: rules the hall uses, naming no door: the tree as text both ways, the clock, the model's budget.
 - `doors/`: the porticos: `browser/` (the API), `disk/` (Storage), `model/` (Model) and `folders/` (Add folder).
 - `screen/`: the front: `ui/`, the pages in the browser, built to `screen/ui/dist/` (`screen/ui/README.md`), and `demo/`, the public demo's checks.
-- `tools/`: serves the work, not part of the app: `seed/`.
+- `tools/`: serves the work, not part of the app: `seed/`, and `test_import_direction.py`, the test of which role folders may import which.
 
 Beside it:
 
