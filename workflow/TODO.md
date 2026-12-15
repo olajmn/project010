@@ -411,6 +411,14 @@ choice.
   remove two of the known exceptions in
   `app/tools/test_import_direction.py` (`conversation.py` and
   `reply.py` importing `doors/`). New code, so not part of 115.
+- **`app/`'s loose files gathered** — beside the role folders, `app/`
+  holds `server.py`, `conftest.py`, `pyproject.toml`,
+  `requirements.txt`, `README.md`, the deployment files (`Dockerfile`,
+  `.dockerignore`, `fly.toml`) and the data folders (`data/`,
+  `demo_seed/`). 115 left them in place, since Python, pytest, Docker
+  and fly look for most of them in `app/`'s root. The deployment files
+  or the data folders could be gathered in a folder each; that changes
+  the build and the deploy, not only the grouping.
 - **First lines that have outgrown their files** — found by 88's and
   91's whole-project looks; the rest were fixed by 98, 99 and 104:
   `project/node/tree_as_text.py` holds the lookups `find_path()` and
