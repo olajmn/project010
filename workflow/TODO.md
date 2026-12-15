@@ -46,7 +46,14 @@ One item at a time.
         `doors/disk/users_persistence.py`; to be widened to its other
         old paths (`backend/api/`, `api/demo/`, `app/ui/src/auth/`,
         `backend.auth.create_user`) when the step is planned.
-    v. Checks and review (`REVIEW.md`).
+    v. `global-standards/_CODE_STRUCTURE.md` back to the file as taken
+       in (`be7cc2c`), since a global standard stays unchanged: the two
+       lines i. added (§ 2, a section comment stands alone; § 4, a rule
+       line beside one fails) taken out, and the rule moved to
+       `CONVENTIONS.md` § Code checks, beside the docstring rule; the
+       checker's docstring then names `CONVENTIONS.md` for both.
+       Decided 2026-12-15; not yet planned in small steps.
+    vi. Checks and review (`REVIEW.md`).
 
 ## Priority
 
