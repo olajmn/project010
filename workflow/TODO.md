@@ -99,7 +99,29 @@ One item at a time.
            (`REVIEW.md`); `docs/04-current-state.md` if it names the
            tests.
     iii. A readme card per role folder, as `project010-rust-core`'s;
-         `docs/03-architecture.md` § 1 in the worktree.
+         `docs/03-architecture.md` § 1 in the worktree. Each card says
+         first, in plain words, what belongs in its folder and what the
+         folder may import (ii), then the principle's word, relative to
+         `app/`, as `global-standards/FORM.md` § 2 asks. The chat stays
+         in the hall, as the sketch has it, until iv.
+         a. This item: iii's small steps.
+         b. A `README.md` in `app/center/`, `desk/`, `faculties/`,
+            `doors/`, `screen/` and `tools/`.
+         c. `docs/03-architecture.md` § 1: the hall, the porticos and
+            the front in the role folders; a table of them, `app/` the
+            nine; what is not a part; the import direction and its
+            exceptions; the UI's paths under `app/screen/ui/`; the list
+            of readmes.
+         d. `docs/03-architecture.md` § 2 to § 5: the paths; § 3 the
+            inside of `center/`, with `accounts/` and `saved_trees/` in
+            `desk/`.
+         e. The project searched for references to what c and d
+            changed and to the removed readmes; `05-decisions.md` kept
+            as history.
+         f. `project_check`, `docs_lint` and `docs_check`.
+         g. Checked against this plan; the files reviewed (`REVIEW.md`);
+            `docs/04-current-state.md` if something there no longer
+            holds.
     iv. Shown to the user; chosen or dropped.
 
 ## Priority
