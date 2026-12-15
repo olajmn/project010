@@ -1,4 +1,5 @@
-"""Checks for demo mode: sessions, rate limits, guard(), and sandboxes -
+"""
+Checks for demo mode: sessions, rate limits, guard(), and sandboxes -
 a fake request, a fake clock, and temporary folders; no server, no real
 data, no model.
 """

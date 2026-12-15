@@ -1,4 +1,5 @@
-"""Identity — every id the app makes, in one place (ids.py), apart from
+"""
+Identity — every id the app makes, in one place (ids.py), apart from
 the rest of the system: nodes, change records, projects, and
 accounts. What an id promises: README.md here.
 """

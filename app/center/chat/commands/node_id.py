@@ -1,4 +1,5 @@
-"""/id — show node identity behind the labels.
+"""
+/id — show node identity behind the labels.
 
 With a node selected: reply with that node's short id (its first
 characters, center/identity/) and label path.

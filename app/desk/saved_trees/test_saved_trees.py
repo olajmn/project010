@@ -1,4 +1,6 @@
-"""Checks for saved trees — no model call, no writes to data/."""
+"""
+Checks for saved trees — no model call, no writes to data/.
+"""
 
 # Contents
 #

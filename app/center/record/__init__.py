@@ -1,1 +1,3 @@
-"""A project's record: made, read, renamed, archived."""
+"""
+A project's record: made, read, renamed, archived.
+"""

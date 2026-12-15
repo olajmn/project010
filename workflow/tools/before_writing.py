@@ -1,4 +1,5 @@
-"""Give a Claude Code session what a write needs, before its first write of that kind.
+"""
+Give a Claude Code session what a write needs, before its first write of that kind.
 
 Run by the PreToolUse hook on Write and Edit in .claude/settings.json, with the hook's
 JSON on stdin. A write is refused once, with everything it needs that the session has not

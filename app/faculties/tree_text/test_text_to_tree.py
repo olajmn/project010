@@ -1,4 +1,6 @@
-"""Small, direct checks for text_to_tree.py's most important edge cases."""
+"""
+Small, direct checks for text_to_tree.py's most important edge cases.
+"""
 
 # Contents
 #

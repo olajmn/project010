@@ -1,1 +1,3 @@
-"""Storage: the way in to data/ (README.md)."""
+"""
+Storage: the way in to data/ (README.md).
+"""

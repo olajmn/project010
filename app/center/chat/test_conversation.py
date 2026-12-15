@@ -1,4 +1,6 @@
-"""Checks for build_messages() / past_turns() - no model call."""
+"""
+Checks for build_messages() / past_turns() - no model call.
+"""
 
 # Contents
 #

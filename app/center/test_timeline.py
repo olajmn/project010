@@ -1,4 +1,5 @@
-"""Checks for event_name() / to_event() - no files,
+"""
+Checks for event_name() / to_event() - no files,
 no model.
 """
 

@@ -1,4 +1,5 @@
-"""Project node — the one unit of the family tree (parent/child).
+"""
+Project node — the one unit of the family tree (parent/child).
 
 Not the visual map. tree/ writes nodes; chat talks about nodes; this
 package defines what one node is (`node.py`), and passes on the

@@ -1,5 +1,7 @@
-"""Demo mode over HTTP: the checks of test_demo.py through the running
-app (conftest.py), middleware included."""
+"""
+Demo mode over HTTP: the checks of test_demo.py through the running
+app (conftest.py), middleware included.
+"""
 
 # Contents
 #

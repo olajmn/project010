@@ -1,5 +1,7 @@
-"""Checks for replay: change records rebuild the tree, and a record
-that does not fit the tree is refused."""
+"""
+Checks for replay: change records rebuild the tree, and a record
+that does not fit the tree is refused.
+"""
 
 # Contents
 #

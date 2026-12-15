@@ -1,4 +1,5 @@
-"""Checks that the role folders import each other only in one direction:
+"""
+Checks that the role folders import each other only in one direction:
 the doors, the desk and the screen use the center, the center uses only
 the faculties, and nothing uses the tools.
 """

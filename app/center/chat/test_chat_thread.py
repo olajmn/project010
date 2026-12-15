@@ -1,4 +1,6 @@
-"""thread_messages() only - no model call."""
+"""
+thread_messages() only - no model call.
+"""
 
 # Contents
 #

@@ -1,4 +1,5 @@
-"""Saved trees — a node's subtree kept as bare structure (labels,
+"""
+Saved trees — a node's subtree kept as bare structure (labels,
 order, children; no ids) in a per-account library, and inserted later
 under any node as new nodes with fresh ids.
 

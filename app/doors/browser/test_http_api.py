@@ -1,4 +1,5 @@
-"""The HTTP API as the browser uses it: real requests to a running server,
+"""
+The HTTP API as the browser uses it: real requests to a running server,
 checked by status code and JSON. Storage points at a temporary folder;
 the model is never called (slash commands, or a patched send_chat).
 

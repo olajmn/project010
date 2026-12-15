@@ -1,4 +1,6 @@
-"""Checks for slash-command dispatch — no model call."""
+"""
+Checks for slash-command dispatch — no model call.
+"""
 
 # Contents
 #

@@ -13,7 +13,9 @@ taken for code. TypeScript is read line by line: a declaration is one
 written at the start of a line. CSS has no declarations, so only its
 sections are checked; a CSS file of only @import rules needs no block.
 A section comment stands alone: a rule line, such as `# =====`, directly
-above or below it is reported.
+above or below it is reported. A Python module docstring's opening and
+closing quotes each stand alone on their line, a rule of this project's
+CONVENTIONS.md § Code checks rather than of _CODE_STRUCTURE.md.
 
 The block's form, in each language's own comment (CSS: `/* Contents`,
 then ` * ` lines, closed by ` */`):
@@ -225,11 +227,13 @@ def check_python(text: str) -> list[str]:
     except SyntaxError as error:
         return [f"does not parse: {error}"]
     problems = []
+    lines = text.split("\n")
     if ast.get_docstring(tree) is None or not text.startswith('"""'):
         problems.append("the first line is not a docstring saying what the file does")
+    elif lines[0] != '"""' or lines[(tree.body[0].end_lineno or 1) - 1] != '"""':
+        problems.append('the docstring\'s opening or closing """ is not alone on its line')
 
     declared = python_declarations(tree)
-    lines = text.split("\n")
     if "# Contents" not in lines:
         return [*problems, "no Contents block"] if declared else problems
     block, end = read_block(lines, lines.index("# Contents"), "# ")
@@ -377,7 +381,9 @@ def only_imports(text: str) -> bool:
 
 # 6. Self-Test
 
-GOOD_PYTHON = '''"""A sample."""
+GOOD_PYTHON = '''"""
+A sample.
+"""
 
 # Contents
 #
@@ -468,10 +474,12 @@ SAMPLES: list[tuple[str, str, list[str]]] = [
         ["1. Values has a rule line beside its comment"],
     ),
     (".py", GOOD_PYTHON.replace("LIMIT = 3\n", "LIMIT = 3\n# -----\n"), []),
-    (".py", '"""Only imports."""\n\nimport sys\n', []),
+    (".py", '"""\nOnly imports.\n"""\n\nimport sys\n', []),
     (".py", "", []),
     (".py", "import sys\n", ["the first line is not a docstring saying what the file does"]),
-    (".py", '"""Doc."""\n\n\ndef main():\n    pass\n', ["no Contents block"]),
+    (".py", '"""Doc."""\n', ['the docstring\'s opening or closing """ is not alone on its line']),
+    (".py", '"""\nDoc."""\n', ['the docstring\'s opening or closing """ is not alone on its line']),
+    (".py", '"""\nDoc.\n"""\n\n\ndef main():\n    pass\n', ["no Contents block"]),
     (".py", GOOD_PYTHON + "\n\ndef extra():\n    pass\n", ["extra() is not listed under 2. Showing"]),
     (
         ".py",

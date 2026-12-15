@@ -1,4 +1,5 @@
-"""The saved text of remove_map_node(), import_map_outline(),
+"""
+The saved text of remove_map_node(), import_map_outline(),
 move_map_node() and rename_map_node() - no files, no model.
 """
 

@@ -1,1 +1,3 @@
-"""Every write to a project's tree."""
+"""
+Every write to a project's tree.
+"""

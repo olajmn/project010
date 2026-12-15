@@ -1,4 +1,5 @@
-"""An account's own log, through the functions that write it: making,
+"""
+An account's own log, through the functions that write it: making,
 archiving, restoring, deleting, and sending a project. Storage points at
 a temporary folder; no model.
 """

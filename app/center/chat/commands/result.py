@@ -1,5 +1,7 @@
-"""Command result: reply text, optional saved record, optional UI select
-or map display toggle."""
+"""
+Command result: reply text, optional saved record, optional UI select
+or map display toggle.
+"""
 
 # Contents
 #

@@ -1,4 +1,6 @@
-"""Checks for folder_tree()."""
+"""
+Checks for folder_tree().
+"""
 
 # Contents
 #

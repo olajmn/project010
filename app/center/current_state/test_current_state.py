@@ -1,4 +1,5 @@
-"""Checks for build_current_state / current_state_text day-change pulse - no files, no
+"""
+Checks for build_current_state / current_state_text day-change pulse - no files, no
 model.
 """
 

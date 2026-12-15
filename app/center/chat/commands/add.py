@@ -1,4 +1,5 @@
-"""/add — mint a child node under focus or under a named path.
+"""
+/add — mint a child node under focus or under a named path.
 
 No model. Uses edit_map.add_map_node. Parse:
 

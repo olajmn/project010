@@ -1,4 +1,5 @@
-"""Save a node's subtree as structure, list an account's saved trees,
+"""
+Save a node's subtree as structure, list an account's saved trees,
 insert one under a node, delete one. No model call.
 
 Storage is doors/disk/saved_trees_persistence.py; inserting goes

@@ -1,6 +1,8 @@
-"""Checks for the seed build: the whole story runs through the app's
+"""
+Checks for the seed build: the whole story runs through the app's
 edits, each project's log replays to its tree, and dates shift by
-whole weeks."""
+whole weeks.
+"""
 
 # Contents
 #

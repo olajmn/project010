@@ -1,4 +1,5 @@
-"""Tree as text — indented labels and paths. No model.
+"""
+Tree as text — indented labels and paths. No model.
 
 For the program and the LLM (what the chat sends the model), not a
 human Print feature. Same shape text_to_tree.py parses so every

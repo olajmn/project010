@@ -1,4 +1,6 @@
-"""The chat's slash commands: finds the command a message names and runs it (README.md)."""
+"""
+The chat's slash commands: finds the command a message names and runs it (README.md).
+"""
 
 # Contents
 #

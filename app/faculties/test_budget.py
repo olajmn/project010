@@ -1,4 +1,6 @@
-"""Checks for fitting a prompt into the model's context - no model call."""
+"""
+Checks for fitting a prompt into the model's context - no model call.
+"""
 
 # Contents
 #

@@ -1,4 +1,5 @@
-"""/select — focus a node by label path (same path spelling as /add).
+"""
+/select — focus a node by label path (same path spelling as /add).
 
 No model. Does not change the tree. Reply stamps the About frame; the
 browser also selects the node from the chat response.

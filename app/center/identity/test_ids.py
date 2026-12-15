@@ -1,4 +1,6 @@
-"""Checks for how ids are made and shown."""
+"""
+Checks for how ids are made and shown.
+"""
 
 # Contents
 #

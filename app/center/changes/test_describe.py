@@ -1,5 +1,7 @@
-"""Checks for change lines the chat's model reads: names and paths at
-the time of each change, never ids, and long lists cut with a note."""
+"""
+Checks for change lines the chat's model reads: names and paths at
+the time of each change, never ids, and long lists cut with a note.
+"""
 
 # Contents
 #

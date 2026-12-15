@@ -1,4 +1,5 @@
-"""Checks for openrouter.chat() and the provider switch in client.py - no
+"""
+Checks for openrouter.chat() and the provider switch in client.py - no
 network, no real key, no model call.
 """
 

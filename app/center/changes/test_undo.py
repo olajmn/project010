@@ -1,5 +1,7 @@
-"""Checks for undo and redo as read from the log: which change is next,
-where a visit's reach ends, and that the log still replays."""
+"""
+Checks for undo and redo as read from the log: which change is next,
+where a visit's reach ends, and that the log still replays.
+"""
 
 # Contents
 #

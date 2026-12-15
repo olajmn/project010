@@ -32,21 +32,15 @@ One item at a time.
        Committed together with ii., since the check fails until then.
     ii. Done: the 84 rule lines taken out of the 18 files; the check
         finds 0 problems, Ruff passes, pytest 188 passed.
-    iii. One opening for a module docstring, `"""` alone on its line,
-         as a rule the checker holds; the files that differ rewritten.
-         Proposed, not agreed: 57 of 108 files open and close with
-         `"""` alone; 51 differ (22 one-line, 21 open with text, 8
-         open and close with text).
-         a. `CONVENTIONS.md` § Code checks, not `_CODE_STRUCTURE.md`,
-            since the rule is Python's and this project's: a module
-            docstring opens and closes with `"""` alone on its line.
-            The closing line is a widening, so there is one form.
-         b. `tools/check_code_structure.py` reports a module docstring
-            whose opening or closing `"""` is not alone; the
-            `--self-test` samples rewritten, one failing sample added.
-         c. The 51 files rewritten with Edit, the docstring lines only.
-         d. The check, `--self-test`, Ruff, pytest, `project_check`;
-            committed.
+    iii. Done: a module docstring opens and closes with `"""` alone on
+         its line, in `CONVENTIONS.md` § Code checks rather than
+         `_CODE_STRUCTURE.md`, since the rule is Python's and this
+         project's (agreed 2026-12-15). `check_code_structure.py`
+         reports one that differs; two failing `--self-test` samples
+         instead of the one planned, one for the opening and one for
+         the closing (22 of 22 pass). The 51 files rewritten, the
+         docstring lines only; the check finds 0 problems, Ruff and
+         mypy pass, pytest 188 passed.
     iv. `docs/auth-plan.md`: `backend/auth/` to `desk/auth/`,
         `backend/storage/users_persistence.py` to
         `doors/disk/users_persistence.py`; to be widened to its other
