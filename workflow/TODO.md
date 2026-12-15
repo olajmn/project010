@@ -11,118 +11,7 @@ at the end.
 
 One item at a time.
 
-115. **`app/` by role, tried in a worktree**
-    - Kind: Step
-    - Status: agreed
-    - From: the conversation of 2026-12-15; takes in the idea
-      "`app/backend/` grouped by role"
-    - Open: whether the chat is part of the hall or a faculty (in
-      `project010-rust-core` it is a faculty; here the brief makes the
-      project reachable through the chat, so the sketch keeps it in
-      the hall)
-
-    `app/` grouped by the principle's roles as `project010-rust-core`'s
-    `crates/` is, to see the project with the same clarity before
-    choosing it. Grouping only: no new code, no `domains/` or
-    `routing/`, since there is one domain. Tried on the branch
-    `app-by-role`, outside `stellata-form`; kept as a Step of its own
-    if chosen, removed if not. From step i. e. on, the branch is
-    checked out in the project folder itself, so the editor shows it;
-    the worktree is removed, and `git switch stellata-form` goes back.
-    Done when the branch's tree can be opened and read, its checks
-    pass, and the user has chosen. The sketch, from the files as they
-    are:
-
-    - `center/` (the hall): `node/`, `tree/` (`edit_map.py`),
-      `changes/`, `record/`, `timeline.py`, `current_state/`, `chat/`,
-      `identity/`
-    - `desk/` (who is looking, and what they hold): `accounts/`,
-      `saved_trees/`
-    - `faculties/` (rules the hall uses, naming no door): tree as text
-      both ways (`tree_as_text.py`, `text_to_tree.py`), `clock.py`,
-      `budget.py`
-    - `doors/` (the porticos): `browser/` (today's `api/` without
-      `folder/` and `demo/`), `disk/` (`storage/`), `model/`,
-      `folders/` (`api/folder/`)
-    - `screen/` (the front): `ui/` (today's `app/ui/`), `demo/`
-      (`api/demo/` and `ui/src/demo/` together)
-    - `tools/` (serves the work): `seed/`
-
-    i. The worktree and its branch; the backend and `ui/` moved,
-       imports rewritten, pytest, mypy and `project_check` passing.
-       `ui/src/demo/` stays inside `ui/`: moved into `screen/demo/` it
-       would lie outside `tsconfig.json`'s root and break the build.
-       a. The worktree `../project010-by-role` on branch
-          `app-by-role`, from `stellata-form`; `app/.venv` linked;
-          this item in Active.
-       b. Files moved with `git mv` as the sketch says; an
-          `__init__.py` per role folder; the readmes of `backend/`,
-          `project/` and `api/` removed, to return as cards in iii.
-       c. Imports, `parents[...]` paths and `conftest.py` rewritten.
-       d. `server.py`, `pyproject.toml`, `Dockerfile`, `.gitignore`;
-          also `app/.dockerignore`, which names `ui/` paths. The image
-          leaves out `tools/`, which nothing it runs imports.
-       e. `app/` read calmly in the editor, with no file moved:
-          `.zed/settings.json` hides the tools' caches (`.mypy_cache`,
-          `.pytest_cache`, `.ruff_cache`, `__pycache__`) beside Zed's
-          own defaults. Zed has no file nesting, so the loose files
-          stay as they are.
-       f. `workflow/tools/`: `project_check.py`,
-          `check_code_structure.py`, `docs_lint.py`, `docs_check.py`.
-       g. Old paths in docstrings, readmes, `app/README.md`,
-          `docs/04-current-state.md`; `05-decisions.md` kept as
-          history, `03-architecture.md` left to iii.
-       h. pytest, ruff, mypy, `project_check`, `tsc`, and the server
-          started once.
-       i. Checked against this plan; the files changed beyond import
-          lines reviewed (`REVIEW.md`).
-    ii. A test of the import direction: the doors and the screen use
-        the center, the center uses only the faculties, nothing uses
-        the tools. The imports against it are listed as known
-        exceptions, not removed, which would be new code: 8 files in
-        `center/` importing `doors/` or `desk/`, and 2 in
-        `doors/browser/` importing `screen/`; removing them is a later
-        Step's work. What each role folder may use:
-        - `faculties/`: only itself
-        - `center/`: `faculties/`
-        - `doors/`, `desk/`, `screen/`: `center/`, `faculties/` and
-          each other, except `doors/` using `screen/`
-        - `tools/`: every role folder; no role folder uses `tools/`
-        a. This item: the answer for ii and the rule above.
-        b. `app/tools/test_import_direction.py`: each `.py` in the six
-           role folders read with `ast`, tests included; each import
-           checked against the rule; the exceptions listed in the file,
-           and each checked to still exist.
-        c. The test seen failing once, with one exception taken out.
-        d. pytest, ruff, `check_code_structure` and `project_check`.
-        e. Checked against this plan; the new file reviewed
-           (`REVIEW.md`); `docs/04-current-state.md` if it names the
-           tests.
-    iii. A readme card per role folder, as `project010-rust-core`'s;
-         `docs/03-architecture.md` § 1 in the worktree. Each card says
-         first, in plain words, what belongs in its folder and what the
-         folder may import (ii), then the principle's word, relative to
-         `app/`, as `global-standards/FORM.md` § 2 asks. The chat stays
-         in the hall, as the sketch has it, until iv.
-         a. This item: iii's small steps.
-         b. A `README.md` in `app/center/`, `desk/`, `faculties/`,
-            `doors/`, `screen/` and `tools/`.
-         c. `docs/03-architecture.md` § 1: the hall, the porticos and
-            the front in the role folders; a table of them, `app/` the
-            nine; what is not a part; the import direction and its
-            exceptions; the UI's paths under `app/screen/ui/`; the list
-            of readmes.
-         d. `docs/03-architecture.md` § 2 to § 5: the paths; § 3 the
-            inside of `center/`, with `accounts/` and `saved_trees/` in
-            `desk/`.
-         e. The project searched for references to what c and d
-            changed and to the removed readmes; `05-decisions.md` kept
-            as history.
-         f. `project_check`, `docs_lint` and `docs_check`.
-         g. Checked against this plan; the files reviewed (`REVIEW.md`);
-            `docs/04-current-state.md` if something there no longer
-            holds.
-    iv. Shown to the user; chosen or dropped.
+No item is active.
 
 ## Priority
 
@@ -130,7 +19,6 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 115 — `app/` by role, tried in a worktree (active)
 - 116 — Every source file the same to look at
 - 80 — Settings: rows, Archive, and details pages
 
@@ -515,6 +403,14 @@ choice.
   examples out of the imported files, and remove what is said twice
   (`COLLABORATION.md` vs `AI_COLLABORATION_GUIDE.md`). A rule that is
   not loaded is not followed, so what must always hold stays imported.
+- **The chat split as in `project010-rust-core`** — there
+  `faculties/chat_backend` names no part of the hall, and the screen
+  joins it to the core. Here `center/chat/` imports the hall's parts
+  and the doors, and `reply.py` does the joining. A faculty that builds
+  the messages and fits the budget, with the joining moved out, would
+  remove two of the known exceptions in
+  `app/tools/test_import_direction.py` (`conversation.py` and
+  `reply.py` importing `doors/`). New code, so not part of 115.
 - **First lines that have outgrown their files** — found by 88's and
   91's whole-project looks; the rest were fixed by 98, 99 and 104:
   `project/node/tree_as_text.py` holds the lookups `find_path()` and
@@ -528,6 +424,17 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 115 — 2026-12-15 — `app/` by role, chosen. `app/backend/` and
+  `app/ui/` became `center/`, `desk/`, `faculties/`, `doors/`,
+  `screen/` and `tools/`, grouped as `project010-rust-core`'s
+  `crates/`; no new code. Tried on the branch `app-by-role` and taken
+  into `stellata-form`. A readme card in each role folder,
+  [[03-architecture]] § 1 to § 5 in the role folders, and
+  `app/tools/test_import_direction.py`, which lists 10 imports against
+  the direction as known exceptions. The chat stays in the hall; the
+  split `project010-rust-core` has is an idea. Checked with
+  `workflow.tools.project_check` (no problems), 188 tests passed,
+  `tsc`, and the server started once.
 - 113 — 2026-12-15 — `_CODE_STRUCTURE.md` taken in. Every source file
   in `app/backend/` (tests included), `app/server.py`,
   `workflow/tools/`, `app/ui/src/` and `app/ui/css/` has a Contents
@@ -657,20 +564,6 @@ line; their history is in `docs/05-decisions.md` and git.
   whole-project look found no outgrown first line beyond those in
   § Ideas. 76 (the server's time zone) is left; its fix now touches
   one place.
-- 100 — 2026-12-14 — What the model is sent moves into the hall.
-  `conversation.py`, `chat_prompt.py` and `test_conversation.py` are in
-  `project/chat/`, `budget.py` and its test in `model/`, and
-  `model/brief/` is gone ([[05-decisions]] #100); nothing under
-  `model/` imports `backend.project`. Imports, docstrings,
-  `chat/README.md`, [[03-architecture]] § 1, [[04-current-state]],
-  [[chat]] and [[02-product]] follow. Beyond the plan:
-  `project/README.md` (Model's users, what `chat/` holds) and
-  [[03-architecture]] § 2 and § 3 (Model's row, `chat/`'s row).
-  Checked with `workflow.tools.project_check` (no problems), 185 tests
-  passed, `docs_lint.py`. The review found "the chat brief" in
-  `node/tree_as_text.py` (fixed); the whole-project look waits for the
-  end of 93 to 99, with the idea of grouping `app/backend/` by role.
-
 ## Parallel paths
 
 Dual code is allowed; **unnamed** dual code is not. Update this table
