@@ -17,6 +17,7 @@ What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
+- 115 — `app/` by role, tried in a worktree
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -129,6 +130,49 @@ waits until it is chosen.
     gone.
 
 ### Backend and code
+
+115. **`app/` by role, tried in a worktree**
+    - Kind: Step
+    - Status: agreed
+    - From: the conversation of 2026-12-15; takes in the idea
+      "`app/backend/` grouped by role"
+    - Open: whether the chat is part of the hall or a faculty (in
+      `project010-rust-core` it is a faculty; here the brief makes the
+      project reachable through the chat, so the sketch keeps it in
+      the hall)
+
+    `app/` grouped by the principle's roles as `project010-rust-core`'s
+    `crates/` is, to see the project with the same clarity before
+    choosing it. Grouping only: no new code, no `domains/` or
+    `routing/`, since there is one domain. Tried on a branch of its own
+    in a git worktree, outside `stellata-form`; kept as a Step of its
+    own if chosen, removed if not. Done when the worktree's tree can be
+    opened and read, its checks pass, and the user has chosen. The
+    sketch, from the files as they are:
+
+    - `center/` (the hall): `node/`, `tree/` (`edit_map.py`),
+      `changes/`, `record/`, `timeline.py`, `current_state/`, `chat/`,
+      `identity/`
+    - `desk/` (who is looking, and what they hold): `accounts/`,
+      `saved_trees/`
+    - `faculties/` (rules the hall uses, naming no door): tree as text
+      both ways (`tree_as_text.py`, `text_to_tree.py`), `clock.py`,
+      `budget.py`
+    - `doors/` (the porticos): `browser/` (today's `api/` without
+      `folder/` and `demo/`), `disk/` (`storage/`), `model/`,
+      `folders/` (`api/folder/`)
+    - `screen/` (the front): `ui/` (today's `app/ui/`), `demo/`
+      (`api/demo/` and `ui/src/demo/` together)
+    - `tools/` (serves the work): `seed/`
+
+    i. The worktree and its branch; the backend moved, imports
+       rewritten, pytest, mypy and `project_check` passing.
+    ii. A test of the import direction: the doors and the screen use
+        the center, the center uses only the faculties, nothing uses
+        the tools.
+    iii. A readme card per role folder, as `project010-rust-core`'s;
+         `docs/03-architecture.md` § 1 in the worktree.
+    iv. Shown to the user; chosen or dropped.
 
 77. **Everything is held, and projects are nodes** (Step, **parked**
     2026-10-26 for the user-experience pass; next large step) — a
@@ -328,16 +372,6 @@ waits until it is chosen.
 
 Not planned and not built. Moving one into the Queue is a deliberate
 choice.
-
-- **`app/backend/` grouped by role** — as `project010-rust-core`'s
-  `crates/` is: `center/` (`project/`, `identity/`), `doors/` (`api/`,
-  `storage/`, `model/`) and `tools/` (`seed/`), each with its readme,
-  and a test that checks the import direction (the doors use the
-  center, not the other way, except the decisions' named exceptions).
-  Grouping only: the hall stays the domain, unlike rust-core's engine
-  with domain adapters behind `port`, which would be a new
-  architecture. After 93 to 99, so the folders' content sits right
-  first.
 
 - **Add folder in the browser** — a folder chosen in the page
   (`<input webkitdirectory>`) instead of a dialog on the server's
