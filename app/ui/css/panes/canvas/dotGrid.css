@@ -7,6 +7,13 @@
  * --cam-dot-in / --cam-dot-out, set by dotGrid.ts next to it (unset = no
  * camera: natural size). Tokens from css/tokens.css. */
 
+/* Contents
+ *
+ * 1. Dot grid
+ */
+
+/* 1. Dot grid */
+
 .map-scale-viewport::before {
   content: "";
   position: absolute;

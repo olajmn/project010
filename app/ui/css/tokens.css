@@ -10,20 +10,25 @@
  *  - Area-only look → css/{shell,sidebar,map,chat,pages}/… using var(--…).
  *  - Map has the most unique UI; extra files there are OK. Not “3 files per pane”.
  *
- * Contents
- *  1. Color (light + dark)
- *  2. Type
- *  3. Space
- *  4. Radius / border
- *  5. Surfaces (the backdrop and what floats on it)
+ * Each theme's tokens come in the same order: color, type, space,
+ * radius / border, surfaces (the backdrop and what floats on it); dark
+ * repeats only color and surfaces.
  */
+
+/* Contents
+ *
+ * 1. Light theme
+ * 2. Dark theme
+ */
+
+/* 1. Light theme */
 
 :root,
 [data-theme="light"] {
-  /* 1. Color — light
+  /* Color
    * The three columns share one plane (--color-bg-workspace), so they
    * read as one block. A light grey plane (Apple's grouped background) with white surfaces
-   * on it (section 5), not the earlier warm stone #e4e0d8. */
+   * on it (Surfaces), not the earlier warm stone #e4e0d8. */
   --color-bg: #f5f5f7;
   --color-bg-workspace: #f5f5f7;
   --color-bg-sidebar: #f5f5f7;
@@ -38,7 +43,7 @@
   --color-accent: #007aff;
   --color-error: #d70015;
 
-  /* 2. Type */
+  /* Type */
   /* Apple's system font where available (UI pass); IBM Plex Mono stays for code. */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -47,14 +52,14 @@
   --font-size-xs: 0.75rem;
   --line-height: 1.45;
 
-  /* 3. Space */
+  /* Space */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.5rem;
 
-  /* 4. Radius / border — near-square, not pill */
+  /* Radius / border — near-square, not pill */
   --radius: 0.15rem;
   --border: 1px solid var(--color-border);
   /* Floating look: panels and nodes get their own radius. */
@@ -69,7 +74,7 @@
      tile. Used on the project + under Accounts only. */
   --border-control: 1px solid rgba(var(--ink-rgb), 0.10);
 
-  /* 5. Surfaces — the plane under the columns ("desk") and the panels
+  /* Surfaces — the plane under the columns ("desk") and the panels
    * floating on it. *-rgb values are "r, g, b" so rgba() can add an
    * alpha. (Frosted glass was tried and parked: workflow/TODO.md § Ideas.) */
   /* Space between the floating block and the window edge. */
@@ -110,8 +115,10 @@
     #e5e5ea;
 }
 
+/* 2. Dark theme */
+
 [data-theme="dark"] {
-  /* 1. Color — dark; same roles as light (the columns share one plane). */
+  /* Color — same roles as light (the columns share one plane). */
   /* Cool neutral black (UI pass), not the earlier warm #141210. */
   --color-bg: #121316;
   --color-bg-workspace: #121316;
@@ -125,7 +132,7 @@
   --color-accent: #0a84ff;
   --color-error: #e07068;
 
-  /* 5. Surfaces — dark (Graphite backdrop, cool). */
+  /* Surfaces — Graphite backdrop, cool. */
   --ink-rgb: 255, 255, 255;
   --dot-strength: 1;
   --shadow-panel: 0 10px 30px rgba(0, 0, 0, 0.45);

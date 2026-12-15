@@ -3,6 +3,13 @@
  * The overlap is set by src/shell/chatCurtain.ts; 0 when the chat fits
  * beside the map. */
 
+/* Contents
+ *
+ * 1. Curtain
+ */
+
+/* 1. Curtain */
+
 .workspace {
   --chat-overlap: 0px;
   /* The chat may reach past the workspace into the sidebar. */

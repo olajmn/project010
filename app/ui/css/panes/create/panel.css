@@ -5,14 +5,12 @@
  *
  * The middle column is empty of a map here, so the cluster sits in
  * the leftover space (margin: auto) instead of tucking into a corner.
- * Heading is quiet guidance; the field is the primary thing.
+ * Heading is quiet guidance; the field is the primary thing. */
+
+/* Contents
  *
- * Contents
- *  1. Cluster
- *      - .create-panel / .create-heading
- *  2. Field + actions
- *      - .create-project-form / .create-actions / .create-bare (+)
- *      - Add folder (panes/create/projectFromFolder.ts)
+ * 1. Cluster
+ * 2. Field + actions
  */
 
 /* 1. Cluster */

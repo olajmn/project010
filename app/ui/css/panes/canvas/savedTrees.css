@@ -2,6 +2,13 @@
    + Add → Insert saved tree… (panes/canvas/savedTrees/).
    The box itself reuses .progress-menu (css/shared/popover.css); this adds the rows. */
 
+/* Contents
+ *
+ * 1. Saved-tree picker
+ */
+
+/* 1. Saved-tree picker */
+
 .saved-tree-picker {
   min-width: 12rem;
   max-height: 18rem;

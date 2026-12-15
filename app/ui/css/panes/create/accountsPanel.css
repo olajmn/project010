@@ -1,10 +1,11 @@
 /* The sidebar's project area under the account switcher.
  * Mirrors src/panes/create/accounts/ (panel.ts, projectList.ts).
- * Tokens from css/tokens.css.
+ * Tokens from css/tokens.css. */
+
+/* Contents
  *
- * Contents
- *  1. Panel shell + scrolling list
- *  2. Project rows and empty notes
+ * 1. Panel shell + scrolling list
+ * 2. Project rows and empty notes
  */
 
 /* 1. Panel shell + scrolling list */

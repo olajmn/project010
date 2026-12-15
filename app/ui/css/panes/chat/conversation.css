@@ -3,6 +3,13 @@
  * Values from css/tokens.css.
  */
 
+/* Contents
+ *
+ * 1. Message rows
+ */
+
+/* 1. Message rows */
+
 .message {
   display: flex;
   gap: var(--space-2);

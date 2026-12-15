@@ -2,6 +2,13 @@
  * Mirrors src/settings/sendTo.ts. The box and its choices are
  * .progress-menu / .confirm-popover (css/shared/popover.css). */
 
+/* Contents
+ *
+ * 1. Send to
+ */
+
+/* 1. Send to */
+
 /* The title is not a choice, so it is grey. */
 .send-to-title {
   color: var(--color-text-muted);

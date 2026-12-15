@@ -5,14 +5,13 @@
  * Split with css/panes/create/accountsPanel.css (the project list) and
  * accountSwitcher.css (the switcher's menu). .sidebar-add is the project
  * mint control, under the project list. Settings is pinned to the
- * sidebar foot.
+ * sidebar foot. */
+
+/* Contents
  *
- * Contents
- *  1. Sidebar frame + brand
- *      - .sidebar / .sidebar-accounts / .sidebar-brand
- *  2. Add button
- *      - .sidebar-add (project Create)
- *  3. Bottom bar (Settings, Log out)
+ * 1. Sidebar frame + brand
+ * 2. Add button
+ * 3. Bottom bar (Settings, Log out)
  */
 
 /* 1. Sidebar frame + brand */

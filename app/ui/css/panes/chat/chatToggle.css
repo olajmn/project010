@@ -1,6 +1,13 @@
 /* Chat show / hide button — src/panes/chat/chatToggle.ts.
  * The collapse itself (width 0, the edge line) is css/shell/chatColumn.css. */
 
+/* Contents
+ *
+ * 1. Chat toggle
+ */
+
+/* 1. Chat toggle */
+
 /* On its own layer over the columns, pinned to the block's top-right
  * corner and centred in the top strip, so it never moves. Filled bubble
  * while the chat is open, hollow while collapsed. With the chat away it

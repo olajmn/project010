@@ -1,9 +1,9 @@
-/* Loading spinner for busy buttons / inline waits.
+/* Loading spinner for busy buttons / inline waits. */
+
+/* Contents
  *
- * Contents
- *  1. Keyframes
- *  2. Button busy state
- *      - button.is-loading::before
+ * 1. Keyframes
+ * 2. Button busy state
  */
 
 /* 1. Keyframes */

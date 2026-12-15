@@ -1,11 +1,12 @@
 /* Account switcher: the menu under the sidebar's top button.
  * Mirrors src/panes/create/accounts/accountSwitcher.ts. The box and its
  * rows are the shared .progress-menu / .progress-menu-item
- * (css/shared/popover.css); this file adds the rule and the active dot.
+ * (css/shared/popover.css); this file adds the rule and the active dot. */
+
+/* Contents
  *
- * Contents
- *  1. Menu
- *  2. Active account
+ * 1. Menu
+ * 2. Active account
  */
 
 /* 1. Menu */
@@ -26,8 +27,9 @@
   border-top: 1px solid var(--hairline);
 }
 
-/* 2. Active account: the same pulsing dot the sidebar has used for it. */
+/* 2. Active account */
 
+/* The same pulsing dot the sidebar has used for it. */
 .account-switcher-item.is-active::after {
   content: "";
   display: inline-block;

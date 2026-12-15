@@ -1,17 +1,13 @@
 /* Projects map: how nodes and spines are drawn (TS lives in src/panes/canvas/).
- * Unique/heavy UI — OK to grow files here. Colors from css/tokens.css.
+ * Unique/heavy UI — OK to grow files here. Colors from css/tokens.css. */
+
+/* Contents
  *
- * Contents
- *  1. Map surface & SVG spines
- *      - .progress-line / .plan-busy / .progress-map-svg / .progress-spine
- *  2. Rows & indent
- *      - .progress-row / .progress-branch / .progress-trunk
- *  3. Paste outline (the bar itself is in frame.css)
- *      - .map-paste-* / .outline-preview-*
- *  4. Poles, beads, the ⋯ button (its box: css/shared/popover.css)
- *      - .progress-pole* / .progress-bead-* / .progress-menu-wrap / .progress-menu-toggle
- *  5. Add / focus
- *      - .progress-add* / .node-focus-note
+ * 1. Map canvas & SVG spines
+ * 2. Rows & indent
+ * 3. Paste outline
+ * 4. Poles, beads, the ⋯ button
+ * 5. Add / focus
  */
 
 /* 1. Map canvas & SVG spines */
@@ -99,6 +95,7 @@
 
 /* 3. Paste outline */
 
+/* The bar itself is in frame.css. */
 .map-paste-form,
 .map-folder-form {
   display: flex;
@@ -216,6 +213,8 @@
 }
 
 /* 4. Poles, beads, the ⋯ button */
+
+/* The ⋯ button's box is css/shared/popover.css. */
 
 /* Header beads: same box language as tree beads, not the tree's nodes. */
 .progress-header-unit {

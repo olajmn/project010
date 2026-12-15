@@ -50,7 +50,12 @@ One item at a time.
           blocks, headings inside a function unnumbered, the rest given
           a block and numbered sections; a page entry lists its
           constants.
-       c. `app/ui/css/`.
+       c. Done: `app/ui/css/`; the Contents taken out of each header
+          comment into its own `/* Contents` block, headings made one
+          line with the explanation under them, a single section for a
+          file of one subject. `tokens.css` is two sections, one per
+          theme, with the token groups inside unnumbered; `style.css`,
+          only `@import` rules, needs no block, and the check says so.
     iv. Checks (pytest, `tsc --noEmit`, build, `project_check`) and the
        review (`REVIEW.md`), with the whole-project look.
 

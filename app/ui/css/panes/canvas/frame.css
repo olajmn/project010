@@ -1,14 +1,12 @@
 /* The canvas frame itself — mirrors src/panes/canvas/zoomAndPan/ (panAndZoom.ts, frameControls.ts).
  * Node drawing is css/panes/canvas/map.css; the column around it is css/panes/canvas/pane.css.
- * Tokens from css/tokens.css.
+ * Tokens from css/tokens.css. */
+
+/* Contents
  *
- * Contents
- *  1. Viewport & frame
- *      - .map-scale-viewport / .map-frame
- *  2. Sticky top bar
- *      - .map-top-bar
- *  3. Bottom action bar
- *      - .map-copy-row / .map-copy-group / .map-copy-button / .map-icon-button
+ * 1. Viewport & frame
+ * 2. Sticky top bar
+ * 3. Bottom action bar
  */
 
 /* 1. Viewport & frame */

@@ -1,13 +1,16 @@
-/* Settings chrome shared by every Settings tab.
+/* Settings chrome shared by every Settings tab. */
+
+/* Contents
  *
- * Contents
- *  1. Page shell
- *  2. Content stack
- *  3. Pickers (a details page's log range, Archive's order)
+ * 1. Page shell
+ * 2. Content stack
+ * 3. Pickers
  */
 
-/* 1. Page shell — the same floating block as the app (css/shell/layout.css),
- * quieter inside: the way back and the tabs share one top strip
+/* 1. Page shell */
+
+/* The same floating block as the app (css/shell/layout.css), quieter
+ * inside: the way back and the tabs share one top strip
  * (--bar-height, one rule under it), and only the content below
  * scrolls. Settings is not meant to draw the eye. */
 
@@ -91,7 +94,9 @@ body.settings-body main > nav a[aria-current="page"] {
   font-weight: 400;
 }
 
-/* 2. Content stack — the only part that scrolls; a readable width. */
+/* 2. Content stack */
+
+/* The only part that scrolls; a readable width. */
 
 .settings-stack {
   grid-column: 1 / -1;
@@ -114,8 +119,10 @@ body.settings-body main > nav a[aria-current="page"] {
   max-width: 40rem;
 }
 
-/* 3. Pickers: a details page's log range (Today … All), Archive's order
-   (Newest first / Oldest first). */
+/* 3. Pickers */
+
+/* A details page's log range (Today … All), Archive's order (Newest
+   first / Oldest first). */
 
 .settings-picker {
   font-size: var(--font-size-sm);

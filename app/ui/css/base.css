@@ -1,15 +1,13 @@
 /* Shared page chrome: body, nav, focus, forms, buttons (error lines:
  * css/shared/chrome.css).
  *
- * Values come from css/tokens.css (imported first via css/style.css).
+ * Values come from css/tokens.css (imported first via css/style.css). */
+
+/* Contents
  *
- * Contents
- *  1. Page frame
- *      - body / main / h1
- *      - focus ring / scrollbars
- *  2. Nav
- *  3. Forms & buttons
- *      - form / textarea / button
+ * 1. Page frame
+ * 2. Nav
+ * 3. Forms & buttons
  */
 
 /* 1. Page frame */

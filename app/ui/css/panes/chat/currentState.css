@@ -1,11 +1,12 @@
 /* Current state panel above the chat — where the project stands now and
- * what has happened, as plain text. TS lives in src/panes/chat/currentState/.
+ * what has happened, as plain text. TS lives in src/panes/chat/currentState/. */
+
+/* Contents
  *
- * Contents
- *  1. Current state button (Accounts twin)
- *  2. Panel
- *  3. Summary, history, node names
- *  4. Resize handle (panel height)
+ * 1. Current state button
+ * 2. Panel
+ * 3. Summary, history, node names
+ * 4. Resize handle
  */
 
 /* 1. Current state button */

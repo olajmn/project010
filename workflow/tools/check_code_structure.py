@@ -11,7 +11,7 @@ With --self-test, it checks itself on small samples instead.
 Python is read with ast and tokenize, so text inside a string is never
 taken for code. TypeScript is read line by line: a declaration is one
 written at the start of a line. CSS has no declarations, so only its
-sections are checked.
+sections are checked; a CSS file of only @import rules needs no block.
 
 The block's form, in each language's own comment (CSS: `/* Contents`,
 then ` * ` lines, closed by ` */`):
@@ -51,6 +51,7 @@ then ` * ` lines, closed by ` */`):
 # 5. CSS
 #    - CSS_HEADING
 #    - check_css()
+#    - only_imports()
 #
 # 6. Self-Test
 #    - GOOD_PYTHON
@@ -327,11 +328,19 @@ def check_css(text: str) -> list[str]:
     if not lines[0].startswith("/*") or lines[0] == "/* Contents":
         problems.append("the first line is not a comment saying what the file does")
     if "/* Contents" not in lines:
+        if only_imports(text):
+            return problems
         return [*problems, "no Contents block"]
 
     block, end = read_block(lines, lines.index("/* Contents"), " * ")
     found = [match[1] for line in lines[end:] if (match := CSS_HEADING.match(line))]
     return problems + compare(block, found, [], None)
+
+
+def only_imports(text: str) -> bool:
+    """True when the CSS, comments aside, is nothing but @import rules."""
+    code = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return all(line.startswith("@import") for line in code.split("\n") if line.strip())
 
 
 # 6. Self-Test
@@ -463,6 +472,7 @@ SAMPLES: list[tuple[str, str, list[str]]] = [
         ["Contents lists [1. Layout, 2. Colour], the sections are [1. Layout, 2. Color]"],
     ),
     (".css", "/* A sample. */\n\n.a { color: red; }\n", ["no Contents block"]),
+    (".css", '/* A sample. */\n\n/* Fonts. */\n@import url("a.css");\n', []),
 ]
 
 

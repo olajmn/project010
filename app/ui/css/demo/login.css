@@ -1,6 +1,13 @@
 /* The demo's login page (ui/demo/login.html): one small panel on the app's
  * backdrop, built from the same tokens as the rest of the UI. */
 
+/* Contents
+ *
+ * 1. Login page
+ */
+
+/* 1. Login page */
+
 body.login-body {
   min-height: 100vh;
   margin: 0;

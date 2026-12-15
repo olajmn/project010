@@ -1,13 +1,13 @@
 /* Agent-chat pane (right column; layout grids in shell/layout.css).
  * Tokens + hierarchy ([[ui]] § 3): who = muted meta column,
- * text = primary; About frames stay area-local.
+ * text = primary; About frames stay area-local. */
+
+/* Contents
  *
- * Contents
- *  1. Panel & thread
- *  2. Messages (who | text)
- *  3. About frames (focus sections + isolate)
- *  4. Input
- * Chart pane: css/panes/chat/chart.css
+ * 1. Panel & thread
+ * 2. Messages
+ * 3. About frames
+ * 4. Input
  */
 
 /* 1. Panel & thread */
@@ -44,8 +44,10 @@
   font-style: normal;
 }
 
-/* 2. Messages — side-by-side: role (meta) | body (primary)
- * Hierarchy: who is muted chrome; text carries the turn. */
+/* 2. Messages */
+
+/* Side by side: role (meta) | body (primary). Who is muted chrome; text
+ * carries the turn. */
 
 .project-chat .message {
   display: flex;
@@ -103,7 +105,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 3. About frames — one module: subtle bordered box around a focus group */
+/* 3. About frames */
+
+/* One module: a subtle bordered box around a focus group. */
 
 .project-chat .chat-focus-section {
   display: flex;
@@ -189,7 +193,9 @@
   background: var(--fill-control-hover);
 }
 
-/* 4. Input — column: full-width field, then Send */
+/* 4. Input */
+
+/* A column: the full-width field, then Send. */
 
 .project-chat .feedback-form {
   flex: 0 0 auto;

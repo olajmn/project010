@@ -1,12 +1,9 @@
-/* Projects layout: grids and column resize (ties the three panes).
+/* Projects layout: grids and column resize (ties the three panes). */
+
+/* Contents
  *
- * Contents
- *  1. Outer shell
- *      - .workspace-body / .app-shell
- *      - .column-top-bar
- *  2. Inner workspace & resize
- *      - .workspace
- *      - .chat-resize / .sidebar-resize
+ * 1. Outer shell
+ * 2. Inner workspace & resize
  */
 
 /* 1. Outer shell */

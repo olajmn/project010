@@ -1,6 +1,14 @@
 /* Hover label for symbol / icon buttons, from data-tip — src/shell/tip.ts.
  * Shows after a short pause, above or below the button, centred or
  * aligned to one edge so it stays inside the window. */
+
+/* Contents
+ *
+ * 1. Tip
+ */
+
+/* 1. Tip */
+
 [data-tip] {
   position: relative;
 }

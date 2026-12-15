@@ -1,17 +1,20 @@
 /* Settings rows — src/settings/rows.ts.
  * Quiet on purpose: grey section titles, one soft group per section,
  * hairlines between rows, text in the normal colour only where it is
- * the thing you look for. Tokens from css/tokens.css.
+ * the thing you look for. Tokens from css/tokens.css. */
+
+/* Contents
  *
- * Contents
- *  1. Section
- *  2. Group
- *  3. Row (list row, child row, log row, active mark, text field)
- *  4. Segmented control
- *  5. Row actions
+ * 1. Section
+ * 2. Group
+ * 3. Row
+ * 4. Segmented control
+ * 5. Row actions
  */
 
-/* 1. Section — plus the page's hint line and a stack of sections. */
+/* 1. Section */
+
+/* Plus the page's hint line and a stack of sections. */
 
 .settings-hint {
   margin: 0;
@@ -58,6 +61,7 @@
 
 /* 3. Row */
 
+/* List row, child row, log row, active mark, text field. */
 .settings-item {
   display: flex;
   align-items: center;
@@ -158,8 +162,9 @@
   color: var(--color-text-muted);
 }
 
-/* 4. Segmented control (e.g. Light | Dark): one soft pill, the chosen
-   segment a step brighter. */
+/* 4. Segmented control */
+
+/* E.g. Light | Dark: one soft pill, the chosen segment a step brighter. */
 
 .settings-segmented {
   display: inline-flex;
@@ -189,7 +194,9 @@
   color: var(--color-text);
 }
 
-/* 5. Row actions: small text buttons, a soft fill on hover; delete red. */
+/* 5. Row actions */
+
+/* Small text buttons, a soft fill on hover; delete red. */
 
 .settings-action {
   padding: 0.15rem 0.5rem;

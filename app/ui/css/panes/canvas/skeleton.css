@@ -1,5 +1,12 @@
 /* Line view (`.is-skeleton`) — ink off; `src/panes/canvas/lineView/` draws. */
 
+/* Contents
+ *
+ * 1. Line view
+ */
+
+/* 1. Line view */
+
 .progress-line.is-skeleton .progress-bead-unit,
 .progress-line.is-skeleton .progress-header-unit {
   color: transparent;

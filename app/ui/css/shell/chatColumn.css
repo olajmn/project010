@@ -5,13 +5,16 @@
  * The show / hide button that opens and closes it is
  * src/panes/chat/chatToggle.ts + css/panes/chat/chatToggle.css.
  * Behavior: src/shell/chatColumn.ts; button wiring: src/index.ts.
- * Numbers (min / expand): src/shell/columnWidths.ts CHAT
+ * Numbers (min / expand): src/shell/columnWidths.ts CHAT */
+
+/* Contents
  *
- * Contents
- *  1. Collapsed panel and edge handle
+ * 1. Collapsed panel and edge handle
  */
 
-/* 1. Collapsed panel and edge handle. The map runs to the block's edge
+/* 1. Collapsed panel and edge handle */
+
+/* The map runs to the block's edge
  * (no column rule); the seam's grab area (css/shell/layout.css) moves
  * just inside that edge and shows one thin line, brighter on hover. */
 

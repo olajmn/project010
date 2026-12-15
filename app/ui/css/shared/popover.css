@@ -1,15 +1,13 @@
 /* The small box every popover uses, and its rows: the node ⋯ menu, + Add,
  * the saved-tree picker, the / menu, the account switcher, the "are you
  * sure?" box and Send to. Mirrors src/shared/ (placePopover.ts, openPopover.ts,
- * confirmPopover.ts); an area's own file adds only what its box needs.
+ * confirmPopover.ts); an area's own file adds only what its box needs. */
+
+/* Contents
  *
- * Contents
- *  1. The box
- *      - .progress-menu
- *  2. Rows
- *      - .progress-menu-item
- *  3. The "are you sure?" box
- *      - .confirm-popover*
+ * 1. The box
+ * 2. Rows
+ * 3. The "are you sure?" box
  */
 
 /* 1. The box */
@@ -65,8 +63,10 @@
   opacity: 0.65;
 }
 
-/* 3. The app's own "are you sure?" box (confirmPopover.ts): the menu's
-   box and buttons, with the question above them. */
+/* 3. The "are you sure?" box */
+
+/* The app's own (confirmPopover.ts): the menu's box and buttons, with
+   the question above them. */
 
 .confirm-popover {
   max-width: 18rem;

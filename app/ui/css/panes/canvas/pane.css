@@ -1,11 +1,11 @@
 /* Middle pane: map column chrome. The canvas frame itself is frame.css,
- * node drawing is map.css. Tokens from css/tokens.css.
+ * node drawing is map.css. Tokens from css/tokens.css. */
+
+/* Contents
  *
- * Contents
- *  1. Column
- *  2. Main
- *  3. Map area + grain/view buttons
- *      - .project-body / .map-scale-toolbar / .map-scale-btn / .map-undo-btn
+ * 1. Column
+ * 2. Main
+ * 3. Map area + grain/view buttons
  */
 
 /* 1. Column */
