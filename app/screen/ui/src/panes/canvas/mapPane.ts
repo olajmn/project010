@@ -29,7 +29,7 @@ import {
   focusPathPlaceholder,
 } from "../chat/focusPath.js";
 import { treeWordsElement } from "./drawNodes.js";
-import type { NodeMenuActionId } from "./drawNodes.js";
+import type { NodeMenuActionId } from "./nodeMenu.js";
 import { installMapScale, type MapScaleHandle } from "./zoomAndPan/index.js";
 import { mountBottomBar } from "./bottomBar.js";
 import { askToConfirm } from "../../shared/confirmPopover.js";

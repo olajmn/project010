@@ -1,0 +1,129 @@
+/* The Paste structure and Add folder forms under the map's bottom bar
+ * (src/panes/canvas/pasteForm.ts, folderForm.ts). */
+
+/* Contents
+ *
+ * 1. Forms
+ * 2. Paste preview
+ */
+
+/* 1. Forms */
+
+/* The bar itself is in frame.css. */
+.map-paste-form,
+.map-folder-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 26rem;
+  margin: -0.25rem 0 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-popover);
+  background: transparent;
+}
+
+.map-paste-form[hidden],
+.map-folder-form[hidden] {
+  display: none;
+}
+
+.map-folder-input {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--fill-control);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.82rem;
+  box-sizing: border-box;
+}
+
+.map-paste-input {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--fill-control);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.82rem;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.map-paste-input:focus,
+.map-folder-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.map-paste-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.map-paste-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.map-paste-actions button {
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.6rem;
+}
+
+/* 2. Paste preview */
+
+.map-paste-preview {
+  max-height: 10rem;
+  overflow-y: auto;
+  padding: 0.4rem 0.55rem;
+  border: none;
+  border-radius: var(--radius-node);
+  background: var(--fill-control);
+  font-size: 0.78rem;
+}
+
+.map-paste-preview-empty {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.outline-preview-list,
+.outline-preview-list ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.outline-preview-list {
+  padding-left: 0;
+}
+
+.outline-preview-list li {
+  line-height: 1.5;
+}
+
+.outline-preview-title-toggle {
+  color: var(--color-text);
+  cursor: pointer;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.outline-preview-title-toggle:hover {
+  border-bottom-color: var(--color-text-muted);
+}
+
+.outline-preview-title-toggle.is-excluded {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.outline-preview-title-toggle.is-excluded:hover {
+  color: var(--color-text-muted);
+}

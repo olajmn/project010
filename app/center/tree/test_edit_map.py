@@ -1,6 +1,7 @@
 """
-The saved text of remove_map_node(), import_map_outline(),
-move_map_node() and rename_map_node() - no files, no model.
+Checks for the map edits: the text remove_map_node(),
+import_map_outline(), move_map_node() and rename_map_node() save, and
+the change record each edit saves with it - no files, no model.
 """
 
 # Contents

@@ -1,5 +1,5 @@
 """
-thread_messages() only - no model call.
+Checks for thread_messages() - no model call.
 """
 
 # Contents

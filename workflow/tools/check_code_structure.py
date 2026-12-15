@@ -1,7 +1,8 @@
 """
-Check that source files follow global-standards/_CODE_STRUCTURE.md: a
-first line saying what the file does, a Contents block listing its
-sections and their declarations, and sections in the code that match it.
+Check that source files follow global-standards/_CODE_STRUCTURE.md and
+CONVENTIONS.md § Code checks: a first line saying what the file does, a
+Contents block listing its sections and their declarations, and sections
+in the code that match it.
 
 Read-only: prints each problem and exits 1 if there is one. Run from the
 project root (stdlib only, no .venv/ needed):

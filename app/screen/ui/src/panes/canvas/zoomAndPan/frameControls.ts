@@ -1,6 +1,7 @@
 /**
- * Map frame chrome: grain −/+ and Text|Line inside `.map-frame`.
- * Camera pan/zoom is separate (`zoomAndPan/panAndZoom.ts`).
+ * The map's frame: grain −/+ and Text|Line in its top bar, the camera
+ * installed inside it (`panAndZoom.ts` moves it), and the grain, view and
+ * camera pose each project keeps.
  *
  * Grain is stored on the map wrap as `data-map-grain`:
  *   - a depth number → show rows up to that depth

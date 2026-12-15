@@ -1,6 +1,6 @@
 """
-Checks for build_current_state / current_state_text day-change pulse - no files, no
-model.
+Checks for build_current_state / current_state_text day-change pulse,
+and for changes_text / changes_on_day_text - no files, no model.
 """
 
 # Contents

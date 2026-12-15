@@ -11,60 +11,12 @@ at the end.
 
 One item at a time.
 
-116. **Every source file the same to look at**
-    - Kind: Step
-    - Status: agreed
-    - From: the conversation of 2026-12-15, after 115 i. h.
-    - After: 115, since the paths below are its role folders
-
-    `check_code_structure.py` finds nothing, yet the files differ in
-    two ways the standard does not settle: 18 Python files frame each
-    section comment with `# =====` lines, and a module docstring opens
-    with `"""` alone on its line in 57 files and `"""Text` in 51.
-    `docs/auth-plan.md` still plans `backend/auth/` and
-    `backend/storage/users_persistence.py`. Done when one form is the
-    rule, the checker holds it, and every file follows it.
-
-    i. Done: `_CODE_STRUCTURE.md` § 2 and § 4, a section comment
-       stands alone; `check_code_structure.py`'s `framed()` reports a
-       rule line beside one, three new `--self-test` samples (20 of 20
-       pass); the check names exactly the 18 files (42 sections).
-       Committed together with ii., since the check fails until then.
-    ii. Done: the 84 rule lines taken out of the 18 files; the check
-        finds 0 problems, Ruff passes, pytest 188 passed.
-    iii. Done: a module docstring opens and closes with `"""` alone on
-         its line, in `CONVENTIONS.md` § Code checks rather than
-         `_CODE_STRUCTURE.md`, since the rule is Python's and this
-         project's (agreed 2026-12-15). `check_code_structure.py`
-         reports one that differs; two failing `--self-test` samples
-         instead of the one planned, one for the opening and one for
-         the closing (22 of 22 pass). The 51 files rewritten, the
-         docstring lines only; the check finds 0 problems, Ruff and
-         mypy pass, pytest 188 passed.
-    iv. Done: `docs/auth-plan.md`'s old paths, relative to `app/` as
-        its others are: `backend/auth/` to `desk/auth/` (also
-        `backend.auth.create_user`), `backend/storage/` to
-        `doors/disk/`, `backend/api/` to `doors/browser/`,
-        `api/demo/middleware.py` to `screen/demo/middleware.py`, and
-        `app/ui/src/auth/` to `screen/ui/src/auth/` (agreed
-        2026-12-15). The dated records in `05-decisions.md` and here
-        keep theirs. `docs_check.py` and `docs_lint.py` find nothing.
-    v. Done: `global-standards/_CODE_STRUCTURE.md` back to the file as
-       taken in (`be7cc2c`), since a global standard stays unchanged:
-       the two lines i. added (§ 2, a section comment stands alone; § 4,
-       a rule line beside one fails) taken out, and the diff against
-       `be7cc2c` is empty. The rule is in `CONVENTIONS.md` § Code
-       checks, beside the docstring rule, and the checker's docstring
-       names `CONVENTIONS.md` for both; its code is unchanged.
-    vi. Checks and review (`REVIEW.md`).
-
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 116 — Every source file the same to look at (active)
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -350,7 +302,7 @@ waits until it is chosen.
 76. **Times written by the server use the server's time zone** (Bug)
     — times are saved in UTC, and the browser shows them in local time,
     but text made on the server (Current state's "Last change", the
-    changes the chat's model reads, `project/current_state/build_current_state.py`)
+    changes the chat's model reads, `center/current_state/build_current_state.py`)
     uses the server's own zone. On Fly.io that is UTC, so the demo is 2
     hours early in Norway; locally the server is this Mac and is right.
     Options: set `TZ = "Europe/Oslo"` in `app/fly.toml` (one line, every
@@ -442,9 +394,10 @@ choice.
   the build and the deploy, not only the grouping.
 - **First lines that have outgrown their files** — found by 88's and
   91's whole-project looks; the rest were fixed by 98, 99 and 104:
-  `project/node/tree_as_text.py` holds the lookups `find_path()` and
-  `find_node()`, not taken by 91; `api/answers_to_browser.py` says "a
-  simulated user" but also shapes accounts and saved trees.
+  `faculties/tree_text/tree_as_text.py` holds the lookups `find_path()`
+  and `find_node()`, not taken by 91; `doors/browser/answers_to_browser.py`
+  names a project, the project list and an account, but also shapes
+  saved trees.
 
 ## Done
 
@@ -453,6 +406,19 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 116 — 2026-12-15 — Every source file the same to look at. A section
+  comment stands alone (no `# =====` rule lines, taken out of 18 files),
+  and a module docstring opens and closes with `"""` alone on its line
+  (51 files rewritten); both rules in `CONVENTIONS.md` § Code checks,
+  held by `check_code_structure.py` (22 `--self-test` samples), and
+  `_CODE_STRUCTURE.md` back to the file as taken in. `docs/auth-plan.md`
+  plans in the role folders. The whole-project look moved the ⋯ menu's
+  actions and box from `drawNodes.ts` to `nodeMenu.ts`, the Paste and Add
+  folder forms' look from `map.css` to `css/panes/canvas/addForms.css`,
+  reworded five first lines, and brought this file's live paths up to
+  115. Checked with `workflow.tools.project_check` (no problems), 188
+  tests passed, `tsc`, and Paste structure and the ⋯ menu in the
+  running app.
 - 115 — 2026-12-15 — `app/` by role, chosen. `app/backend/` and
   `app/ui/` became `center/`, `desk/`, `faculties/`, `doors/`,
   `screen/` and `tools/`, grouped as `project010-rust-core`'s
@@ -579,20 +545,6 @@ line; their history is in `docs/05-decisions.md` and git.
   by the user: the account switcher and Send…; the ⋯ menu and + Add
   share their rules. The whole-project look stands from 93: only moves
   and imports since.
-- 93 — 2026-12-14 — One clock. `storage/clock.py` holds `now()`,
-  `now_utc()` (out of `paths.py`) and `use()`, a ContextVar as with the
-  folder ([[05-decisions]] #101); the three Storage files that stamp
-  times, `chat/reply.py` and `accounts/account_log.py` read
-  `now_utc()` there, and `build_current_state.py` reads `clock.now()`
-  in place of `datetime.now()`. `seed/build.py` sets it with one
-  `use()` and its `_use_clock()` is gone; `test_build.py` checks the
-  real clock is back. Docstrings, `seed/README.md`,
-  [[03-architecture]] § 1, [[04-current-state]] follow. Checked with
-  `workflow.tools.project_check` (no problems), 185 tests passed,
-  `docs_lint.py`; the review found nothing to fix, and the
-  whole-project look found no outgrown first line beyond those in
-  § Ideas. 76 (the server's time zone) is left; its fix now touches
-  one place.
 ## Parallel paths
 
 Dual code is allowed; **unnamed** dual code is not. Update this table
@@ -600,11 +552,11 @@ when a path is deleted, rewired, or reclassified.
 
 | # | Pair | Status | Where |
 |---|---|---|---|
-| P4 | Tree as text: indented labels vs ASCII tree | Deliberate, one per side | `project/node/tree_as_text.py` (`tree_lines()`, for the model) vs `ui/src/panes/canvas/copyAsText.ts` (clipboard); same walk, the model side cannot run in the browser and the clipboard should not need a server round trip |
-| P5 | Event kind → word: Logs titles vs day tally | Deliberate, different grain | `project/timeline.py` `GROUPS` ("Map") vs `project/current_state/build_current_state.py` `_TALLY_WORDS` ("added", "removed", "imported"); a new event type goes in both, or it shows as Other / other |
+| P4 | Tree as text: indented labels vs ASCII tree | Deliberate, one per side | `faculties/tree_text/tree_as_text.py` (`tree_lines()`, for the model) vs `screen/ui/src/panes/canvas/copyAsText.ts` (clipboard); same walk, the model side cannot run in the browser and the clipboard should not need a server round trip |
+| P5 | Event kind → word: Logs titles vs day tally | Deliberate, different grain | `center/timeline.py` `GROUPS` ("Map") vs `center/current_state/build_current_state.py` `_TALLY_WORDS` ("added", "removed", "imported"); a new event type goes in both, or it shows as Other / other |
 | P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `doors/model/client.py` `send_chat()` picks one by `CHAT_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
 | P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/screen/ui/` (`index.html`, `settings/*.html`, `demo/login.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
-| P10 | Short id for display: Python vs TypeScript | Deliberate, one per side | `backend/identity/ids.py` `short_id()` (the `/id` command) and `ui/src/ids.ts` `shortId()` (the map, Settings) both drop the kind and keep 8 characters (`SHORT_LENGTH`); the page shows ids without asking the server. A change to the length or form goes in both |
+| P10 | Short id for display: Python vs TypeScript | Deliberate, one per side | `center/identity/ids.py` `short_id()` (the `/id` command) and `screen/ui/src/ids.ts` `shortId()` (the map, Settings) both keep an id's first 8 characters (`SHORT_LENGTH`); the page shows ids without asking the server. A change to the length or form goes in both |
 ## How an item moves
 
 Ideas → Queue → Active → Done. An item can also go back (Queue → Ideas),
