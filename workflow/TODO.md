@@ -19,10 +19,7 @@ One item at a time.
     - Open: whether the chat is part of the hall or a faculty (in
       `project010-rust-core` it is a faculty; here the brief makes the
       project reachable through the chat, so the sketch keeps it in
-      the hall); whether ii only lists the imports against the
-      direction as known exceptions (8 files in `center/` importing
-      `doors/` or `desk/`, and `doors/browser/` importing
-      `screen/demo/`) or also removes them, which is new code
+      the hall)
 
     `app/` grouped by the principle's roles as `project010-rust-core`'s
     `crates/` is, to see the project with the same clarity before
@@ -81,7 +78,26 @@ One item at a time.
           lines reviewed (`REVIEW.md`).
     ii. A test of the import direction: the doors and the screen use
         the center, the center uses only the faculties, nothing uses
-        the tools.
+        the tools. The imports against it are listed as known
+        exceptions, not removed, which would be new code: 8 files in
+        `center/` importing `doors/` or `desk/`, and 2 in
+        `doors/browser/` importing `screen/`; removing them is a later
+        Step's work. What each role folder may use:
+        - `faculties/`: only itself
+        - `center/`: `faculties/`
+        - `doors/`, `desk/`, `screen/`: `center/`, `faculties/` and
+          each other, except `doors/` using `screen/`
+        - `tools/`: every role folder; no role folder uses `tools/`
+        a. This item: the answer for ii and the rule above.
+        b. `app/tools/test_import_direction.py`: each `.py` in the six
+           role folders read with `ast`, tests included; each import
+           checked against the rule; the exceptions listed in the file,
+           and each checked to still exist.
+        c. The test seen failing once, with one exception taken out.
+        d. pytest, ruff, `check_code_structure` and `project_check`.
+        e. Checked against this plan; the new file reviewed
+           (`REVIEW.md`); `docs/04-current-state.md` if it names the
+           tests.
     iii. A readme card per role folder, as `project010-rust-core`'s;
          `docs/03-architecture.md` § 1 in the worktree.
     iv. Shown to the user; chosen or dropped.
