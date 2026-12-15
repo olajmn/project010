@@ -32,7 +32,7 @@ What it needs: Python 3.14 and Node.js, and a language model through Ollama loca
 
 ## In the principle's words
 
-`app/` is held by the repository, beside `workflow/`, which serves the work on it and is not part of it. Relative to itself it is a nine, holding the role folders above; each folder's own words come with its readme (`workflow/TODO.md` 115 iii). `data/` and `demo_seed/` lie beyond Storage, and are not parts. `server.py` and the three deployment files are the setting, not parts; `tools/` holds tools.
+`app/` is held by the repository, beside `workflow/`, which serves the work on it and is not part of it. Relative to itself it is a nine, holding the role folders above; each folder's own words are in its readme. `data/` and `demo_seed/` lie beyond Storage, and are not parts. `server.py` and the three deployment files are the setting, not parts; `tools/` holds tools.
 
 ## Run it
 

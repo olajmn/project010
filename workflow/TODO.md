@@ -204,7 +204,7 @@ waits until it is chosen.
     - From: 104
 
     `ui/src/user/` is the UI's way in to the browser's storage
-    (`app/ui/README.md`), but five places outside it use the storage
+    (`app/screen/ui/README.md`), but five places outside it use the storage
     directly, for what the screen remembers: `shell/columnWidths.ts`,
     `shell/chatColumn.ts`, `panes/chat/currentState/`,
     `panes/canvas/zoomAndPan/frameControls.ts` and `demo/login.ts`.
@@ -286,7 +286,7 @@ waits until it is chosen.
     1. **Today:** JSON files under `app/data/`: per project a
        `current.json` (the project now) and an `events.jsonl` that only
        grows, and per account an `events.jsonl` of what it has had
-       (TODO 77, part B). Only `backend/storage/` reads or writes them
+       (TODO 77, part B). Only `doors/disk/` reads or writes them
        ([[03-architecture]] § 4), and "no database until a real need
        shows up" (§ 6).
     2. **What makes it needed:** several writers on one project at once
@@ -382,7 +382,7 @@ waits until it is chosen.
     the field for a node's name can be partly hidden while typing. The
     map could scroll that node into view.
 72. **Node id follow-ups** (Step, when needed) — ids are random UUIDv4
-    since 2026-10-24 (#78, `app/backend/project/node/README.md`). Open:
+    since 2026-10-24 (#78, `app/center/node/README.md`). Open:
     a node's details on the node itself (its ⋯ menu on the map: id,
     path, when made, its changes), the way 75 does it for projects and
     accounts; a Settings overview of every node's id (was 49) — purpose
@@ -453,7 +453,7 @@ waits until it is chosen.
     signs in and manages several accounts. Plan: `docs/auth-plan.md`;
     branch `auth`.
 60. **Demo limits** (Question) — whether the caps fit real use
-    (`app/backend/api/demo/settings.py`, [[demo]]).
+    (`app/screen/demo/settings.py`, [[demo]]).
 61. **Zero data retention for the demo's chat** (Question) — whether to
     require ZDR at OpenRouter ([[05-decisions]] #70).
 82. **The demo's large project lags when opened wide** (Question) —
@@ -680,8 +680,8 @@ when a path is deleted, rewired, or reclassified.
 |---|---|---|---|
 | P4 | Tree as text: indented labels vs ASCII tree | Deliberate, one per side | `project/node/tree_as_text.py` (`tree_lines()`, for the model) vs `ui/src/panes/canvas/copyAsText.ts` (clipboard); same walk, the model side cannot run in the browser and the clipboard should not need a server round trip |
 | P5 | Event kind → word: Logs titles vs day tally | Deliberate, different grain | `project/timeline.py` `GROUPS` ("Map") vs `project/current_state/build_current_state.py` `_TALLY_WORDS` ("added", "removed", "imported"); a new event type goes in both, or it shows as Other / other |
-| P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `backend/model/client.py` `send_chat()` picks one by `CHAT_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
-| P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/ui/` (`index.html`, `settings/*.html`, `demo/login.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
+| P8 | Chat model call: local Ollama vs hosted OpenRouter | Deliberate, one per environment | `doors/model/client.py` `send_chat()` picks one by `CHAT_PROVIDER`: `ollama.chat()` (default) or `openrouter.chat()` (public demo, [[05-decisions]] #70). Same model, temperature, and no-reasoning setting on both; a change to one (e.g. a new option) must be made in both |
+| P9 | Default theme: page script vs `theme.ts` | Deliberate, the script prevents a light flash | Every page in `app/screen/ui/` (`index.html`, `settings/*.html`, `demo/login.html`) sets `data-theme` in a small inline script before the CSS loads; `src/user/theme.ts` `getTheme()` decides the same default for the code. Dark unless the user chose light: a change to the default goes in both |
 | P10 | Short id for display: Python vs TypeScript | Deliberate, one per side | `backend/identity/ids.py` `short_id()` (the `/id` command) and `ui/src/ids.ts` `shortId()` (the map, Settings) both drop the kind and keep 8 characters (`SHORT_LENGTH`); the page shows ids without asking the server. A change to the length or form goes in both |
 ## How an item moves
 
