@@ -3,7 +3,7 @@ the rest of the system: nodes, change records, projects, and
 accounts. What an id promises: README.md here.
 """
 
-from backend.identity.ids import (
+from center.identity.ids import (
     new_account_id,
     new_change_id,
     new_node_id,

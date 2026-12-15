@@ -8,7 +8,7 @@ no model.
 #    - test_event_name()
 #    - test_to_event()
 
-from backend.project.timeline import event_name, to_event
+from center.timeline import event_name, to_event
 
 # 1. Tests
 

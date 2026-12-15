@@ -28,7 +28,7 @@ from unittest import mock
 
 import pytest
 
-from backend.model import client, openrouter
+from doors.model import client, openrouter
 
 # 1. The call
 
@@ -143,7 +143,7 @@ def test_default_provider_is_ollama(monkeypatch, reload_client) -> None:
     assert client.PROVIDER == "ollama"
     assert client.MODEL_IN_USE == client.MODEL == "qwen3.5:9b"
     with (
-        mock.patch("backend.model.openrouter.chat") as hosted,
+        mock.patch("doors.model.openrouter.chat") as hosted,
         mock.patch(
             "ollama.chat", return_value={"message": {"content": "local"}}
         ) as local,
@@ -160,7 +160,7 @@ def test_openrouter_provider(monkeypatch, reload_client) -> None:
     assert client.PROVIDER == "openrouter"
     assert client.MODEL_IN_USE == client.OPENROUTER_MODEL == "qwen/qwen3.5-9b"
     with (
-        mock.patch("backend.model.openrouter.chat", return_value="hosted") as hosted,
+        mock.patch("doors.model.openrouter.chat", return_value="hosted") as hosted,
         mock.patch("ollama.chat") as local,
     ):
         assert client.send_chat(MESSAGES) == "hosted"

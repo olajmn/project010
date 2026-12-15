@@ -4,17 +4,17 @@ User-authored writes on a project's nodes (the record's `nodes`). No model.
 add_map_node() — one node the user named (no LLM), at the
 root or under a parent_id.
 import_map_outline() — a whole pasted outline/ASCII tree,
-parsed by text_to_tree.py (no LLM), appended the same way.
+parsed by faculties/tree_text/text_to_tree.py (no LLM), appended the
+same way.
 import_map_folder() — a forest of names and paths, walked from a folder
-by the API (backend/api/folder/), appended the same way. Each node keeps
-its path.
+by doors/folders/, appended the same way. Each node keeps its path.
 remove_map_node() — drop a node by id (no LLM).
 move_map_node() — swap a node with the sibling above or below it,
 keeping its id and everything under it (no LLM).
 rename_map_node() — give a node a new label, keeping its id, so chat
 turns about it stay attached (workflow/docs/05-decisions.md #52, #71).
 
-New nodes get their ids from backend/identity/. Undo and redo are
+New nodes get their ids from center/identity/. Undo and redo are
 changes/undo.py, saved through the same save_map_edit().
 
 """
@@ -39,9 +39,9 @@ changes/undo.py, saved through the same save_map_edit().
 
 import copy
 
-from backend.identity import new_node_id
-from backend.project.changes import records
-from backend.project.node import (
+from center.changes import records
+from center.identity import new_node_id
+from center.node import (
     Node,
     count_nodes,
     find_node,
@@ -51,8 +51,8 @@ from backend.project.node import (
     sibling_label_clash,
     unique_sibling_label,
 )
-from backend.project.tree.text_to_tree import parse_outline
-from backend.storage.project_persistence import save_project
+from doors.disk.project_persistence import save_project
+from faculties.tree_text.text_to_tree import parse_outline
 
 # 1. Edits
 

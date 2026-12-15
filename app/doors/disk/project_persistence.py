@@ -2,7 +2,7 @@
 Saves and reads each project under data/projects/{id}/: current.json,
 the project now, and events.jsonl, its log.
 
-A new project's id comes from backend/identity/ and is also its folder
+A new project's id comes from center/identity/ and is also its folder
 name. Accounts live in accounts_persistence.py and are only referenced
 via optional account_id.
 """
@@ -29,11 +29,11 @@ via optional account_id.
 import shutil
 from pathlib import Path
 
-from backend.identity import new_project_id
-from backend.storage.clock import now_utc
-from backend.storage.json_file import read_json, write_json
-from backend.storage.jsonl import append_jsonl, read_jsonl
-from backend.storage.paths import DEFAULT_USER_ID, data_dir
+from center.identity import new_project_id
+from doors.disk.json_file import read_json, write_json
+from doors.disk.jsonl import append_jsonl, read_jsonl
+from doors.disk.paths import DEFAULT_USER_ID, data_dir
+from faculties.clock import now_utc
 
 # ============================================================
 # 1. Identity

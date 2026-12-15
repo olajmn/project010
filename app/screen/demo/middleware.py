@@ -17,7 +17,7 @@ from http import HTTPStatus
 
 from fastapi import Request, Response
 
-from backend.api.demo import check
+from screen.demo import check
 
 # 1. The guard
 

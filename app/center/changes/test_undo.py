@@ -13,9 +13,9 @@ where a visit's reach ends, and that the log still replays."""
 #    - test_a_removed_node_comes_back_in_its_place()
 #    - test_a_new_change_ends_redo()
 
-from backend.project.changes import records
-from backend.project.changes.replay import replay
-from backend.project.changes.undo import next_redo, next_undo, undo_state
+from center.changes import records
+from center.changes.replay import replay
+from center.changes.undo import next_redo, next_undo, undo_state
 
 # 1. Setup
 

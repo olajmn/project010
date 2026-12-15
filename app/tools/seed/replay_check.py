@@ -4,7 +4,7 @@ A tool that checks a data folder: each project's log, replayed
 (workflow/docs/05-decisions.md #83). Reads through the hall.
 
 Run from app/ to check every project under a data folder:
-    python -m backend.seed.replay_check data
+    python -m tools.seed.replay_check data
 """
 
 # Contents
@@ -18,14 +18,14 @@ Run from app/ to check every project under a data folder:
 import sys
 from pathlib import Path
 
-from backend.project.changes.replay import replay
-from backend.project.node import nodes_of
-from backend.project.record.resolver import (
+from center.changes.replay import replay
+from center.node import nodes_of
+from center.record.resolver import (
     get_history_for_project,
     get_latest_for_all_projects,
     get_latest_for_project,
 )
-from backend.storage import sandboxes
+from doors.disk import sandboxes
 
 # 1. The check
 

@@ -10,13 +10,13 @@ browser also selects the node from the chat response.
 #    - _USAGE
 #    - run()
 
-from backend.project.chat.commands.node_path import (
+from center.chat.commands.node_path import (
     args_after_command,
     path_segments,
     slash_path_error,
 )
-from backend.project.chat.commands.result import CommandResult
-from backend.project.node import find_node, id_at_path, nodes_of
+from center.chat.commands.result import CommandResult
+from center.node import find_node, id_at_path, nodes_of
 
 # 1. /select
 

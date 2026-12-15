@@ -1,12 +1,12 @@
 """
 Saved trees — data/saved_trees.json.
 
-A per-account library of structures (see project/saved_trees/). Plain
+A per-account library of structures (see desk/saved_trees/). Plain
 records, no history: {id, name, account_id, saved_at, source, tree}.
 
 Tree ids (`t1`, `t2`, …) are never reused: the file keeps an `id_hi`
 high-water mark, so a deleted tree's id stays retired. (Node ids are a
-different kind: random, from backend/identity/.)
+different kind: random, from center/identity/.)
 """
 
 # Contents
@@ -24,9 +24,9 @@ different kind: random, from backend/identity/.)
 
 from pathlib import Path
 
-from backend.storage.clock import now_utc
-from backend.storage.json_file import read_json, write_json
-from backend.storage.paths import data_dir
+from doors.disk.json_file import read_json, write_json
+from doors.disk.paths import data_dir
+from faculties.clock import now_utc
 
 # ============================================================
 # 1. File

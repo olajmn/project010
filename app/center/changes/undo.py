@@ -31,11 +31,11 @@ saved like any map edit (tree/edit_map.py). No model call.
 
 import copy
 
-from backend.project.changes import records
-from backend.project.changes.replay import apply_change
-from backend.project.node import nodes_of
-from backend.project.tree.edit_map import save_map_edit
-from backend.storage.project_persistence import load_project_events
+from center.changes import records
+from center.changes.replay import apply_change
+from center.node import nodes_of
+from center.tree.edit_map import save_map_edit
+from doors.disk.project_persistence import load_project_events
 
 # ============================================================
 # 1. The stack

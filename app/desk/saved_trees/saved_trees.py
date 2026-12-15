@@ -1,7 +1,7 @@
 """Save a node's subtree as structure, list an account's saved trees,
 insert one under a node, delete one. No model call.
 
-Storage is backend/storage/saved_trees_persistence.py; inserting goes
+Storage is doors/disk/saved_trees_persistence.py; inserting goes
 through edit_map.import_map_outline(), the same path as Paste, so
 fresh ids and sibling-label numbering come from there.
 """
@@ -15,9 +15,9 @@ fresh ids and sibling-label numbering come from there.
 #    - insert_saved_tree()
 #    - remove_saved_tree()
 
-from backend.project.node import find_node, nodes_of, structure_of
-from backend.project.tree.edit_map import import_map_outline
-from backend.storage.saved_trees_persistence import (
+from center.node import find_node, nodes_of, structure_of
+from center.tree.edit_map import import_map_outline
+from doors.disk.saved_trees_persistence import (
     add_saved_tree,
     delete_saved_tree,
     get_saved_tree,

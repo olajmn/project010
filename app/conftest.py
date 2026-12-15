@@ -24,13 +24,13 @@ import urllib.request
 import pytest
 import uvicorn
 
-from backend.api import demo
-from backend.api.app import app
-from backend.api.demo import check, settings
-from backend.api.demo.limits import RateLimit
-from backend.api.demo.sessions import Sessions
-from backend.storage import paths as storage_paths
-from backend.storage import sandboxes
+from doors.browser.app import app
+from doors.disk import paths as storage_paths
+from doors.disk import sandboxes
+from screen import demo
+from screen.demo import check, settings
+from screen.demo.limits import RateLimit
+from screen.demo.sessions import Sessions
 
 # 1. Fixtures
 

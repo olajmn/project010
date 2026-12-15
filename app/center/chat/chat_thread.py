@@ -19,7 +19,7 @@ conversation.past_turns().
 #    - _rename_note()
 #    - _at()
 
-from backend.project.node import find_path, path_label
+from center.node import find_path, path_label
 
 # 1. The thread
 

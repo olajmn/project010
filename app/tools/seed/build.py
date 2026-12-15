@@ -14,7 +14,7 @@ Dates move forward by whole weeks so the story ends on the last working
 day before today; rerun it when they grow old. Ids are new on every run.
 
 Run from app/, into a folder that does not exist yet:
-    python -m backend.seed.build demo_seed.new
+    python -m tools.seed.build demo_seed.new
 """
 
 # Contents
@@ -45,24 +45,24 @@ from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from backend.project.accounts.accounts import create_account
-from backend.project.chat.reply import save_chat_turn
-from backend.project.node import id_at_path, nodes_of
-from backend.project.record.lifecycle import create_project
-from backend.project.record.resolver import get_latest_for_project
-from backend.project.saved_trees.saved_trees import save_tree_from_node
-from backend.project.tree.edit_map import (
+from center.chat.reply import save_chat_turn
+from center.node import id_at_path, nodes_of
+from center.record.lifecycle import create_project
+from center.record.resolver import get_latest_for_project
+from center.tree.edit_map import (
     add_map_node,
     import_map_outline,
     move_map_node,
     remove_map_node,
     rename_map_node,
 )
-from backend.seed import story
-from backend.seed.replay_check import mismatch
-from backend.storage import sandboxes
-from backend.storage.clock import as_text
-from backend.storage.clock import use as use_clock
+from desk.accounts.accounts import create_account
+from desk.saved_trees.saved_trees import save_tree_from_node
+from doors.disk import sandboxes
+from faculties.clock import as_text
+from faculties.clock import use as use_clock
+from tools.seed import story
+from tools.seed.replay_check import mismatch
 
 # ============================================================
 # 1. Time
@@ -215,7 +215,7 @@ def _node_id(latest: dict, path: str) -> str:
 
 def main(argv: list[str]) -> int:
     if len(argv) != 1:
-        print("usage: python -m backend.seed.build <new folder>")
+        print("usage: python -m tools.seed.build <new folder>")
         return 2
     build(Path(argv[0]), date.today())
     print(f"built {argv[0]}")

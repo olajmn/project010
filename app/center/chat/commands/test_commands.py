@@ -16,9 +16,9 @@
 #    - test_id_shows_selected_node_or_toggles_map()
 #    - test_clashing_sibling_label_is_numbered()
 
-import backend.project.tree.edit_map as edit_map
-from backend.project.chat.commands import add as add_mod
-from backend.project.chat.commands import try_command
+import center.tree.edit_map as edit_map
+from center.chat.commands import add as add_mod
+from center.chat.commands import try_command
 
 # 1. Setup
 

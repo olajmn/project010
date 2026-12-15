@@ -41,10 +41,10 @@ given to the chat's model (`current_state_text()`, `changes_text()`,
 from collections import Counter
 from datetime import date, datetime, timedelta
 
-from backend.project.changes.describe import describe_changes
-from backend.project.node import count_nodes, nodes_of
-from backend.project.timeline import to_event
-from backend.storage import clock
+from center.changes.describe import describe_changes
+from center.node import count_nodes, nodes_of
+from center.timeline import to_event
+from faculties import clock
 
 # ============================================================
 # 1. Settings

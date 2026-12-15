@@ -9,14 +9,14 @@ whether an account still holds any.
 #    - set_project_user()
 #    - holds_projects()
 
-from backend.project.accounts.account_log import record_transfer
-from backend.project.node import nodes_of
-from backend.project.record.resolver import (
+from center.node import nodes_of
+from center.record.resolver import (
     get_latest_for_all_projects,
     get_latest_for_project,
 )
-from backend.storage.accounts_persistence import get_account
-from backend.storage.project_persistence import save_project
+from desk.accounts.account_log import record_transfer
+from doors.disk.accounts_persistence import get_account
+from doors.disk.project_persistence import save_project
 
 # 1. Holding a project
 

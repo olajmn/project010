@@ -20,11 +20,11 @@ Details page in Settings shows. See workflow/docs/04-current-state.md § 2.
 #    - project_timeline()
 #    - to_event()
 
-from backend.project.record.resolver import (
+from center.record.resolver import (
     get_history_for_project,
     get_latest_for_project,
 )
-from backend.storage.project_persistence import record_project_id
+from doors.disk.project_persistence import record_project_id
 
 # ============================================================
 # 1. What happened

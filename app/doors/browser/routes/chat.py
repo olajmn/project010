@@ -16,10 +16,10 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body
 
-from backend.api.answers_to_browser import project_view
-from backend.api.request_bodies import ChatMessage
-from backend.api.routes.common import clean, fail, load_project
-from backend.project.chat.reply import reply
+from center.chat.reply import reply
+from doors.browser.answers_to_browser import project_view
+from doors.browser.request_bodies import ChatMessage
+from doors.browser.routes.common import clean, fail, load_project
 
 # 1. Routes
 

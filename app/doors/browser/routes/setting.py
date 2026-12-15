@@ -16,11 +16,11 @@ Not the hall's; read from api/demo/, model/client.py and api/folder/
 
 from fastapi import APIRouter
 
-from backend.api import demo
-from backend.api.answers_to_browser import active_projects
-from backend.api.folder import choose_folder
-from backend.api.routes.common import fail
-from backend.model.client import MODEL_IN_USE, PROVIDER, TEMPERATURE
+from doors.browser.answers_to_browser import active_projects
+from doors.browser.routes.common import fail
+from doors.folders import choose_folder
+from doors.model.client import MODEL_IN_USE, PROVIDER, TEMPERATURE
+from screen import demo
 
 # 1. Routes
 

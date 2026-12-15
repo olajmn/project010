@@ -11,8 +11,8 @@ the time of each change, never ids, and long lists cut with a note."""
 #    - test_each_kind_names_its_nodes_and_where()
 #    - test_a_long_list_is_cut_with_a_note()
 
-from backend.project.changes import records
-from backend.project.changes.describe import MAX_NAMES, describe_changes
+from center.changes import records
+from center.changes.describe import MAX_NAMES, describe_changes
 
 # 1. Setup
 

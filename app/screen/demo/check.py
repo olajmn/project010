@@ -45,10 +45,10 @@ import re
 from http.cookies import CookieError, SimpleCookie
 from typing import Any, BinaryIO, Protocol
 
-from backend.api.demo import settings
-from backend.api.demo.limits import RateLimit
-from backend.api.demo.sessions import Session, Sessions
-from backend.storage import sandboxes
+from doors.disk import sandboxes
+from screen.demo import settings
+from screen.demo.limits import RateLimit
+from screen.demo.sessions import Session, Sessions
 
 # ============================================================
 # 1. State

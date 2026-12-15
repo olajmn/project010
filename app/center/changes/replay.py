@@ -3,7 +3,7 @@ Replay: the tree rebuilt from empty by applying a project's change
 records (records.py) in log order. The log is the account of what
 happened; current.json is its quick answer
 (workflow/docs/05-decisions.md #83). The check that the two agree is
-the tool backend/seed/replay_check.py.
+the tool tools/seed/replay_check.py.
 """
 
 # Contents
@@ -17,7 +17,7 @@ the tool backend/seed/replay_check.py.
 
 import copy
 
-from backend.project.node import find_path
+from center.node import find_path
 
 # 1. Replay
 

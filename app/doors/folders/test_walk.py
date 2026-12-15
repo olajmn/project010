@@ -8,7 +8,7 @@
 
 import pytest
 
-from backend.api.folder.walk import folder_tree
+from doors.folders.walk import folder_tree
 
 # 1. Tests
 

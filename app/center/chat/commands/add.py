@@ -14,14 +14,14 @@ No model. Uses edit_map.add_map_node. Parse:
 #    - run()
 #    - _resolve()
 
-from backend.project.chat.commands.node_path import (
+from center.chat.commands.node_path import (
     args_after_command,
     path_segments,
     slash_path_error,
 )
-from backend.project.chat.commands.result import CommandResult
-from backend.project.node import find_node, id_at_path, nodes_of
-from backend.project.tree.edit_map import add_map_node
+from center.chat.commands.result import CommandResult
+from center.node import find_node, id_at_path, nodes_of
+from center.tree.edit_map import add_map_node
 
 # 1. /add
 

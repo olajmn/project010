@@ -23,7 +23,7 @@
 
 import pytest
 
-from backend.project.tree.text_to_tree import parse_outline
+from faculties.tree_text.text_to_tree import parse_outline
 
 # 1. Setup
 

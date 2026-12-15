@@ -20,7 +20,7 @@
 #    - test_parents_with_the_same_label_show_one_level_more()
 #    - test_turns_carry_their_full_path()
 
-from backend.project.chat.chat_thread import thread_messages
+from center.chat.chat_thread import thread_messages
 
 # 1. Turns
 

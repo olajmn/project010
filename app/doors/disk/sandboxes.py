@@ -10,7 +10,7 @@ Outside demo mode nothing calls use(), so current() is None and storage
 uses data/ as always. The seed tools point it at the folder they build
 or check with use_folder().
 
-Each server thread answers one request at a time and backend/api/demo/
+Each server thread answers one request at a time and screen/demo/
 calls use() at the start of every demo request, so the value never
 carries over to another visitor's request.
 """
@@ -80,7 +80,7 @@ def use(sandbox_id: str | None) -> None:
 
 def use_folder(folder: Path | None) -> None:
     """Point storage at any data folder (None: data/). For the tools in
-    backend/seed/, which build or check a data folder by path; the
+    tools/seed/, which build or check a data folder by path; the
     server only calls use()."""
     _current.set(folder)
 

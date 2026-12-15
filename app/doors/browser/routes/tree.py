@@ -20,15 +20,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body
 
-from backend.api.folder import folder_tree
-from backend.api.request_bodies import (
-    AddFolder,
-    AddNode,
-    ImportOutline,
-    TextBody,
-)
-from backend.api.routes.common import clean, fail, load_project, map_change, text
-from backend.project.tree.edit_map import (
+from center.tree.edit_map import (
     add_map_node,
     import_map_folder,
     import_map_outline,
@@ -36,7 +28,15 @@ from backend.project.tree.edit_map import (
     remove_map_node,
     rename_map_node,
 )
-from backend.project.tree.text_to_tree import parse_outline
+from doors.browser.request_bodies import (
+    AddFolder,
+    AddNode,
+    ImportOutline,
+    TextBody,
+)
+from doors.browser.routes.common import clean, fail, load_project, map_change, text
+from doors.folders import folder_tree
+from faculties.tree_text.text_to_tree import parse_outline
 
 # 1. Routes
 

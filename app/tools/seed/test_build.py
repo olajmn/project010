@@ -11,9 +11,9 @@ whole weeks."""
 import json
 from datetime import UTC, date, datetime, timedelta
 
-from backend.seed.build import WRITTEN_FOR, build
-from backend.seed.story import PROJECTS
-from backend.storage import clock
+from faculties import clock
+from tools.seed.build import WRITTEN_FOR, build
+from tools.seed.story import PROJECTS
 
 # 1. Tests
 

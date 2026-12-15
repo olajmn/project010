@@ -1,12 +1,12 @@
 """Project node — the one unit of the family tree (parent/child).
 
 Not the visual map. tree/ writes nodes; chat talks about nodes; this
-package defines what one node is (`node.py`) and the tree-as-text walk
-(`tree_as_text.py`). Node ids are made in backend/identity/, with every
-other id.
+package defines what one node is (`node.py`), and passes on the
+tree-as-text walk from faculties/tree_text/tree_as_text.py. Node ids are
+made in center/identity/, with every other id.
 """
 
-from backend.project.node.node import (
+from center.node.node import (
     Node,
     count_nodes,
     from_nested_labels,
@@ -15,7 +15,7 @@ from backend.project.node.node import (
     structure_of,
     unique_sibling_label,
 )
-from backend.project.node.tree_as_text import (
+from faculties.tree_text.tree_as_text import (
     find_node,
     find_path,
     id_at_path,

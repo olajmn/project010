@@ -17,19 +17,19 @@ reload. The whole path and its rules: workflow/docs/chat.md.
 #    - reply()
 #    - save_chat_turn()
 
-from backend.model.budget import fit_to_budget
-from backend.model.client import PROMPT_TOKENS, send_chat
-from backend.project.chat.commands import try_command
-from backend.project.chat.conversation import build_messages
-from backend.project.current_state.build_current_state import (
+from center.chat.commands import try_command
+from center.chat.conversation import build_messages
+from center.current_state.build_current_state import (
     build_current_state,
     changes_text,
     current_state_text,
 )
-from backend.project.node import find_node, nodes_of
-from backend.project.record.resolver import get_history_for_project
-from backend.storage.clock import now_utc
-from backend.storage.project_persistence import save_project
+from center.node import find_node, nodes_of
+from center.record.resolver import get_history_for_project
+from doors.disk.project_persistence import save_project
+from doors.model.client import PROMPT_TOKENS, send_chat
+from faculties.budget import fit_to_budget
+from faculties.clock import now_utc
 
 # 1. A chat turn
 
@@ -126,7 +126,7 @@ def save_chat_turn(
 ) -> dict:
     """Keep the map as it is; store the turn's message and reply in their
     own fields, which chat_thread.py and conversation.py
-    read. The one way a chat turn is saved (also by backend/seed/)."""
+    read. The one way a chat turn is saved (also by tools/seed/)."""
     return save_project(
         latest.get("name") or "",
         nodes_of(latest),

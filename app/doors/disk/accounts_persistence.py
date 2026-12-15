@@ -1,9 +1,9 @@
 """
 Accounts — data/accounts.json. An account's id comes from
-backend/identity/.
+center/identity/.
 
 Project current + events live in project_persistence.py. Shared roots
-(DATA_DIR, …) live in paths.py, the time in clock.py.
+(DATA_DIR, …) live in paths.py, the time in faculties/clock.py.
 
 An account is a plain {id, text, created_at} record — no history of
 its own here; what it has had is its log (account_log_persistence.py).
@@ -15,7 +15,7 @@ operator of this app, not the multi-account filter.
 
 Permanent delete leaves a tombstone ({id, user_id, deleted, deleted_at})
 so the deletion stays on record. Refusing to delete an account that still
-holds projects is the caller's (project/accounts/accounts.py).
+holds projects is the caller's (desk/accounts/accounts.py).
 Tombstones are invisible to every other function here.
 """
 
@@ -36,10 +36,10 @@ Tombstones are invisible to every other function here.
 
 from pathlib import Path
 
-from backend.identity import new_account_id
-from backend.storage.clock import now_utc
-from backend.storage.json_file import read_json, write_json
-from backend.storage.paths import DEFAULT_USER_ID, data_dir
+from center.identity import new_account_id
+from doors.disk.json_file import read_json, write_json
+from doors.disk.paths import DEFAULT_USER_ID, data_dir
+from faculties.clock import now_utc
 
 # ============================================================
 # 1. Accounts (accounts.json)

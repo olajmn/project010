@@ -22,7 +22,7 @@ model.
 
 from datetime import UTC, datetime
 
-from backend.project.current_state.build_current_state import (
+from center.current_state.build_current_state import (
     build_current_state,
     changes_on_day_text,
     changes_text,

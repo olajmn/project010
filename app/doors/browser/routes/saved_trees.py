@@ -16,15 +16,15 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body
 
-from backend.api.answers_to_browser import saved_tree_view
-from backend.api.request_bodies import InsertTree
-from backend.api.routes.common import clean, fail, load_project, map_change
-from backend.project.saved_trees import (
+from desk.saved_trees import (
     insert_saved_tree,
     remove_saved_tree,
     save_tree_from_node,
     saved_trees_for,
 )
+from doors.browser.answers_to_browser import saved_tree_view
+from doors.browser.request_bodies import InsertTree
+from doors.browser.routes.common import clean, fail, load_project, map_change
 
 # 1. Routes
 

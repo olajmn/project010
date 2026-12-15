@@ -25,10 +25,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, PlainTextResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from backend.api import demo
-from backend.api.demo.middleware import demo_guard
-from backend.api.files_to_browser import CONTENT_TYPES, find_file
-from backend.api.routes import (
+from doors.browser.files_to_browser import CONTENT_TYPES, find_file
+from doors.browser.routes import (
     accounts,
     changes,
     chat,
@@ -37,7 +35,9 @@ from backend.api.routes import (
     setting,
     tree,
 )
-from backend.api.routes.common import fail
+from doors.browser.routes.common import fail
+from screen import demo
+from screen.demo.middleware import demo_guard
 
 # ============================================================
 # 1. App and errors

@@ -16,8 +16,8 @@ app (conftest.py), middleware included."""
 #    - test_sandbox_deleted_on_logout()
 #    - test_start_project_is_found_by_name()
 
-from backend.api.demo import check
-from backend.project.chat import reply as reply_module
+from center.chat import reply as reply_module
+from screen.demo import check
 
 # 1. Setup
 
@@ -97,7 +97,7 @@ def test_sandbox_deleted_on_logout(demo_api) -> None:
 
 
 def test_start_project_is_found_by_name(demo_api, monkeypatch) -> None:
-    from backend.api import demo
+    from screen import demo
 
     login(demo_api)
     pid = demo_api.post("/api/projects", {"text": "Start here", "account_id": "1"})[1][

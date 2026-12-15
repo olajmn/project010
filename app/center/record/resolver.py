@@ -2,7 +2,7 @@
 Reads a project's log and current record, and every project's current
 record, through project_persistence; writes nothing.
 
-A project's id is made in backend/identity/ when it is first saved
+A project's id is made in center/identity/ when it is first saved
 (project_persistence.save_project()); identity is that id, not the
 project's display name (workflow/docs/05-decisions.md #81).
 """
@@ -17,7 +17,7 @@ project's display name (workflow/docs/05-decisions.md #81).
 
 from datetime import datetime
 
-from backend.storage.project_persistence import (
+from doors.disk.project_persistence import (
     load_all_currents,
     load_current,
     load_project_events,

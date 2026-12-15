@@ -20,8 +20,8 @@ lines are written, and when, is account_log.py's (project/accounts/).
 import shutil
 from pathlib import Path
 
-from backend.storage.jsonl import append_jsonl, read_jsonl
-from backend.storage.paths import data_dir
+from doors.disk.jsonl import append_jsonl, read_jsonl
+from doors.disk.paths import data_dir
 
 # ============================================================
 # 1. Account logs (accounts/{id}/events.jsonl)

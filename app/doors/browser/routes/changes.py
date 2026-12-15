@@ -13,9 +13,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body
 
-from backend.api.request_bodies import UndoRedo
-from backend.api.routes.common import load_project, map_change
-from backend.project.changes.undo import redo_map_change, undo_map_change
+from center.changes.undo import redo_map_change, undo_map_change
+from doors.browser.request_bodies import UndoRedo
+from doors.browser.routes.common import load_project, map_change
 
 # 1. Routes
 

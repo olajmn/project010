@@ -20,9 +20,9 @@
 
 import pytest
 
-import backend.project.tree.edit_map as edit_map
-import backend.storage.paths as storage_paths
-from backend.project.saved_trees import (
+import center.tree.edit_map as edit_map
+import doors.disk.paths as storage_paths
+from desk.saved_trees import (
     insert_saved_tree,
     remove_saved_tree,
     save_tree_from_node,

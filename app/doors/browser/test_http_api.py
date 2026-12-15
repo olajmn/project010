@@ -58,7 +58,7 @@ HTTP, so they hold for any implementation of the same routes.
 
 import pytest
 
-from backend.project.chat import reply as reply_module
+from center.chat import reply as reply_module
 
 # 1. Setup
 

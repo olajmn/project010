@@ -11,7 +11,7 @@ import uuid
 
 import pytest
 
-from backend.identity import (
+from center.identity import (
     new_account_id,
     new_change_id,
     new_node_id,

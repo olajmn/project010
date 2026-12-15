@@ -14,9 +14,9 @@ request's text and project.
 
 from fastapi import HTTPException
 
-from backend.api.answers_to_browser import project_view
-from backend.api.request_bodies import TextBody
-from backend.project.record.resolver import get_latest_for_project
+from center.record.resolver import get_latest_for_project
+from doors.browser.answers_to_browser import project_view
+from doors.browser.request_bodies import TextBody
 
 # 1. Shared by the routes
 

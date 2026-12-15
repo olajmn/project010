@@ -14,8 +14,8 @@ that does not fit the tree is refused."""
 
 import pytest
 
-from backend.project.changes import records
-from backend.project.changes.replay import replay
+from center.changes import records
+from center.changes.replay import replay
 
 # 1. Setup
 

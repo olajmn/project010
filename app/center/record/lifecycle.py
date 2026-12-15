@@ -21,17 +21,17 @@ later is set_project_user() in project/accounts/project_account.py.
 
 import re
 
-from backend.project.accounts.account_log import record_project_event
-from backend.project.node import nodes_of
-from backend.project.record.resolver import (
+from center.node import nodes_of
+from center.record.resolver import (
     get_latest_for_all_projects,
     get_latest_for_project,
 )
-from backend.storage.accounts_persistence import get_account
-from backend.storage.project_persistence import (
+from desk.accounts.account_log import record_project_event
+from doors.disk.accounts_persistence import get_account
+from doors.disk.project_persistence import (
     delete_project as erase_project_store,
 )
-from backend.storage.project_persistence import (
+from doors.disk.project_persistence import (
     save_project,
 )
 

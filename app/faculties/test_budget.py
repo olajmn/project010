@@ -12,7 +12,7 @@
 #    - test_instructions_and_background_are_never_cut()
 #    - test_a_prompt_too_large_even_alone_is_reported()
 
-from backend.model.budget import estimate_tokens, fit_to_budget
+from faculties.budget import estimate_tokens, fit_to_budget
 
 # 1. Setup
 

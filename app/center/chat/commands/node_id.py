@@ -1,7 +1,7 @@
 """/id — show node identity behind the labels.
 
 With a node selected: reply with that node's short id (its first
-characters, backend/identity/) and label path.
+characters, center/identity/) and label path.
 Without one: tell the browser to switch the whole map between showing
 ids and labels (a display toggle only; nothing about the tree changes,
 and the tree is not dumped into the thread — workflow/docs/05-decisions.md #48).
@@ -14,9 +14,9 @@ No model.
 #    - _TOGGLED
 #    - run()
 
-from backend.identity import short_id
-from backend.project.chat.commands.result import CommandResult
-from backend.project.node import find_path, nodes_of, path_label
+from center.chat.commands.result import CommandResult
+from center.identity import short_id
+from center.node import find_path, nodes_of, path_label
 
 # 1. /id
 

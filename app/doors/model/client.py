@@ -38,7 +38,7 @@ import os
 
 import ollama
 
-from backend.model import openrouter
+from doors.model import openrouter
 
 # 1. Settings
 

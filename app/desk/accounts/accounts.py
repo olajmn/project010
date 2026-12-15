@@ -20,9 +20,9 @@ storage/accounts_persistence.py; their log is account_log.py.
 #    - StillHoldsProjects
 #    - delete_account()
 
-from backend.project.accounts.project_account import holds_projects
-from backend.storage import accounts_persistence as store
-from backend.storage.account_log_persistence import delete_account_log
+from desk.accounts.project_account import holds_projects
+from doors.disk import accounts_persistence as store
+from doors.disk.account_log_persistence import delete_account_log
 
 # ============================================================
 # 1. Reading

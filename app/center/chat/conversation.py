@@ -33,20 +33,20 @@ No model call, nothing saved. The rules it keeps: workflow/docs/chat.md.
 #    - _day_tag()
 #    - _with_focus()
 
-from backend.model.budget import CHARS_PER_TOKEN
-from backend.model.client import PROMPT_TOKENS
-from backend.project.chat.chat_prompt import BEHAVIOR, EXAMPLES, LIMITS, ROLE, TASK
-from backend.project.current_state.build_current_state import (
+from center.chat.chat_prompt import BEHAVIOR, EXAMPLES, LIMITS, ROLE, TASK
+from center.current_state.build_current_state import (
     changes_on_day_text,
     day_name,
 )
-from backend.project.node import (
+from center.node import (
     find_path,
     nodes_of,
     path_label,
     path_lines,
     tree_lines,
 )
+from doors.model.client import PROMPT_TOKENS
+from faculties.budget import CHARS_PER_TOKEN
 
 # 1. Settings
 

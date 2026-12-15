@@ -17,11 +17,11 @@ no product rules.
 #    - map_tree()
 #    - _node()
 
-from backend.project.changes.undo import undo_state
-from backend.project.chat.chat_thread import thread_messages
-from backend.project.current_state.build_current_state import build_current_state
-from backend.project.node import count_nodes, nodes_of
-from backend.project.record.resolver import (
+from center.changes.undo import undo_state
+from center.chat.chat_thread import thread_messages
+from center.current_state.build_current_state import build_current_state
+from center.node import count_nodes, nodes_of
+from center.record.resolver import (
     created_at_key,
     get_history_for_project,
     get_latest_for_all_projects,

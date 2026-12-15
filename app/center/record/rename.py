@@ -10,9 +10,9 @@ timeline keeps every name it has had. The chat does not show it.
 # 1. Renaming
 #    - rename_project()
 
-from backend.project.node import nodes_of
-from backend.project.record.resolver import get_latest_for_project
-from backend.storage.project_persistence import save_project
+from center.node import nodes_of
+from center.record.resolver import get_latest_for_project
+from doors.disk.project_persistence import save_project
 
 # 1. Renaming
 

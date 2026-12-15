@@ -18,18 +18,18 @@ a temporary folder; no model.
 
 import pytest
 
-from backend.project.accounts.account_log import account_log
-from backend.project.accounts.project_account import set_project_user
-from backend.project.record.lifecycle import (
+from center.record.lifecycle import (
     cancel_project,
     create_project,
     delete_project,
     restore_project,
 )
-from backend.project.record.rename import rename_project
-from backend.storage import accounts_persistence as ap
-from backend.storage import paths as storage_paths
-from backend.storage.account_log_persistence import (
+from center.record.rename import rename_project
+from desk.accounts.account_log import account_log
+from desk.accounts.project_account import set_project_user
+from doors.disk import accounts_persistence as ap
+from doors.disk import paths as storage_paths
+from doors.disk.account_log_persistence import (
     append_account_event,
     load_account_events,
 )

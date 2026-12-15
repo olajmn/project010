@@ -4,7 +4,7 @@ the edit can be replayed, reversed, or described in full
 (workflow/docs/05-decisions.md #80). A record names nodes by id and holds
 whole nodes, never only labels.
 
-Every record has its own `id` (from `new_change_id()` in backend/identity/),
+Every record has its own `id` (from `new_change_id()` in center/identity/),
 so an undo can name the change it reverses. Shapes, by `op`:
 - add: `parent` (its id, None at the top), `index` (place of the first
   node among its siblings), `nodes` (every node added, whole, with ids).
@@ -36,7 +36,7 @@ came from changes later.
 
 import copy
 
-from backend.identity import new_change_id
+from center.identity import new_change_id
 
 # 1. Records
 

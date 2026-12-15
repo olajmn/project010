@@ -20,21 +20,21 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body
 
-from backend.api.answers_to_browser import (
-    active_projects,
-    archived_projects,
-    project_view,
-)
-from backend.api.request_bodies import CreateProject, TextBody
-from backend.api.routes.common import fail, load_project, text
-from backend.project.record.lifecycle import (
+from center.record.lifecycle import (
     cancel_project,
     create_project,
     delete_project,
     restore_project,
 )
-from backend.project.record.rename import rename_project
-from backend.project.timeline import project_timeline
+from center.record.rename import rename_project
+from center.timeline import project_timeline
+from doors.browser.answers_to_browser import (
+    active_projects,
+    archived_projects,
+    project_view,
+)
+from doors.browser.request_bodies import CreateProject, TextBody
+from doors.browser.routes.common import fail, load_project, text
 
 # 1. Routes
 

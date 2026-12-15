@@ -28,7 +28,7 @@ move_map_node() and rename_map_node() - no files, no model.
 
 import pytest
 
-import backend.project.tree.edit_map as edit_map
+import center.tree.edit_map as edit_map
 
 # 1. Edits
 

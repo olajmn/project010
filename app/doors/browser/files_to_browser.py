@@ -1,6 +1,6 @@
 """
 Finds the app's own files for the browser: the HTML pages, JavaScript,
-and CSS from app/ui/. app.py sends them as they are — no data, no model.
+and CSS from app/screen/ui/. app.py sends them as they are — no data, no model.
 """
 
 # Contents
@@ -18,8 +18,8 @@ from pathlib import Path
 # 1. Settings
 # ============================================================
 
-# app/ui — parents: api -> backend -> app
-UI_DIR = (Path(__file__).resolve().parents[2] / "ui").resolve()
+# app/screen/ui — parents: browser -> doors -> app
+UI_DIR = (Path(__file__).resolve().parents[2] / "screen" / "ui").resolve()
 
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",

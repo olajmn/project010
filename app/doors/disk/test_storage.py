@@ -31,9 +31,9 @@ import uuid
 
 import pytest
 
-from backend.storage import accounts_persistence as ap
-from backend.storage import paths as storage_paths
-from backend.storage import project_persistence as pp
+from doors.disk import accounts_persistence as ap
+from doors.disk import paths as storage_paths
+from doors.disk import project_persistence as pp
 
 # 1. Setup
 
@@ -168,7 +168,7 @@ def test_project_erase() -> None:
 
 
 def test_empty_create_name_becomes_next_new_project() -> None:
-    from backend.project.record.lifecycle import cancel_project, create_project
+    from center.record.lifecycle import cancel_project, create_project
 
     a, b, c = (ap.save_account(text)["id"] for text in ("A", "B", "C"))
     assert create_project("", a)["name"] == "New project 1"
@@ -182,7 +182,7 @@ def test_empty_create_name_becomes_next_new_project() -> None:
 
 
 def test_a_project_is_never_made_without_an_account(data_dir) -> None:
-    from backend.project.record.lifecycle import create_project
+    from center.record.lifecycle import create_project
 
     archived = ap.save_account("Old")["id"]
     ap.archive_account(archived)
@@ -208,7 +208,7 @@ def test_a_change_record_goes_to_the_log_not_the_current_state() -> None:
 
 
 def test_an_account_log_is_appended_read_and_erased(data_dir) -> None:
-    from backend.storage import account_log_persistence as alp
+    from doors.disk import account_log_persistence as alp
 
     assert alp.load_account_events("a1") == []
     alp.append_account_event("a1", {"event": "project_created", "project": "P"})

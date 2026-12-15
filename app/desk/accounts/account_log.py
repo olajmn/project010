@@ -17,12 +17,12 @@ storage/account_log_persistence.py.
 #    - KINDS
 #    - account_log()
 
-from backend.storage.account_log_persistence import (
+from doors.disk.account_log_persistence import (
     append_account_event,
     load_account_events,
 )
-from backend.storage.clock import now_utc
-from backend.storage.paths import DEFAULT_USER_ID
+from doors.disk.paths import DEFAULT_USER_ID
+from faculties.clock import now_utc
 
 # ============================================================
 # 1. Writing

@@ -10,10 +10,10 @@
 
 from collections.abc import Callable
 
-from backend.project.chat.commands.add import run as run_add
-from backend.project.chat.commands.node_id import run as run_id
-from backend.project.chat.commands.result import CommandResult
-from backend.project.chat.commands.select import run as run_select
+from center.chat.commands.add import run as run_add
+from center.chat.commands.node_id import run as run_id
+from center.chat.commands.result import CommandResult
+from center.chat.commands.select import run as run_select
 
 # 1. Finding a command
 

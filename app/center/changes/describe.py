@@ -16,8 +16,8 @@ note. Logs keeps its own short sentences (timeline.py).
 #    - _place()
 #    - _names()
 
-from backend.project.changes.replay import apply_change, children_of
-from backend.project.node import count_nodes, find_path
+from center.changes.replay import apply_change, children_of
+from center.node import count_nodes, find_path
 
 # 1. Describing changes
 

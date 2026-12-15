@@ -21,11 +21,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Body
 
-from backend.api.answers_to_browser import account_view, project_view
-from backend.api.request_bodies import ProjectOwner, TextBody
-from backend.api.routes.common import fail, text
-from backend.project.accounts.account_log import account_log
-from backend.project.accounts.accounts import (
+from desk.accounts.account_log import account_log
+from desk.accounts.accounts import (
     StillHoldsProjects,
     archive_account,
     create_account,
@@ -35,7 +32,10 @@ from backend.project.accounts.accounts import (
     rename_account,
     restore_account,
 )
-from backend.project.accounts.project_account import set_project_user
+from desk.accounts.project_account import set_project_user
+from doors.browser.answers_to_browser import account_view, project_view
+from doors.browser.request_bodies import ProjectOwner, TextBody
+from doors.browser.routes.common import fail, text
 
 # 1. Routes
 
