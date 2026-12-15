@@ -24,11 +24,14 @@ One item at a time.
     `app/` grouped by the principle's roles as `project010-rust-core`'s
     `crates/` is, to see the project with the same clarity before
     choosing it. Grouping only: no new code, no `domains/` or
-    `routing/`, since there is one domain. Tried on a branch of its own
-    in a git worktree, outside `stellata-form`; kept as a Step of its
-    own if chosen, removed if not. Done when the worktree's tree can be
-    opened and read, its checks pass, and the user has chosen. The
-    sketch, from the files as they are:
+    `routing/`, since there is one domain. Tried on the branch
+    `app-by-role`, outside `stellata-form`; kept as a Step of its own
+    if chosen, removed if not. From step i. e. on, the branch is
+    checked out in the project folder itself, so the editor shows it;
+    the worktree is removed, and `git switch stellata-form` goes back.
+    Done when the branch's tree can be opened and read, its checks
+    pass, and the user has chosen. The sketch, from the files as they
+    are:
 
     - `center/` (the hall): `node/`, `tree/` (`edit_map.py`),
       `changes/`, `record/`, `timeline.py`, `current_state/`, `chat/`,
@@ -59,14 +62,19 @@ One item at a time.
        d. `server.py`, `pyproject.toml`, `Dockerfile`, `.gitignore`;
           also `app/.dockerignore`, which names `ui/` paths. The image
           leaves out `tools/`, which nothing it runs imports.
-       e. `workflow/tools/`: `project_check.py`,
+       e. `app/` read calmly in the editor, with no file moved:
+          `.zed/settings.json` hides the tools' caches (`.mypy_cache`,
+          `.pytest_cache`, `.ruff_cache`, `__pycache__`) beside Zed's
+          own defaults. Zed has no file nesting, so the loose files
+          stay as they are.
+       f. `workflow/tools/`: `project_check.py`,
           `check_code_structure.py`, `docs_lint.py`, `docs_check.py`.
-       f. Old paths in docstrings, readmes, `app/README.md`,
+       g. Old paths in docstrings, readmes, `app/README.md`,
           `docs/04-current-state.md`; `05-decisions.md` kept as
           history, `03-architecture.md` left to iii.
-       g. pytest, ruff, mypy, `project_check`, `tsc`, and the server
+       h. pytest, ruff, mypy, `project_check`, `tsc`, and the server
           started once.
-       h. Checked against this plan; the files changed beyond import
+       i. Checked against this plan; the files changed beyond import
           lines reviewed (`REVIEW.md`).
     ii. A test of the import direction: the doors and the screen use
         the center, the center uses only the faculties, nothing uses
