@@ -6,7 +6,7 @@ What it needs: the center, the faculties and the desk. What it gives: the hall's
 
 ## Rules
 
-- It imports `center/`, `faculties/` and `desk/`, never `screen/` or `tools/`. `browser/app.py` and `browser/routes/setting.py` still import `screen/`; `tools/test_import_direction.py` lists them as known exceptions.
+- It may import `center/`, `faculties/` and `desk/`, never `screen/` or `tools/`. `browser/app.py` and `browser/routes/setting.py` still import `screen/`; `tools/test_import_direction.py` lists them as known exceptions.
 
 ## In the principle's words
 

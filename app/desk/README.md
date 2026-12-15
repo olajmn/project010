@@ -6,7 +6,7 @@ What it needs: the center, and Storage in `doors/disk/`. What it gives: accounts
 
 ## Rules
 
-- It imports `center/`, `faculties/`, `doors/` and `screen/`, never `tools/`.
+- It may import `center/`, `faculties/`, `doors/` and `screen/`, never `tools/`.
 - The hall is complete without it: only `center/record/lifecycle.py` imports it, a known exception in `tools/test_import_direction.py`.
 
 ## In the principle's words
