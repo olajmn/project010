@@ -35,9 +35,7 @@ from doors.disk.project_persistence import (
     save_project,
 )
 
-# ============================================================
 # 1. Creation
-# ============================================================
 
 
 def create_project(typed_text: str, account_id: str) -> dict | None:
@@ -88,9 +86,7 @@ def next_default_name(account_id: str | None) -> str:
     return f"New project {highest + 1}"
 
 
-# ============================================================
 # 2. Cancellation / restore / delete
-# ============================================================
 
 
 def cancel_project(project_id: str) -> dict | None:

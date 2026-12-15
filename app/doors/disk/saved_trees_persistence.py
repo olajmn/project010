@@ -28,9 +28,7 @@ from doors.disk.json_file import read_json, write_json
 from doors.disk.paths import data_dir
 from faculties.clock import now_utc
 
-# ============================================================
 # 1. File
-# ============================================================
 
 
 def _saved_trees_file() -> Path:
@@ -55,9 +53,7 @@ def _save(data: dict) -> None:
     write_json(_saved_trees_file(), data)
 
 
-# ============================================================
 # 2. Records
-# ============================================================
 
 
 def add_saved_tree(

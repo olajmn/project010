@@ -64,9 +64,7 @@ from faculties.clock import use as use_clock
 from tools.seed import story
 from tools.seed.replay_check import mismatch
 
-# ============================================================
 # 1. Time
-# ============================================================
 
 # The day the story's dates are written for; a later run shifts them.
 WRITTEN_FOR = date(2026, 10, 24)
@@ -98,9 +96,7 @@ class Clock:
         return self.moment
 
 
-# ============================================================
 # 2. Running the story
-# ============================================================
 
 
 def build(out: Path, today: date) -> None:
@@ -195,9 +191,7 @@ def _do(action: dict, latest: dict, clock: Clock) -> None:
         raise ValueError(f"unknown story action: {do}")
 
 
-# ============================================================
 # 3. Helpers
-# ============================================================
 
 
 def _node_id(latest: dict, path: str) -> str:
@@ -208,9 +202,7 @@ def _node_id(latest: dict, path: str) -> str:
     return node_id
 
 
-# ============================================================
 # 4. Entry point
-# ============================================================
 
 
 def main(argv: list[str]) -> int:

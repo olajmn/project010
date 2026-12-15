@@ -41,9 +41,7 @@ from doors.disk.json_file import read_json, write_json
 from doors.disk.paths import DEFAULT_USER_ID, data_dir
 from faculties.clock import now_utc
 
-# ============================================================
 # 1. Accounts (accounts.json)
-# ============================================================
 
 
 def _accounts_file() -> Path:

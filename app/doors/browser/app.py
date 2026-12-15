@@ -39,9 +39,7 @@ from doors.browser.routes.common import fail
 from screen import demo
 from screen.demo.middleware import demo_guard
 
-# ============================================================
 # 1. App and errors
-# ============================================================
 
 # The route reference (/docs, /openapi.json) is for local work; the
 # public demo shows nothing before login.
@@ -81,17 +79,13 @@ def _invalid_request(
     return PlainTextResponse("invalid request", status_code=400)
 
 
-# ============================================================
 # 2. Routes
-# ============================================================
 
 for _routes in (record, tree, changes, saved_trees, chat, accounts, setting):
     app.include_router(_routes.router)
 
 
-# ============================================================
 # 3. Page files
-# ============================================================
 
 
 @app.get("/{path:path}", include_in_schema=False)

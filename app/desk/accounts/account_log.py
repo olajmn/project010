@@ -24,9 +24,7 @@ from doors.disk.account_log_persistence import (
 from doors.disk.paths import DEFAULT_USER_ID
 from faculties.clock import now_utc
 
-# ============================================================
 # 1. Writing
-# ============================================================
 
 
 def _line(event: str, project: dict, **accounts: str) -> dict:
@@ -57,9 +55,7 @@ def record_transfer(project: dict, from_account: str, to_account: str) -> None:
     append_account_event(to_account, _line("project_received", project, **accounts))
 
 
-# ============================================================
 # 2. Reading
-# ============================================================
 
 # Each line's `event` → the kind shown before it in an account's log.
 KINDS = {

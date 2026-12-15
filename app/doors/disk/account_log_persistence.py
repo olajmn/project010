@@ -23,9 +23,7 @@ from pathlib import Path
 from doors.disk.jsonl import append_jsonl, read_jsonl
 from doors.disk.paths import data_dir
 
-# ============================================================
 # 1. Account logs (accounts/{id}/events.jsonl)
-# ============================================================
 
 
 def account_log_path(account_id: str) -> Path:

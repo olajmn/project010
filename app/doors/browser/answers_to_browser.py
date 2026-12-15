@@ -27,9 +27,7 @@ from center.record.resolver import (
     get_latest_for_all_projects,
 )
 
-# ============================================================
 # 1. Project, project list, account
-# ============================================================
 
 
 def project_view(
@@ -123,9 +121,7 @@ def saved_tree_view(saved: dict) -> dict:
     }
 
 
-# ============================================================
 # 2. Map tree
-# ============================================================
 
 
 def map_tree(record: dict) -> dict | None:

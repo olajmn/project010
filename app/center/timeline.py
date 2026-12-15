@@ -26,9 +26,7 @@ from center.record.resolver import (
 )
 from doors.disk.project_persistence import record_project_id
 
-# ============================================================
 # 1. What happened
-# ============================================================
 
 # Each saved line's `event` (written since 2026-09-25) → the group shown
 # as the entry's title in a project's log (Settings → Details).
@@ -61,9 +59,7 @@ def event_name(record: dict) -> str:
     return record.get("event") or "other"
 
 
-# ============================================================
 # 2. Reading timelines
-# ============================================================
 
 
 def project_timeline(project_id: str) -> list[dict]:

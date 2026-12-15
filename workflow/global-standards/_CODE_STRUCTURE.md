@@ -25,6 +25,7 @@ A comment after the file's first line or docstring and any file-wide directives,
 
 Each section starts, after at least one blank line (two where the formatter keeps them), with a comment carrying its number and name exactly as in the block (`// 2. Writing`, `# 2. Writing`, `/* 2. Writing */`).
 
+- The comment stands alone: no rule lines (`# =====`) or other decoration around it.
 - A one-section file still numbers and lists it.
 - Every declaration sits in the section that lists it.
 - A section holds one subject, and its name says which.
@@ -55,4 +56,5 @@ The project's named tool or test fails when:
 
 - a source file that declares anything besides modules and imports has no Contents block;
 - the file's sections and the block's differ in number, name or order;
+- a section comment has a rule line directly above or below it;
 - a listed declaration is outside its section, or a top-level declaration is unlisted.

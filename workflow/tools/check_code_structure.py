@@ -12,6 +12,8 @@ Python is read with ast and tokenize, so text inside a string is never
 taken for code. TypeScript is read line by line: a declaration is one
 written at the start of a line. CSS has no declarations, so only its
 sections are checked; a CSS file of only @import rules needs no block.
+A section comment stands alone: a rule line, such as `# =====`, directly
+above or below it is reported.
 
 The block's form, in each language's own comment (CSS: `/* Contents`,
 then ` * ` lines, closed by ` */`):
@@ -30,11 +32,13 @@ then ` * ` lines, closed by ` */`):
 #    - Block
 #
 # 2. The Check
+#    - RULE
 #    - main()
 #    - sources()
 #    - check()
 #    - read_block()
 #    - compare()
+#    - framed()
 #
 # 3. Python
 #    - check_python()
@@ -99,6 +103,10 @@ class Block:
 
 
 # 2. The Check
+
+# A comment line of only one repeated `=`, `-` or `*`, in any of the three
+# languages: `# =====`, `// -----`, `/* ***** */`.
+RULE = re.compile(r"^(?:#|//|/\*) ?([=*-])\1{2,} ?(?:\*/)?$")
 
 
 def main() -> int:
@@ -196,6 +204,18 @@ def compare(
     return problems
 
 
+def framed(lines: list[str], headings: list[tuple[int, str]]) -> list[str]:
+    """Each section whose comment, at the given line index, has a rule
+    line directly above or below it."""
+    return [
+        f"{heading} has a rule line beside its comment"
+        for index, heading in headings
+        if any(
+            0 <= near < len(lines) and RULE.match(lines[near]) for near in (index - 1, index + 1)
+        )
+    ]
+
+
 # 3. Python
 
 
@@ -223,7 +243,8 @@ def check_python(text: str) -> list[str]:
         for low, high in zip(bounds, bounds[1:], strict=False)
     ]
     found = [heading for _, heading in headings]
-    return problems + compare(block, found, unsectioned, sectioned)
+    framing = framed(lines, [(row - 1, heading) for row, heading in headings])
+    return problems + compare(block, found, unsectioned, sectioned) + framing
 
 
 def python_headings(text: str) -> list[tuple[int, str]]:
@@ -303,7 +324,8 @@ def check_typescript(text: str) -> list[str]:
     sectioned = [
         typescript_declarations(code[low:high]) for low, high in zip(bounds, bounds[1:], strict=False)
     ]
-    return problems + compare(block, found, unsectioned, sectioned)
+    framing = framed(code, list(zip(starts, found, strict=True)))
+    return problems + compare(block, found, unsectioned, sectioned) + framing
 
 
 def typescript_declarations(lines: list[str]) -> list[str]:
@@ -338,8 +360,13 @@ def check_css(text: str) -> list[str]:
         return [*problems, "no Contents block"]
 
     block, end = read_block(lines, lines.index("/* Contents"), " * ")
-    found = [match[1] for line in lines[end:] if (match := CSS_HEADING.match(line))]
-    return problems + compare(block, found, [], None)
+    headings = [
+        (index, match[1])
+        for index, line in enumerate(lines)
+        if index >= end and (match := CSS_HEADING.match(line))
+    ]
+    found = [heading for _, heading in headings]
+    return problems + compare(block, found, [], None) + framed(lines, headings)
 
 
 def only_imports(text: str) -> bool:
@@ -433,6 +460,14 @@ SAMPLES: list[tuple[str, str, list[str]]] = [
     (".py", GOOD_PYTHON, []),
     (".ts", GOOD_TYPESCRIPT, []),
     (".css", GOOD_CSS, []),
+    (
+        ".py",
+        GOOD_PYTHON.replace(
+            "import sys\n\n\n# 1. Values\n", "import sys\n\n\n# =====\n# 1. Values\n# =====\n"
+        ),
+        ["1. Values has a rule line beside its comment"],
+    ),
+    (".py", GOOD_PYTHON.replace("LIMIT = 3\n", "LIMIT = 3\n# -----\n"), []),
     (".py", '"""Only imports."""\n\nimport sys\n', []),
     (".py", "", []),
     (".py", "import sys\n", ["the first line is not a docstring saying what the file does"]),
@@ -465,6 +500,11 @@ SAMPLES: list[tuple[str, str, list[str]]] = [
         ".ts",
         GOOD_TYPESCRIPT.replace("// 1. Types\n\n", "const early = 1;\n\n// 1. Types\n\n"),
         ["early is in no section"],
+    ),
+    (
+        ".ts",
+        GOOD_TYPESCRIPT.replace("\n// 2. Loading\n\nexport", "\n// -----\n// 2. Loading\n\nexport"),
+        ["2. Loading has a rule line beside its comment"],
     ),
     (
         ".ts",

@@ -41,9 +41,7 @@ import tempfile
 from contextvars import ContextVar
 from pathlib import Path
 
-# ============================================================
 # 1. Settings
-# ============================================================
 
 # app/demo_seed — what every new sandbox starts as. Never written to.
 SEED_DIR = Path(__file__).resolve().parents[2] / "demo_seed"
@@ -60,9 +58,7 @@ _ID = re.compile(r"^[0-9a-f]{16}$")
 _current: ContextVar[Path | None] = ContextVar("sandbox", default=None)
 
 
-# ============================================================
 # 2. The current sandbox
-# ============================================================
 
 
 def current() -> Path | None:
@@ -85,9 +81,7 @@ def use_folder(folder: Path | None) -> None:
     _current.set(folder)
 
 
-# ============================================================
 # 3. Making and removing sandboxes
-# ============================================================
 
 
 def create() -> str:

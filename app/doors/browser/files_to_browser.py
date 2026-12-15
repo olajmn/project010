@@ -14,9 +14,7 @@ and CSS from app/screen/ui/. app.py sends them as they are — no data, no model
 
 from pathlib import Path
 
-# ============================================================
 # 1. Settings
-# ============================================================
 
 # app/screen/ui — parents: browser -> doors -> app
 UI_DIR = (Path(__file__).resolve().parents[2] / "screen" / "ui").resolve()
@@ -28,9 +26,7 @@ CONTENT_TYPES = {
 }
 
 
-# ============================================================
 # 2. Finding a file
-# ============================================================
 
 
 def find_file(requested: str) -> Path | None:

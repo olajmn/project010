@@ -46,9 +46,7 @@ from center.node import count_nodes, nodes_of
 from center.timeline import to_event
 from faculties import clock
 
-# ============================================================
 # 1. Settings
-# ============================================================
 
 # Calendar days kept in the change pulse, newest first. Older days are
 # only counted in `earlier`.
@@ -85,9 +83,7 @@ _TALLY_WORDS = {
 }
 
 
-# ============================================================
 # 2. The current state
-# ============================================================
 
 
 def build_current_state(
@@ -176,9 +172,7 @@ def day_name(day: str, now: datetime | None = None) -> str:
     return _date(datetime(parsed.year, parsed.month, parsed.day), now)
 
 
-# ============================================================
 # 3. Helpers
-# ============================================================
 
 
 def _work_events(history: list[dict]) -> list[dict]:

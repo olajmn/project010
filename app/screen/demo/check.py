@@ -50,9 +50,7 @@ from screen.demo import settings
 from screen.demo.limits import RateLimit
 from screen.demo.sessions import Session, Sessions
 
-# ============================================================
 # 1. State
-# ============================================================
 
 
 class Handler(Protocol):
@@ -108,9 +106,7 @@ if settings.ENABLED:
     sandboxes.clear_all()
 
 
-# ============================================================
 # 2. The check
-# ============================================================
 
 
 def guard(handler: Handler, method: str) -> bool:
@@ -171,9 +167,7 @@ def guard(handler: Handler, method: str) -> bool:
     return False
 
 
-# ============================================================
 # 3. Login and logout
-# ============================================================
 
 
 def _login(handler: Handler) -> None:
@@ -214,9 +208,7 @@ def _logout(handler: Handler) -> None:
     _send_json(handler, {"ok": True}, _cookie("", 0))
 
 
-# ============================================================
 # 4. Helpers
-# ============================================================
 
 
 def client_ip(handler: Handler) -> str:

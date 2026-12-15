@@ -15,9 +15,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-# ============================================================
 # 1. JSON files
-# ============================================================
 
 
 def read_json(path: Path) -> Any:

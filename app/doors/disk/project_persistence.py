@@ -35,9 +35,7 @@ from doors.disk.jsonl import append_jsonl, read_jsonl
 from doors.disk.paths import DEFAULT_USER_ID, data_dir
 from faculties.clock import now_utc
 
-# ============================================================
 # 1. Identity
-# ============================================================
 
 
 def record_project_id(record: dict) -> str | None:
@@ -46,9 +44,7 @@ def record_project_id(record: dict) -> str | None:
     return str(pid) if pid is not None else None
 
 
-# ============================================================
 # 2. Project records (data/projects/{id}/current.json + events.jsonl)
-# ============================================================
 #
 # Each save rewrites current.json and appends one line to events.jsonl;
 # the line holds what changed, never the whole map.

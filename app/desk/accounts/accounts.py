@@ -24,9 +24,7 @@ from desk.accounts.project_account import holds_projects
 from doors.disk import accounts_persistence as store
 from doors.disk.account_log_persistence import delete_account_log
 
-# ============================================================
 # 1. Reading
-# ============================================================
 
 
 def load_accounts() -> list[dict]:
@@ -38,9 +36,7 @@ def get_account(account_id: str) -> dict | None:
     return store.get_account(account_id)
 
 
-# ============================================================
 # 2. Writing
-# ============================================================
 
 
 def create_account(text: str) -> dict:
@@ -61,9 +57,7 @@ def restore_account(account_id: str) -> dict | None:
     return store.restore_account(account_id)
 
 
-# ============================================================
 # 3. Deleting
-# ============================================================
 
 
 class StillHoldsProjects(Exception):

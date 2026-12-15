@@ -37,9 +37,7 @@ from center.node import nodes_of
 from center.tree.edit_map import save_map_edit
 from doors.disk.project_persistence import load_project_events
 
-# ============================================================
 # 1. The stack
-# ============================================================
 
 
 def next_undo(events: list[dict], since: int) -> dict | None:
@@ -81,9 +79,7 @@ def base_feedback(line: dict) -> str:
     return text
 
 
-# ============================================================
 # 2. Undo and redo on the map
-# ============================================================
 
 
 def undo_map_change(latest: dict, since: int) -> dict:
@@ -115,9 +111,7 @@ def _save(latest: dict, change: dict, feedback: str, event: str) -> dict:
     )
 
 
-# ============================================================
 # 3. Reading the log
-# ============================================================
 
 
 def _stacks(events: list[dict]) -> tuple[list[dict], list[tuple[dict, dict]]]:
