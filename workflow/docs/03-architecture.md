@@ -74,25 +74,25 @@ A folder that holds more than one part has a readme, counted in parts, not files
 
 ```mermaid
 flowchart LR
-    UI["UI<br/>app/ui"] --> API["API<br/>backend/api"]
-    API --> Project["Project<br/>backend/project"]
-    Project --> Storage["Storage<br/>backend/storage"]
+    UI["UI<br/>screen/ui"] --> API["API<br/>doors/browser"]
+    API --> Center["Center<br/>center"]
+    Center --> Storage["Storage<br/>doors/disk"]
     Storage --> Data[("data/<br/>JSON files")]
-    Project --> Model["Model<br/>backend/model"]
+    Center --> Model["Model<br/>doors/model"]
     Model --> Ollama(["Local model<br/>Ollama"])
 ```
 
-Arrows show who calls whom; every answer returns the same way.
+Arrows show who calls whom; every answer returns the same way. Paths are under `app/`.
 
 | Layer | Folder | What it does |
 |---|---|---|
-| **UI** | `app/ui/` | TypeScript in the browser: shows the map and chat, sends requests |
-| **API** | `backend/api/` | The only way in: a FastAPI app (`app.py`) routes each request to `routes/`, shapes each answer, serves the page files; in the public demo, `api/demo/` checks every request first ([[demo]]) |
-| **Project** | `backend/project/` | What a project is and what can be done to it |
-| **Storage** | `backend/storage/` | The only code that reads or writes `data/` (plain JSON), or a visitor's sandbox copy of it in the public demo |
-| **Model** | `backend/model/` | Talks to the language model (local Ollama; OpenRouter in the public demo), and fits what it is sent to the context |
+| **UI** | `screen/ui/` | TypeScript in the browser: shows the map and chat, sends requests |
+| **API** | `doors/browser/` | The only way in: a FastAPI app (`app.py`) routes each request to `routes/`, shapes each answer, serves the page files; in the public demo, `screen/demo/` checks every request first ([[demo]]) |
+| **Center** | `center/` | What a project is and what can be done to it |
+| **Storage** | `doors/disk/` | The only code that reads or writes `data/` (plain JSON), or a visitor's sandbox copy of it in the public demo |
+| **Model** | `doors/model/` | Talks to the language model (local Ollama; OpenRouter in the public demo), and fits what it is sent to the context with `faculties/budget.py` |
 
-## 3. Inside Project
+## 3. Inside the center
 
 | Folder | What it holds |
 |---|---|
@@ -100,16 +100,22 @@ Arrows show who calls whom; every answer returns the same way.
 | `tree/` | Every write to a project's tree: add, remove, move, rename, paste, folder |
 | `changes/` | Each map edit as a full record, replaying a log into its tree, and undo and redo ([[05-decisions]] #80, #83, #84) |
 | `record/` | A project's record: made, read, renamed, archived |
-| `accounts/` | The holders of projects: what can be done to an account, its own log, and which account holds a project ([[05-decisions]] #89, #90) |
 | `chat/` | A chat turn, what the model is sent, slash commands, and the saved chat as a thread |
-| `saved_trees/` | Saving a branch as structure and inserting it again ([[05-decisions]] #54) |
 | `current_state/` | The Current state summary (shown to the user and the model) |
+| `identity/` | Making ids (`ids.py`); Storage uses it too |
 | `timeline.py` | A project's history, read from its saved events |
+
+Beside the center, in `desk/`:
+
+| Folder | What it holds |
+|---|---|
+| `accounts/` | The holders of projects: what can be done to an account, its own log, and which account holds a project ([[05-decisions]] #89, #90) |
+| `saved_trees/` | Saving a branch as structure and inserting it again ([[05-decisions]] #54) |
 
 The folders are named for what they do, not for the screen: the map and
 the chat are two ways of showing and changing the same nodes, and
 neither owns them. Each folder's readme says what it needs and gives
-(`backend/project/README.md`).
+(`app/center/README.md`, `app/desk/README.md`).
 
 ## 4. Rules at the boundaries
 
@@ -123,15 +129,15 @@ neither owns them. Each folder's readme says what it needs and gives
   and answers; it never writes to the project.
 - **A role is not a model.** What a model call is for and which model
   answers are separate: the model is chosen in one place
-  (`backend/model/client.py`) and can be swapped there.
+  (`doors/model/client.py`) and can be swapped there.
 
 ## 5. Where the model is used
 
-One place, behind `backend/model/client.py`:
+One place, behind `doors/model/client.py`:
 
 | Use | Code |
 |---|---|
-| A chat reply | `project/chat/reply.py` |
+| A chat reply | `center/chat/reply.py` |
 
 Everything else — adding and removing nodes, paste, folders, saved
 trees, ids, `/add`, `/select`, `/id`, logs — is deterministic.
