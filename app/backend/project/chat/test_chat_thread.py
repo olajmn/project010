@@ -1,6 +1,28 @@
 """thread_messages() only - no model call."""
 
+# Contents
+#
+# 1. Turns
+#    - test_only_chat_turns_show()
+#    - test_turn_that_changed_the_map()
+#    - test_map_focus_tags_each_turn()
+#    - test_turn_about_a_day()
+#    - test_at_times()
+#    - test_rename_notes()
+#    - test_map_edit_with_note_in_its_text_is_not_a_turn()
+#    - test_message_and_reply_are_kept_apart()
+#    - test_turns_about_a_removed_part_are_marked()
+#
+# 2. Paths to parts
+#    - _turn_about()
+#    - _contexts()
+#    - test_a_label_used_twice_shows_its_parent()
+#    - test_parents_with_the_same_label_show_one_level_more()
+#    - test_turns_carry_their_full_path()
+
 from backend.project.chat.chat_thread import thread_messages
+
+# 1. Turns
 
 
 def test_only_chat_turns_show() -> None:
@@ -197,6 +219,9 @@ def test_turns_about_a_removed_part_are_marked() -> None:
     ]
     shown = thread_messages(history, nodes)
     assert [m.get("removed") for m in shown] == [True, True, None, None]
+
+
+# 2. Paths to parts
 
 
 def _turn_about(node_id: str, label: str) -> dict:

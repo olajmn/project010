@@ -5,14 +5,17 @@ no product rules.
 """
 
 # Contents
-#  1. Project, project list, account
-#      - project_view()
-#      - active_projects() / archived_projects()
-#      - account_view()
-#      - saved_tree_view()
 #
-#  2. Map tree
-#      - map_tree()
+# 1. Project, project list, account
+#    - project_view()
+#    - active_projects()
+#    - archived_projects()
+#    - account_view()
+#    - saved_tree_view()
+#
+# 2. Map tree
+#    - map_tree()
+#    - _node()
 
 from backend.project.changes.undo import undo_state
 from backend.project.chat.chat_thread import thread_messages

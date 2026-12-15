@@ -1,8 +1,31 @@
 """Small, direct checks for text_to_tree.py's most important edge cases."""
 
+# Contents
+#
+# 1. Setup
+#    - labels()
+#    - MARKDOWN
+#    - MARKDOWN_TREE
+#    - NUMBERED
+#    - NUMBERED_TREE
+#    - BOX_DRAWING
+#    - BOX_DRAWING_TREE
+#    - MEANINGFUL_NESTING
+#    - MEANINGFUL_NESTING_TREE
+#    - FLAT
+#    - FLAT_TREE
+#    - TABS
+#    - TABS_TREE
+#
+# 2. Tests
+#    - test_outline()
+#    - test_blank_input_has_no_nodes()
+
 import pytest
 
 from backend.project.tree.text_to_tree import parse_outline
+
+# 1. Setup
 
 
 def labels(nodes: list[dict]) -> list:
@@ -85,6 +108,9 @@ TABS_TREE = [
     ("Item A", [("Sub item", [])]),
     ("Item B", []),
 ]
+
+
+# 2. Tests
 
 
 @pytest.mark.parametrize(

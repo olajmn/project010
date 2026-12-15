@@ -10,16 +10,26 @@ node per line, indented two spaces per level.
 """
 
 # Contents
-#  1. Actions
-#      - create(), paste(), add(), rename(), move(), remove(),
-#        save_tree(), chat()
 #
-#  2. Projects
-#      - ACCOUNT
-#      - BUILDING_PROJECT
-#      - TRAINING
-#      - CHARACTER_A
-#      - PROJECTS
+# 1. Actions
+#    - create()
+#    - paste()
+#    - add()
+#    - rename()
+#    - move()
+#    - remove()
+#    - save_tree()
+#    - chat()
+#
+# 2. Projects
+#    - ACCOUNT
+#    - CC
+#    - ACTORS
+#    - BUILDING_PROJECT
+#    - UPPER_BODY
+#    - TRAINING
+#    - CHARACTER_A
+#    - PROJECTS
 
 # ============================================================
 # 1. Actions

@@ -8,6 +8,25 @@ Every test runs against its own temporary directory, never the real
 data/: the `data_dir` fixture points `paths.DATA_DIR` there.
 """
 
+# Contents
+#
+# 1. Setup
+#    - data_dir()
+#    - _two_projects()
+#
+# 2. Tests
+#    - test_save_project_writes_current_and_events()
+#    - test_accounts_save_rename_and_ids()
+#    - test_projects_of_one_account()
+#    - test_saving_again_appends_one_event()
+#    - test_owner_change_keeps_the_project_id()
+#    - test_account_archive_restore_delete()
+#    - test_project_erase()
+#    - test_empty_create_name_becomes_next_new_project()
+#    - test_a_project_is_never_made_without_an_account()
+#    - test_a_change_record_goes_to_the_log_not_the_current_state()
+#    - test_an_account_log_is_appended_read_and_erased()
+
 import uuid
 
 import pytest
@@ -15,6 +34,8 @@ import pytest
 from backend.storage import accounts_persistence as ap
 from backend.storage import paths as storage_paths
 from backend.storage import project_persistence as pp
+
+# 1. Setup
 
 
 @pytest.fixture(autouse=True)
@@ -35,6 +56,9 @@ def _two_projects():
         "Improve cardio", [{"label": "..."}], account_id=user["id"]
     )
     return user, second_user, abs_project, cardio_project
+
+
+# 2. Tests
 
 
 def test_save_project_writes_current_and_events() -> None:

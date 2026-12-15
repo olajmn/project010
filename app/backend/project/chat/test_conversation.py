@@ -1,10 +1,41 @@
 """Checks for build_messages() / past_turns() - no model call."""
 
+# Contents
+#
+# 1. Messages
+#    - LATEST
+#    - HISTORY
+#    - TURNS
+#    - test_past_turns()
+#    - test_messages_with_a_selected_node()
+#    - test_messages_with_nothing_selected()
+#    - test_past_turns_are_capped()
+#    - test_map_text_and_selected_path()
+#    - test_selected_day_of_changes()
+#    - test_renamed_node_in_past_turns()
+#    - test_map_edit_with_note_in_its_text_is_not_a_turn()
+#    - test_message_and_reply_are_kept_apart()
+#
+# 2. Naming parts
+#    - HOUSE
+#    - _turn()
+#    - test_past_turns_name_their_part_by_path_or_as_removed()
+#    - test_selected_part_is_named_by_path()
+#    - test_selected_part_that_no_longer_exists_is_no_selection()
+#    - test_asking_about_a_removed_part_on_purpose()
+#
+# 3. The structure's size
+#    - _wide_tree()
+#    - test_structure_has_no_fixed_line_cap()
+#    - test_structure_cut_only_to_fit_and_says_so()
+
 from backend.project.chat.conversation import (
     MAX_TURNS,
     build_messages,
     past_turns,
 )
+
+# 1. Messages
 
 LATEST = {
     "name": "Garden",
@@ -163,6 +194,8 @@ def test_message_and_reply_are_kept_apart() -> None:
     ]
 
 
+# 2. Naming parts
+
 # A house where Kitchen (p9) was removed and two parts share the label
 # "Planning", one under Rooms and one under Garden (workflow/docs/05-decisions.md #76).
 HOUSE = {
@@ -233,6 +266,9 @@ def test_asking_about_a_removed_part_on_purpose() -> None:
     system = messages[0]["content"]
     assert 'asking about "Kitchen", a part that was removed' in system
     assert "Nothing is selected" not in system
+
+
+# 3. The structure's size
 
 
 def _wide_tree(n: int) -> dict:

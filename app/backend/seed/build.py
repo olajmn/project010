@@ -18,20 +18,23 @@ Run from app/, into a folder that does not exist yet:
 """
 
 # Contents
-#  1. Time
-#      - WRITTEN_FOR, LOCAL
-#      - Clock
 #
-#  2. Running the story
-#      - build()
-#      - _run_project()
-#      - _do()
+# 1. Time
+#    - WRITTEN_FOR
+#    - LOCAL
+#    - _DATE_IN_TEXT
+#    - Clock
 #
-#  3. Helpers
-#      - _node_id()
+# 2. Running the story
+#    - build()
+#    - _run_project()
+#    - _do()
 #
-#  4. Entry point
-#      - main()
+# 3. Helpers
+#    - _node_id()
+#
+# 4. Entry point
+#    - main()
 
 import random
 import re

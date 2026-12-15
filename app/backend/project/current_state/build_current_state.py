@@ -10,19 +10,33 @@ given to the chat's model (`current_state_text()`, `changes_text()`,
 """
 
 # Contents
-#  1. Settings
-#      - HISTORY_DAYS / DAY_CHANGES
-#      - _CHAT_EVENTS / _NOT_CHANGES / _TALLY_WORDS
-#  2. The current state
-#      - build_current_state()
-#      - current_state_text()
-#      - changes_text()
-#      - changes_on_day_text() / day_name()
-#  3. Helpers
-#      - _work_events() / _without_chat()
-#      - _tally() / _change_lines()
-#      - _change_pulse() / _summary() / _map_depth()
-#      - _event_when() / _day() / _date()
+#
+# 1. Settings
+#    - HISTORY_DAYS
+#    - DAY_CHANGES
+#    - _CHAT_EVENTS
+#    - _NOT_CHANGES
+#    - _TALLY_WORDS
+#
+# 2. The current state
+#    - build_current_state()
+#    - current_state_text()
+#    - changes_text()
+#    - changes_on_day_text()
+#    - day_name()
+#
+# 3. Helpers
+#    - _work_events()
+#    - _without_chat()
+#    - _tally()
+#    - _change_lines()
+#    - _change_pulse()
+#    - _summary()
+#    - _map_depth()
+#    - _row()
+#    - _event_when()
+#    - _day()
+#    - _date()
 
 from collections import Counter
 from datetime import date, datetime, timedelta

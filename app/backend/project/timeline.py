@@ -10,13 +10,15 @@ Details page in Settings shows. See workflow/docs/04-current-state.md § 2.
 """
 
 # Contents
-#  1. What happened
-#      - GROUPS
-#      - event_name()
 #
-#  2. Reading timelines
-#      - project_timeline()
-#      - to_event()
+# 1. What happened
+#    - GROUPS
+#    - _TEXT_MAX
+#    - event_name()
+#
+# 2. Reading timelines
+#    - project_timeline()
+#    - to_event()
 
 from backend.project.record.resolver import (
     get_history_for_project,

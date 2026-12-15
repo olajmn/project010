@@ -12,6 +12,27 @@ Puts together what the model is sent when you press Send, in order:
 No model call, nothing saved. The rules it keeps: workflow/docs/chat.md.
 """
 
+# Contents
+#
+# 1. Settings
+#    - MAX_TURNS
+#    - STRUCTURE_TOKENS
+#    - _REMOVED
+#
+# 2. The messages
+#    - build_messages()
+#    - past_turns()
+#
+# 3. The system text
+#    - _system_text()
+#    - _background()
+#    - _within()
+#
+# 4. Naming parts and days
+#    - _part_name()
+#    - _day_tag()
+#    - _with_focus()
+
 from backend.model.budget import CHARS_PER_TOKEN
 from backend.model.client import PROMPT_TOKENS
 from backend.project.chat.chat_prompt import BEHAVIOR, EXAMPLES, LIMITS, ROLE, TASK
@@ -27,6 +48,8 @@ from backend.project.node import (
     tree_lines,
 )
 
+# 1. Settings
+
 # Earlier turns kept per Send. Bounds prompt size on a local model;
 # older turns stay saved and shown, just not re-sent.
 MAX_TURNS = 20
@@ -36,6 +59,9 @@ STRUCTURE_TOKENS = PROMPT_TOKENS // 3
 
 # How a part that is no longer in the tree is named to the model.
 _REMOVED = " (since removed)"
+
+
+# 2. The messages
 
 
 def build_messages(
@@ -95,6 +121,9 @@ def past_turns(history: list[dict], nodes: list) -> list[dict]:
         turns.append({"role": "user", "content": _with_focus(note, focus)})
         turns.append({"role": "assistant", "content": reply})
     return turns[-2 * MAX_TURNS :]
+
+
+# 3. The system text
 
 
 def _system_text(
@@ -194,6 +223,9 @@ def _within(lines: list[str], max_tokens: int, unit: str) -> str:
             "shown; the rest are left out.)"
         )
     return text
+
+
+# 4. Naming parts and days
 
 
 def _part_name(then: str | None, node_id: str | None, nodes: list) -> str | None:

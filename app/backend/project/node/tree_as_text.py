@@ -5,6 +5,19 @@ human Print feature. Same shape text_to_tree.py parses so every
 consumer looks at the same tree.
 """
 
+# Contents
+#
+# 1. The tree as text
+#    - tree_lines()
+#    - find_path()
+#    - find_node()
+#    - path_label()
+#    - id_at_path()
+#    - path_lines()
+#    - _collect()
+
+# 1. The tree as text
+
 
 def tree_lines(nodes: list) -> list[str]:
     """Indented labels from this forest, every node. A caller with a

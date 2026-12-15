@@ -3,6 +3,17 @@
 temporary folder.
 """
 
+# Contents
+#
+# 1. Fixtures
+#    - _NoRedirect
+#    - _opener
+#    - Api
+#    - server()
+#    - data_dir()
+#    - api()
+#    - demo_api()
+
 import json
 import socket
 import threading
@@ -20,6 +31,8 @@ from backend.api.demo.limits import RateLimit
 from backend.api.demo.sessions import Sessions
 from backend.storage import paths as storage_paths
 from backend.storage import sandboxes
+
+# 1. Fixtures
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):

@@ -1,6 +1,16 @@
 """Reading a label path from a slash-command's text (/add, /select, …).
 The id at a path is node/tree_as_text.id_at_path()."""
 
+# Contents
+#
+# 1. Label paths
+#    - args_after_command()
+#    - path_segments()
+#    - _SLASH_HINT
+#    - slash_path_error()
+
+# 1. Label paths
+
 
 def args_after_command(note: str) -> str:
     """Text after the `/command` token, or empty."""

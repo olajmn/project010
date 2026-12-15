@@ -3,6 +3,15 @@ The routes for saved trees: listing them, saving a node's tree, inserting
 one into a project, and deleting one.
 """
 
+# Contents
+#
+# 1. Routes
+#    - router
+#    - get_saved_trees()
+#    - post_save_tree()
+#    - post_insert_tree()
+#    - post_delete_saved_tree()
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body
@@ -16,6 +25,8 @@ from backend.project.saved_trees import (
     save_tree_from_node,
     saved_trees_for,
 )
+
+# 1. Routes
 
 router = APIRouter()
 

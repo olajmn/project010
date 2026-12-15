@@ -3,6 +3,19 @@ archiving, restoring, deleting, and sending a project. Storage points at
 a temporary folder; no model.
 """
 
+# Contents
+#
+# 1. Setup
+#    - data_dir()
+#    - kinds()
+#
+# 2. Tests
+#    - test_a_new_account_has_an_empty_log()
+#    - test_a_project_made_archived_restored_and_deleted()
+#    - test_repeating_a_no_op_writes_nothing()
+#    - test_a_transfer_is_a_line_on_both_accounts()
+#    - test_an_unknown_line_reads_as_other()
+
 import pytest
 
 from backend.project.accounts.account_log import account_log
@@ -21,6 +34,8 @@ from backend.storage.account_log_persistence import (
     load_account_events,
 )
 
+# 1. Setup
+
 
 @pytest.fixture(autouse=True)
 def data_dir(tmp_path, monkeypatch):
@@ -30,6 +45,9 @@ def data_dir(tmp_path, monkeypatch):
 
 def kinds(account_id: str) -> list[str]:
     return [e["kind"] for e in account_log(account_id)]
+
+
+# 2. Tests
 
 
 def test_a_new_account_has_an_empty_log() -> None:

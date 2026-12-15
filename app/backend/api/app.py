@@ -7,12 +7,18 @@ it as-is. The interactive reference of every route is at /docs.
 """
 
 # Contents
-#  1. App and errors
-#      - app, handlers for HTTPException / validation errors
 #
-#  2. Routes
+# 1. App and errors
+#    - app
+#    - _demo_mode()
+#    - _plain_error()
+#    - _invalid_request()
 #
-#  3. Page files (last: catches every other GET)
+# 2. Routes
+#
+# 3. Page files
+#    - get_page_file()
+#    - post_unknown()
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError

@@ -7,6 +7,13 @@ No model. Uses edit_map.add_map_node. Parse:
 - `/add A / B / Child` → walk A → B, add Child under B
 """
 
+# Contents
+#
+# 1. /add
+#    - _USAGE
+#    - run()
+#    - _resolve()
+
 from backend.project.chat.commands.node_path import (
     args_after_command,
     path_segments,
@@ -15,6 +22,8 @@ from backend.project.chat.commands.node_path import (
 from backend.project.chat.commands.result import CommandResult
 from backend.project.node import find_node, id_at_path, nodes_of
 from backend.project.tree.edit_map import add_map_node
+
+# 1. /add
 
 _USAGE = (
     "Usage: /add child (with a node selected), "

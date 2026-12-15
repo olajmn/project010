@@ -6,11 +6,19 @@ without a request, or `max_age` seconds after login. `on_end` runs for
 every session that ends, whichever way.
 """
 
+# Contents
+#
+# 1. Sessions
+#    - Session
+#    - Sessions
+
 import secrets
 import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+
+# 1. Sessions
 
 
 @dataclass

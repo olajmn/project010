@@ -6,8 +6,10 @@ project's current record (project_persistence.py), the accounts
 """
 
 # Contents
-#  1. JSON files
-#      - read_json() / write_json()
+#
+# 1. JSON files
+#    - read_json()
+#    - write_json()
 
 import json
 from pathlib import Path

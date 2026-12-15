@@ -20,9 +20,19 @@ Tombstones are invisible to every other function here.
 """
 
 # Contents
-#  1. Accounts (accounts.json)
-#      - save_account() / load_accounts() / get_account() / rename_account()
-#      - archive_account() / restore_account() / delete_account()
+#
+# 1. Accounts (accounts.json)
+#    - _accounts_file()
+#    - _load_all_accounts()
+#    - _save_all_accounts()
+#    - _live()
+#    - save_account()
+#    - load_accounts()
+#    - get_account()
+#    - rename_account()
+#    - archive_account()
+#    - restore_account()
+#    - delete_account()
 
 from pathlib import Path
 

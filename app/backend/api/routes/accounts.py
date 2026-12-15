@@ -3,6 +3,20 @@ The routes for accounts: listing, creating, renaming, laying away,
 restoring and deleting one, its log, and which account holds a project.
 """
 
+# Contents
+#
+# 1. Routes
+#    - router
+#    - get_accounts()
+#    - post_create_account()
+#    - get_account_log()
+#    - post_rename_account()
+#    - post_archive_account()
+#    - post_restore_account()
+#    - post_delete_account()
+#    - post_project_owner()
+#    - _account_or_404()
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body
@@ -22,6 +36,8 @@ from backend.project.accounts.accounts import (
     restore_account,
 )
 from backend.project.accounts.project_account import set_project_user
+
+# 1. Routes
 
 router = APIRouter()
 

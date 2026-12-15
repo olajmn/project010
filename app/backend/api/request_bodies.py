@@ -6,7 +6,22 @@ route decides what an empty value means. The answers going the other
 way are answers_to_browser.py.
 """
 
+# Contents
+#
+# 1. Bodies
+#    - TextBody
+#    - CreateProject
+#    - ProjectOwner
+#    - AddNode
+#    - ImportOutline
+#    - AddFolder
+#    - InsertTree
+#    - ChatMessage
+#    - UndoRedo
+
 from pydantic import BaseModel
+
+# 1. Bodies
 
 
 class TextBody(BaseModel):

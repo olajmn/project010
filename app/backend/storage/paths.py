@@ -6,9 +6,18 @@ under DATA_DIR, each read and written by its own module. Paths and the
 stub operator id live here so none of them needs another for them.
 """
 
+# Contents
+#
+# 1. Roots
+#    - DATA_DIR
+#    - DEFAULT_USER_ID
+#    - data_dir()
+
 from pathlib import Path
 
 from backend.storage import sandboxes
+
+# 1. Roots
 
 DATA_DIR = Path(__file__).parent.parent.parent / "data"
 

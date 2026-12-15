@@ -4,6 +4,12 @@ No model. Does not change the tree. Reply stamps the About frame; the
 browser also selects the node from the chat response.
 """
 
+# Contents
+#
+# 1. /select
+#    - _USAGE
+#    - run()
+
 from backend.project.chat.commands.node_path import (
     args_after_command,
     path_segments,
@@ -11,6 +17,8 @@ from backend.project.chat.commands.node_path import (
 )
 from backend.project.chat.commands.result import CommandResult
 from backend.project.node import find_node, id_at_path, nodes_of
+
+# 1. /select
 
 _USAGE = "Usage: /select Node, or /select Parent / Child / …"
 

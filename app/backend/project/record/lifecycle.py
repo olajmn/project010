@@ -8,12 +8,16 @@ later is set_project_user() in project/accounts/project_account.py.
 """
 
 # Contents
-#  1. Creation
-#      - create_project()
-#      - next_default_name()
 #
-#  2. Cancellation / restore / delete
-#      - cancel_project() / restore_project() / delete_project()
+# 1. Creation
+#    - create_project()
+#    - _DEFAULT_NAME_RE
+#    - next_default_name()
+#
+# 2. Cancellation / restore / delete
+#    - cancel_project()
+#    - restore_project()
+#    - delete_project()
 
 import re
 

@@ -16,14 +16,22 @@ carries over to another visitor's request.
 """
 
 # Contents
-#  1. Settings
-#      - SEED_DIR, ROOT
 #
-#  2. The current sandbox
-#      - current(), use(), use_folder()
+# 1. Settings
+#    - SEED_DIR
+#    - ROOT
+#    - _ID
+#    - _current
 #
-#  3. Making and removing sandboxes
-#      - create(), remove(), clear_all()
+# 2. The current sandbox
+#    - current()
+#    - use()
+#    - use_folder()
+#
+# 3. Making and removing sandboxes
+#    - create()
+#    - remove()
+#    - clear_all()
 
 import os
 import re

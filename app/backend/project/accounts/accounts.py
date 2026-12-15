@@ -5,16 +5,20 @@ storage/accounts_persistence.py; their log is account_log.py.
 """
 
 # Contents
-#  1. Reading
-#      - load_accounts() / get_account()
 #
-#  2. Writing
-#      - create_account() / rename_account()
-#      - archive_account() / restore_account()
+# 1. Reading
+#    - load_accounts()
+#    - get_account()
 #
-#  3. Deleting
-#      - StillHoldsProjects
-#      - delete_account()
+# 2. Writing
+#    - create_account()
+#    - rename_account()
+#    - archive_account()
+#    - restore_account()
+#
+# 3. Deleting
+#    - StillHoldsProjects
+#    - delete_account()
 
 from backend.project.accounts.project_account import holds_projects
 from backend.storage import accounts_persistence as store

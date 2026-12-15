@@ -1,8 +1,20 @@
 """Checks for change lines the chat's model reads: names and paths at
 the time of each change, never ids, and long lists cut with a note."""
 
+# Contents
+#
+# 1. Setup
+#    - _node()
+#    - _lines()
+#
+# 2. Tests
+#    - test_each_kind_names_its_nodes_and_where()
+#    - test_a_long_list_is_cut_with_a_note()
+
 from backend.project.changes import records
 from backend.project.changes.describe import MAX_NAMES, describe_changes
+
+# 1. Setup
 
 
 def _node(node_id: str, label: str, children: list | None = None) -> dict:
@@ -15,6 +27,9 @@ def _lines(*changes: tuple[str, dict]) -> dict[int, str]:
         for n, (event, change) in enumerate(changes, start=1)
     ]
     return describe_changes(history)
+
+
+# 2. Tests
 
 
 def test_each_kind_names_its_nodes_and_where() -> None:

@@ -7,6 +7,14 @@ Run from app/ to check every project under a data folder:
     python -m backend.seed.replay_check data
 """
 
+# Contents
+#
+# 1. The check
+#    - mismatch()
+#
+# 2. Entry point
+#    - main()
+
 import sys
 from pathlib import Path
 
@@ -18,6 +26,8 @@ from backend.project.record.resolver import (
     get_latest_for_project,
 )
 from backend.storage import sandboxes
+
+# 1. The check
 
 
 def mismatch(project_id: str) -> str | None:
@@ -32,6 +42,9 @@ def mismatch(project_id: str) -> str | None:
         return str(err)
     saved = nodes_of(current)
     return None if rebuilt == saved else "replayed tree differs from current.json"
+
+
+# 2. Entry point
 
 
 def main(data_root: Path) -> int:

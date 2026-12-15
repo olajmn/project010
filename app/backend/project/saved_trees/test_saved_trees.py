@@ -1,5 +1,23 @@
 """Checks for saved trees — no model call, no writes to data/."""
 
+# Contents
+#
+# 1. Setup
+#    - _project()
+#    - RECIPE
+#    - SOURCE
+#    - library()
+#    - saved()
+#
+# 2. Tests
+#    - test_saved_as_structure()
+#    - test_library_is_per_account()
+#    - test_insert_under_a_node()
+#    - test_insert_at_top_level()
+#    - test_other_accounts_tree_cannot_be_inserted()
+#    - test_delete_retires_the_id()
+#    - test_other_accounts_tree_cannot_be_deleted()
+
 import pytest
 
 import backend.project.tree.edit_map as edit_map
@@ -10,6 +28,8 @@ from backend.project.saved_trees import (
     save_tree_from_node,
     saved_trees_for,
 )
+
+# 1. Setup
 
 
 def _project(project_id: str, account: str | None, nodes: list) -> dict:
@@ -56,6 +76,9 @@ def library(tmp_path, monkeypatch):
 @pytest.fixture
 def saved() -> dict:
     return save_tree_from_node(SOURCE, "node_1")
+
+
+# 2. Tests
 
 
 def test_saved_as_structure(saved) -> None:

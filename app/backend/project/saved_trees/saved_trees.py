@@ -6,6 +6,15 @@ through edit_map.import_map_outline(), the same path as Paste, so
 fresh ids and sibling-label numbering come from there.
 """
 
+# Contents
+#
+# 1. Saved trees
+#    - save_tree_from_node()
+#    - saved_trees_for()
+#    - _own_tree()
+#    - insert_saved_tree()
+#    - remove_saved_tree()
+
 from backend.project.node import find_node, nodes_of, structure_of
 from backend.project.tree.edit_map import import_map_outline
 from backend.storage.saved_trees_persistence import (
@@ -14,6 +23,8 @@ from backend.storage.saved_trees_persistence import (
     get_saved_tree,
     load_saved_trees,
 )
+
+# 1. Saved trees
 
 
 def save_tree_from_node(latest: dict, node_id: str) -> dict:

@@ -7,13 +7,15 @@ storage/account_log_persistence.py.
 """
 
 # Contents
-#  1. Writing
-#      - record_project_event()
-#      - record_transfer()
 #
-#  2. Reading
-#      - KINDS
-#      - account_log()
+# 1. Writing
+#    - _line()
+#    - record_project_event()
+#    - record_transfer()
+#
+# 2. Reading
+#    - KINDS
+#    - account_log()
 
 from backend.storage.account_log_persistence import (
     append_account_event,

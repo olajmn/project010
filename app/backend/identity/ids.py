@@ -5,7 +5,20 @@ known from where it is kept. Each function's name says what it makes.
 What ids promise and why they look like this: README.md in this folder.
 """
 
+# Contents
+#
+# 1. Ids
+#    - SHORT_LENGTH
+#    - new_node_id()
+#    - new_change_id()
+#    - new_project_id()
+#    - new_account_id()
+#    - short_id()
+#    - _new()
+
 import uuid
+
+# 1. Ids
 
 # As many characters as people see, like a short git commit id.
 SHORT_LENGTH = 8

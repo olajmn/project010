@@ -19,6 +19,24 @@ changes/undo.py, saved through the same save_map_edit().
 
 """
 
+# Contents
+#
+# 1. Edits
+#    - add_map_node()
+#    - import_map_outline()
+#    - import_map_folder()
+#    - remove_map_node()
+#    - move_map_node()
+#    - rename_map_node()
+#
+# 2. Saving
+#    - save_map_edit()
+#
+# 3. Helpers
+#    - _siblings_under()
+#    - _number_sibling_clashes()
+#    - _validate_forest()
+
 import copy
 
 from backend.identity import new_node_id
@@ -35,6 +53,8 @@ from backend.project.node import (
 )
 from backend.project.tree.text_to_tree import parse_outline
 from backend.storage.project_persistence import save_project
+
+# 1. Edits
 
 
 def add_map_node(
@@ -252,6 +272,9 @@ def rename_map_node(latest: dict, node_id: str, label: str) -> dict:
     )
 
 
+# 2. Saving
+
+
 def save_map_edit(
     latest: dict,
     tree: list[dict],
@@ -273,6 +296,9 @@ def save_map_edit(
         focus_node_id=focus_node_id,
         change=change,
     )
+
+
+# 3. Helpers
 
 
 def _siblings_under(tree: list, parent_id: str | None) -> tuple[dict | None, list]:

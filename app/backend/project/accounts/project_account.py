@@ -3,6 +3,12 @@ Which account holds a project: send one to another account, and tell
 whether an account still holds any.
 """
 
+# Contents
+#
+# 1. Holding a project
+#    - set_project_user()
+#    - holds_projects()
+
 from backend.project.accounts.account_log import record_transfer
 from backend.project.node import nodes_of
 from backend.project.record.resolver import (
@@ -11,6 +17,8 @@ from backend.project.record.resolver import (
 )
 from backend.storage.accounts_persistence import get_account
 from backend.storage.project_persistence import save_project
+
+# 1. Holding a project
 
 
 def set_project_user(project_id: str, account_id: str | None) -> dict | None:

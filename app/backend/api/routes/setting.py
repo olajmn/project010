@@ -5,6 +5,15 @@ Not the hall's; read from api/demo/, model/client.py and api/folder/
 (workflow/docs/03-architecture.md § 1).
 """
 
+# Contents
+#
+# 1. Routes
+#    - router
+#    - get_session()
+#    - _start_project_id()
+#    - get_model()
+#    - post_choose_folder()
+
 from fastapi import APIRouter
 
 from backend.api import demo
@@ -12,6 +21,8 @@ from backend.api.answers_to_browser import active_projects
 from backend.api.folder import choose_folder
 from backend.api.routes.common import fail
 from backend.model.client import MODEL_IN_USE, PROVIDER, TEMPERATURE
+
+# 1. Routes
 
 router = APIRouter()
 

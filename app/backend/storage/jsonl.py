@@ -4,8 +4,16 @@ rewritten. The logs of projects (project_persistence.py) and of accounts
 (account_log_persistence.py) are kept this way.
 """
 
+# Contents
+#
+# 1. JSON-lines files
+#    - read_jsonl()
+#    - append_jsonl()
+
 import json
 from pathlib import Path
+
+# 1. JSON-lines files
 
 
 def read_jsonl(path: Path) -> list[dict]:

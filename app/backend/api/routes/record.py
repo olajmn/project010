@@ -3,6 +3,19 @@ The routes for a project's record: listing projects, creating, renaming,
 laying away, restoring and deleting one, and its timeline.
 """
 
+# Contents
+#
+# 1. Routes
+#    - router
+#    - get_projects()
+#    - get_archived_projects()
+#    - get_timeline()
+#    - post_create_project()
+#    - post_rename_project()
+#    - post_cancel_project()
+#    - post_restore_project()
+#    - post_delete_project()
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body
@@ -22,6 +35,8 @@ from backend.project.record.lifecycle import (
 )
 from backend.project.record.rename import rename_project
 from backend.project.timeline import project_timeline
+
+# 1. Routes
 
 router = APIRouter()
 

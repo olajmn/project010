@@ -6,9 +6,61 @@ The server comes from conftest.py; the tests themselves only speak
 HTTP, so they hold for any implementation of the same routes.
 """
 
+# Contents
+#
+# 1. Setup
+#    - ids()
+#    - labels()
+#    - account()
+#    - project()
+#
+# 2. Reading
+#    - test_empty_app()
+#    - test_session_outside_demo()
+#    - test_model_info()
+#    - test_project_timeline()
+#    - test_page_files()
+#    - test_unknown_post_route()
+#
+# 3. Projects
+#    - test_create_project()
+#    - test_rename_project()
+#    - test_bad_json_body()
+#    - test_missing_body_counts_as_empty()
+#    - test_archive_restore_delete_project()
+#    - test_project_owner()
+#
+# 4. The map
+#    - test_add_nodes()
+#    - test_rename_move_remove_node()
+#    - test_undo_and_redo()
+#    - test_map_edit_errors()
+#    - test_import_outline()
+#    - test_parse_outline_preview()
+#    - test_add_folder()
+#
+# 5. Saved trees
+#    - test_saved_trees()
+#
+# 6. Chat
+#    - test_chat_empty_text()
+#    - test_chat_slash_command_needs_no_model()
+#    - test_chat_reply()
+#    - test_chat_model_failure_is_503()
+#
+# 7. Accounts
+#    - test_accounts()
+#    - test_an_archived_account_keeps_its_projects()
+#    - test_an_account_holding_projects_cannot_be_deleted()
+#    - test_an_account_log()
+#    - test_chat_about_a_removed_part_is_saved_without_it()
+#    - test_chat_about_a_removed_part_on_purpose()
+
 import pytest
 
 from backend.project.chat import reply as reply_module
+
+# 1. Setup
 
 
 def ids(node: dict) -> dict[str, str]:
@@ -44,7 +96,7 @@ def project(api, account) -> dict:
     return view
 
 
-# 1. Reading
+# 2. Reading
 
 
 def test_empty_app(api) -> None:
@@ -81,7 +133,7 @@ def test_unknown_post_route(api) -> None:
     assert api.post("/api/nothing-here")[0] == 404
 
 
-# 2. Projects
+# 3. Projects
 
 
 def test_create_project(api, account) -> None:
@@ -162,7 +214,7 @@ def test_project_owner(api, project) -> None:
     assert status == 200 and view["account_id"] == other["id"] and view["cancelled"]
 
 
-# 3. The map
+# 4. The map
 
 
 def test_add_nodes(project) -> None:
@@ -268,7 +320,7 @@ def test_add_folder(api, project, tmp_path) -> None:
     )
 
 
-# 4. Saved trees
+# 5. Saved trees
 
 
 def test_saved_trees(api, project) -> None:
@@ -298,7 +350,7 @@ def test_saved_trees(api, project) -> None:
     assert api.post(f"/api/projects/{pid}/map/p99/save-tree")[0] == 422
 
 
-# 5. Chat
+# 6. Chat
 
 
 def test_chat_empty_text(api, project) -> None:
@@ -352,7 +404,7 @@ def test_chat_model_failure_is_503(api, project, monkeypatch, error, message) ->
     )
 
 
-# 6. Accounts
+# 7. Accounts
 
 
 def test_accounts(api) -> None:

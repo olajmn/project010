@@ -3,11 +3,22 @@ What every route file uses to answer: the error answer, and reading a
 request's text and project.
 """
 
+# Contents
+#
+# 1. Shared by the routes
+#    - fail()
+#    - text()
+#    - clean()
+#    - load_project()
+#    - map_change()
+
 from fastapi import HTTPException
 
 from backend.api.answers_to_browser import project_view
 from backend.api.request_bodies import TextBody
 from backend.project.record.resolver import get_latest_for_project
+
+# 1. Shared by the routes
 
 
 def fail(status: int, message: str) -> HTTPException:

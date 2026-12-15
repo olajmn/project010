@@ -23,23 +23,30 @@ Exit code 0 if nothing found, 1 if any problem is reported.
 """
 
 # Contents
-#  1. Configuration
-#      - EXPECTED_DOCS
-#      - REFERENCE_SCAN_TARGETS
-#      - SCANNED_SUFFIXES
-#      - WIKILINK_RE / DOC_PATH_RE / H1_NUMBER_RE / FILENAME_NUMBER_RE
 #
-#  2. Helpers
-#      - _iter_files()
-#      - _rel()
+# 1. Configuration
+#    - ROOT
+#    - DOCS
+#    - ARCHIVE
+#    - EXPECTED_DOCS
+#    - REFERENCE_SCAN_TARGETS
+#    - SCANNED_SUFFIXES
+#    - WIKILINK_RE
+#    - DOC_PATH_RE
+#    - H1_NUMBER_RE
+#    - FILENAME_NUMBER_RE
 #
-#  3. Checks
-#      - check_structure()
-#      - check_references()
-#      - check_h1_numbering()
+# 2. Helpers
+#    - _iter_files()
+#    - _rel()
 #
-#  4. Entry Point
-#      - main()
+# 3. Checks
+#    - check_structure()
+#    - check_references()
+#    - check_h1_numbering()
+#
+# 4. Entry Point
+#    - main()
 
 import re
 import sys

@@ -8,9 +8,17 @@ and the tree is not dumped into the thread — workflow/docs/05-decisions.md #48
 No model.
 """
 
+# Contents
+#
+# 1. /id
+#    - _TOGGLED
+#    - run()
+
 from backend.identity import short_id
 from backend.project.chat.commands.result import CommandResult
 from backend.project.node import find_path, nodes_of, path_label
+
+# 1. /id
 
 _TOGGLED = "Map switched between node ids and names. Type /id again to switch back."
 

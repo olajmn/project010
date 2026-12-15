@@ -7,6 +7,14 @@ A project's id is made in backend/identity/ when it is first saved
 project's display name (workflow/docs/05-decisions.md #81).
 """
 
+# Contents
+#
+# 1. Reading records
+#    - created_at_key()
+#    - get_history_for_project()
+#    - get_latest_for_project()
+#    - get_latest_for_all_projects()
+
 from datetime import datetime
 
 from backend.storage.project_persistence import (
@@ -14,6 +22,8 @@ from backend.storage.project_persistence import (
     load_current,
     load_project_events,
 )
+
+# 1. Reading records
 
 
 def created_at_key(record: dict) -> datetime:

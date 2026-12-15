@@ -6,9 +6,20 @@ happened; current.json is its quick answer
 the tool backend/seed/replay_check.py.
 """
 
+# Contents
+#
+# 1. Replay
+#    - MAP_EDITS
+#    - replay()
+#    - apply_change()
+#    - children_of()
+#    - _at()
+
 import copy
 
 from backend.project.node import find_path
+
+# 1. Replay
 
 # Log lines that change the map; each carries a `change` record.
 MAP_EDITS = {

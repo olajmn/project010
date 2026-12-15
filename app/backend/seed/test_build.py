@@ -2,12 +2,20 @@
 edits, each project's log replays to its tree, and dates shift by
 whole weeks."""
 
+# Contents
+#
+# 1. Tests
+#    - test_the_story_builds_and_replays()
+#    - test_dates_move_by_whole_weeks()
+
 import json
 from datetime import UTC, date, datetime, timedelta
 
 from backend.seed.build import WRITTEN_FOR, build
 from backend.seed.story import PROJECTS
 from backend.storage import clock
+
+# 1. Tests
 
 
 def test_the_story_builds_and_replays(tmp_path) -> None:

@@ -16,11 +16,19 @@ running the public demo sets HOST=0.0.0.0 behind its HTTPS proxy, and
 PORT (workflow/docs/demo.md).
 """
 
+# Contents
+#
+# 1. Serving
+#    - HOST
+#    - PORT
+
 import os
 
 import uvicorn
 
 from backend.api.app import app
+
+# 1. Serving
 
 HOST = os.environ.get("HOST", "localhost")
 PORT = int(os.environ.get("PORT", "8000"))

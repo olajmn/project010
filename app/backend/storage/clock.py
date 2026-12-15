@@ -4,9 +4,20 @@ time, or a clock a tool sets with use() (workflow/docs/05-decisions.md
 #101).
 """
 
+# Contents
+#
+# 1. The clock
+#    - _current
+#    - now()
+#    - now_utc()
+#    - as_text()
+#    - use()
+
 from collections.abc import Callable
 from contextvars import ContextVar
 from datetime import UTC, datetime
+
+# 1. The clock
 
 _current: ContextVar[Callable[[], datetime] | None] = ContextVar("clock", default=None)
 

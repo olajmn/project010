@@ -4,6 +4,18 @@ renaming nodes, the outline preview, and a folder walked into nodes. No
 model call in any of these.
 """
 
+# Contents
+#
+# 1. Routes
+#    - router
+#    - post_add_node()
+#    - post_import_outline()
+#    - post_add_folder()
+#    - post_remove_node()
+#    - post_move_node()
+#    - post_rename_node()
+#    - post_outline_preview()
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body
@@ -25,6 +37,8 @@ from backend.project.tree.edit_map import (
     rename_map_node,
 )
 from backend.project.tree.text_to_tree import parse_outline
+
+# 1. Routes
 
 router = APIRouter()
 

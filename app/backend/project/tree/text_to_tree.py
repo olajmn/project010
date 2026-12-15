@@ -11,12 +11,29 @@ each line's raw indentation column, not from matching a single fixed
 grammar, so mixed styles and tab/space indentation both work.
 """
 
+# Contents
+#
+# 1. Markers
+#    - _BOX_MARKER
+#    - _BULLET_MARKER
+#    - _NUMBERED_MARKER
+#    - _DECORATION_CHARS
+#
+# 2. Parsing
+#    - parse_outline()
+#    - _split_indent_and_label()
+
 import re
+
+# 1. Markers
 
 _BOX_MARKER = re.compile(r"^(?:└──|├──)\s*")
 _BULLET_MARKER = re.compile(r"^[-*•]\s+")
 _NUMBERED_MARKER = re.compile(r"^\d+[.)]\s+")
 _DECORATION_CHARS = set("│─└├- \t")
+
+
+# 2. Parsing
 
 
 def parse_outline(text: str, unwrap: bool = True) -> list[dict]:

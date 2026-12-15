@@ -1,6 +1,20 @@
 """Checks for fitting a prompt into the model's context - no model call."""
 
+# Contents
+#
+# 1. Setup
+#    - _prompt()
+#
+# 2. Tests
+#    - test_estimate_errs_on_the_large_side()
+#    - test_a_prompt_that_fits_is_left_alone()
+#    - test_oldest_turns_go_first_and_the_model_is_told()
+#    - test_instructions_and_background_are_never_cut()
+#    - test_a_prompt_too_large_even_alone_is_reported()
+
 from backend.model.budget import estimate_tokens, fit_to_budget
+
+# 1. Setup
 
 
 def _prompt(turns: int, size: int = 300) -> list[dict]:
@@ -10,6 +24,9 @@ def _prompt(turns: int, size: int = 300) -> list[dict]:
         messages.append({"role": "assistant", "content": f"a{i} " + "y" * size})
     messages.append({"role": "user", "content": "new message"})
     return messages
+
+
+# 2. Tests
 
 
 def test_estimate_errs_on_the_large_side() -> None:

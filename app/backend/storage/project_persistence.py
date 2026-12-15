@@ -8,13 +8,23 @@ via optional account_id.
 """
 
 # Contents
-#  1. Identity
-#      - record_project_id()
-#  2. Project records (data/projects/{id}/current.json + events.jsonl)
-#      - project_dir() / current_path() / events_path()
-#      - _slim_event()
-#      - load_current() / load_project_events() / save_project()
-#      - load_all_currents() / delete_project()
+#
+# 1. Identity
+#    - record_project_id()
+#
+# 2. Project records (data/projects/{id}/current.json + events.jsonl)
+#    - _projects_dir()
+#    - project_dir()
+#    - current_path()
+#    - events_path()
+#    - _slim_event()
+#    - _iter_current_paths()
+#    - _existing_project_ids()
+#    - load_current()
+#    - load_project_events()
+#    - save_project()
+#    - load_all_currents()
+#    - delete_project()
 
 import shutil
 from pathlib import Path

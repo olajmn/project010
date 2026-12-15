@@ -1,9 +1,23 @@
 """Checks for undo and redo as read from the log: which change is next,
 where a visit's reach ends, and that the log still replays."""
 
+# Contents
+#
+# 1. Setup
+#    - _node()
+#    - Log
+#
+# 2. Tests
+#    - test_undo_goes_back_and_redo_forward()
+#    - test_reach_ends_where_the_page_opened()
+#    - test_a_removed_node_comes_back_in_its_place()
+#    - test_a_new_change_ends_redo()
+
 from backend.project.changes import records
 from backend.project.changes.replay import replay
 from backend.project.changes.undo import next_redo, next_undo, undo_state
+
+# 1. Setup
 
 
 def _node(node_id: str, label: str) -> dict:
@@ -17,6 +31,9 @@ class Log(list):
         line = {"id": len(self) + 1, "event": "pasted", "change": change}
         self.append(line)
         return line
+
+
+# 2. Tests
 
 
 def test_undo_goes_back_and_redo_forward() -> None:

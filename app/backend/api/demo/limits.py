@@ -4,10 +4,17 @@ Rate limits for demo mode, in memory: at most `count` events per
 key for a whole-demo cap). A restart clears them.
 """
 
+# Contents
+#
+# 1. Rate limits
+#    - RateLimit
+
 import threading
 import time
 from collections import deque
 from collections.abc import Callable
+
+# 1. Rate limits
 
 
 class RateLimit:

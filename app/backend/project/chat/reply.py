@@ -11,6 +11,12 @@ The message and reply are saved, so the chat is still there after a
 reload. The whole path and its rules: workflow/docs/chat.md.
 """
 
+# Contents
+#
+# 1. A chat turn
+#    - reply()
+#    - save_chat_turn()
+
 from backend.model.budget import fit_to_budget
 from backend.model.client import PROMPT_TOKENS, send_chat
 from backend.project.chat.commands import try_command
@@ -24,6 +30,8 @@ from backend.project.node import find_node, nodes_of
 from backend.project.record.resolver import get_history_for_project
 from backend.storage.clock import now_utc
 from backend.storage.project_persistence import save_project
+
+# 1. A chat turn
 
 
 def reply(

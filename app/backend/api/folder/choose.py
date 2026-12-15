@@ -4,8 +4,15 @@ The page cannot see a real path. This dialog runs in the Python
 process, which can. Cancel is not an error: the path comes back empty.
 """
 
+# Contents
+#
+# 1. Choosing
+#    - choose_folder()
+
 import subprocess
 import sys
+
+# 1. Choosing
 
 
 def choose_folder() -> str:

@@ -11,18 +11,33 @@ directly (workflow/docs/05-decisions.md #98).
 """
 
 # Contents
-#  1. State
-#      - Handler
-#      - _BLOCKED, sessions, limits; sandboxes cleared at start
 #
-#  2. The check
-#      - guard()
+# 1. State
+#    - Handler
+#    - COOKIE
+#    - LOGIN_PAGE
+#    - _CHAT
+#    - _BLOCKED
+#    - _remove_sandbox()
+#    - sessions
+#    - login_failures
+#    - chat_per_session
+#    - chat_per_ip
+#    - chat_per_day
 #
-#  3. Login and logout
-#      - _login(), _logout()
+# 2. The check
+#    - guard()
 #
-#  4. Helpers
-#      - client_ip(), _token(), _content_length(), _cookie(), _send_json()
+# 3. Login and logout
+#    - _login()
+#    - _logout()
+#
+# 4. Helpers
+#    - client_ip()
+#    - _token()
+#    - _content_length()
+#    - _cookie()
+#    - _send_json()
 
 import hmac
 import json

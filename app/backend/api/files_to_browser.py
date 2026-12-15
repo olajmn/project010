@@ -4,12 +4,13 @@ and CSS from app/ui/. app.py sends them as they are — no data, no model.
 """
 
 # Contents
-#  1. Settings
-#      - UI_DIR
-#      - CONTENT_TYPES
 #
-#  2. Finding a file
-#      - find_file()
+# 1. Settings
+#    - UI_DIR
+#    - CONTENT_TYPES
+#
+# 2. Finding a file
+#    - find_file()
 
 from pathlib import Path
 

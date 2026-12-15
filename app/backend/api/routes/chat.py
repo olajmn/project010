@@ -2,6 +2,15 @@
 The route for the chat: one message in, the project with the reply out.
 """
 
+# Contents
+#
+# 1. Routes
+#    - router
+#    - _MODEL_FAILED
+#    - _MODEL_UNREACHABLE
+#    - post_chat()
+#    - _day()
+
 from datetime import date
 from typing import Annotated
 
@@ -11,6 +20,8 @@ from backend.api.answers_to_browser import project_view
 from backend.api.request_bodies import ChatMessage
 from backend.api.routes.common import clean, fail, load_project
 from backend.project.chat.reply import reply
+
+# 1. Routes
 
 router = APIRouter()
 

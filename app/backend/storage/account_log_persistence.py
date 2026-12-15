@@ -10,9 +10,12 @@ lines are written, and when, is account_log.py's (project/accounts/).
 """
 
 # Contents
-#  1. Account logs (accounts/{id}/events.jsonl)
-#      - account_log_path()
-#      - append_account_event() / load_account_events() / delete_account_log()
+#
+# 1. Account logs (accounts/{id}/events.jsonl)
+#    - account_log_path()
+#    - append_account_event()
+#    - load_account_events()
+#    - delete_account_log()
 
 import shutil
 from pathlib import Path

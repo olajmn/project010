@@ -7,6 +7,16 @@ project background, and the new message are never cut (workflow/docs/05-decision
 No tokenizer: sizes are estimated from characters, on the large side.
 """
 
+# Contents
+#
+# 1. Budget
+#    - CHARS_PER_TOKEN
+#    - TOKENS_PER_MESSAGE
+#    - estimate_tokens()
+#    - fit_to_budget()
+
+# 1. Budget
+
 # About 4 characters make a token in English; 3 overestimates on purpose.
 CHARS_PER_TOKEN = 3
 # Role markers and separators around each message.

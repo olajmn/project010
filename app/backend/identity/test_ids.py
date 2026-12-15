@@ -1,5 +1,12 @@
 """Checks for how ids are made and shown."""
 
+# Contents
+#
+# 1. Tests
+#    - test_an_id_is_a_bare_random_uuid()
+#    - test_ids_do_not_repeat_or_follow_an_order()
+#    - test_short_id_is_the_first_eight_characters()
+
 import uuid
 
 import pytest
@@ -11,6 +18,8 @@ from backend.identity import (
     new_project_id,
     short_id,
 )
+
+# 1. Tests
 
 
 @pytest.mark.parametrize(

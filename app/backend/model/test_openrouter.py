@@ -2,6 +2,24 @@
 network, no real key, no model call.
 """
 
+# Contents
+#
+# 1. The call
+#    - FAKE_KEY
+#    - MESSAGES
+#    - _Response
+#    - _reply()
+#    - key()
+#    - test_missing_key()
+#    - test_request_sent()
+#    - test_errors_say_what_failed()
+#
+# 2. Choosing the provider
+#    - reload_client()
+#    - test_default_provider_is_ollama()
+#    - test_openrouter_provider()
+#    - test_unknown_provider_stops_start()
+
 import importlib
 import io
 import json
@@ -11,6 +29,8 @@ from unittest import mock
 import pytest
 
 from backend.model import client, openrouter
+
+# 1. The call
 
 FAKE_KEY = "test-key-not-real"
 MESSAGES = [
@@ -103,6 +123,9 @@ def test_errors_say_what_failed(key, urlopen, message) -> None:
             openrouter.chat("m", MESSAGES, 0.2)
     assert str(raised.value) == message
     assert FAKE_KEY not in str(raised.value)
+
+
+# 2. Choosing the provider
 
 
 @pytest.fixture

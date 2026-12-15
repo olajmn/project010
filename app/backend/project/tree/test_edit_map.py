@@ -2,9 +2,35 @@
 move_map_node() and rename_map_node() - no files, no model.
 """
 
+# Contents
+#
+# 1. Edits
+#    - saved()
+#    - tree()
+#    - row()
+#    - order()
+#    - test_remove_says_where_and_what_went_with_it()
+#    - test_import_counts_every_node()
+#    - test_move_swaps_with_one_sibling()
+#    - test_move_past_the_edge_or_unknown_fails()
+#    - test_rename_keeps_id_place_and_children()
+#    - test_rename_to_same_name_saves_nothing()
+#    - test_rename_refused()
+#    - test_new_nodes_get_random_ids_and_no_counter()
+#
+# 2. Change records
+#    - _record()
+#    - test_add_records_the_node_and_its_place()
+#    - test_import_records_every_node_brought_in()
+#    - test_remove_records_the_whole_branch()
+#    - test_move_and_rename_record_ids_and_values()
+#    - test_a_record_does_not_change_with_the_tree()
+
 import pytest
 
 import backend.project.tree.edit_map as edit_map
+
+# 1. Edits
 
 
 @pytest.fixture
@@ -152,7 +178,9 @@ def test_new_nodes_get_random_ids_and_no_counter(saved) -> None:
     assert uuid.UUID(top["children"][0]["id"]).version == 4
 
 
-# Change records: what each edit did, saved with it (project/changes/).
+# 2. Change records
+
+# What each edit did, saved with it (project/changes/).
 
 
 def _record(saved: dict) -> dict:

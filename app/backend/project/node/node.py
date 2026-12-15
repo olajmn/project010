@@ -9,9 +9,29 @@ Pure shape — no model call, no persistence. Stored as the record's
 `nodes`. Canvas/chat are faces of nodes; they do not own the shape.
 """
 
+# Contents
+#
+# 1. A node
+#    - Node
+#
+# 2. Reading nodes
+#    - nodes_of()
+#    - count_nodes()
+#
+# 3. Sibling labels
+#    - sibling_label_clash()
+#    - _NUMBERED
+#    - unique_sibling_label()
+#
+# 4. Structure
+#    - structure_of()
+#    - from_nested_labels()
+
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
+
+# 1. A node
 
 
 @dataclass
@@ -49,6 +69,9 @@ class Node:
         return data
 
 
+# 2. Reading nodes
+
+
 def nodes_of(record: dict) -> list:
     """The top-level nodes stored on a project record (`nodes`), or []
     when there are none. The one place that knows where nodes sit on a
@@ -62,6 +85,9 @@ def count_nodes(nodes: list) -> int:
     return sum(
         1 + count_nodes(s.get("children") or []) for s in nodes if isinstance(s, dict)
     )
+
+
+# 3. Sibling labels
 
 
 def sibling_label_clash(siblings: list, label: str) -> str | None:
@@ -105,6 +131,9 @@ def unique_sibling_label(siblings: list, label: str) -> str:
         candidate = f"{base} ({n})"
         if not sibling_label_clash(siblings, candidate):
             return candidate
+
+
+# 4. Structure
 
 
 def structure_of(node: dict) -> dict:

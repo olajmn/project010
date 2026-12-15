@@ -3,6 +3,42 @@ a fake request, a fake clock, and temporary folders; no server, no real
 data, no model.
 """
 
+# Contents
+#
+# 1. Setup
+#    - CHAT
+#    - Clock
+#    - FakeRequest
+#    - clock()
+#    - login()
+#    - guarded()
+#
+# 2. Sessions and rate limits
+#    - test_session_idle_and_max_age()
+#    - test_rate_limit_per_key_and_window()
+#
+# 3. guard()
+#    - test_no_session()
+#    - test_login_sets_a_locked_down_cookie()
+#    - test_cookie_without_secure_for_local_http()
+#    - test_session_passes_requests_on()
+#    - test_routes_that_reach_the_server_are_blocked()
+#    - test_body_size_limits()
+#    - test_chat_rate_limit()
+#    - test_session_cap()
+#    - test_logout_ends_session_and_clears_cookie()
+#    - test_idle_timeout()
+#    - test_wrong_password_limit()
+#    - test_client_ip_header_only_behind_a_proxy()
+#
+# 4. Sandboxes
+#    - test_each_login_gets_its_own_sandbox()
+#    - test_no_session_means_no_sandbox()
+#    - test_logout_and_idle_delete_the_sandbox()
+#    - test_new_login_starts_from_the_seed()
+#    - test_clear_all_only_touches_sandboxes()
+#    - test_use_rejects_bad_sandbox_names()
+
 import io
 import json
 
@@ -16,6 +52,8 @@ from backend.project.record.lifecycle import create_project
 from backend.project.record.resolver import get_latest_for_all_projects
 from backend.storage import paths, sandboxes
 from backend.storage.accounts_persistence import load_accounts, save_account
+
+# 1. Setup
 
 CHAT = b'{"text": "hi"}'
 
@@ -106,7 +144,7 @@ def guarded(path, body=b"", method="POST", **kw) -> FakeRequest:
     return request
 
 
-# 1. Sessions and rate limits
+# 2. Sessions and rate limits
 
 
 def test_session_idle_and_max_age() -> None:
@@ -141,7 +179,7 @@ def test_rate_limit_per_key_and_window() -> None:
     assert limit.allow("a")  # window passed
 
 
-# 2. guard()
+# 3. guard()
 
 
 def test_no_session(clock) -> None:
@@ -274,7 +312,7 @@ def test_client_ip_header_only_behind_a_proxy(monkeypatch) -> None:
     assert g.client_ip(spoof) == "7.7.7.7"
 
 
-# 3. Sandboxes
+# 4. Sandboxes
 
 
 def test_each_login_gets_its_own_sandbox(clock) -> None:

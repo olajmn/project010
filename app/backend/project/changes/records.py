@@ -20,9 +20,25 @@ Nodes are copied, so a record stays what happened even if the tree it
 came from changes later.
 """
 
+# Contents
+#
+# 1. Records
+#    - added()
+#    - removed()
+#    - moved()
+#    - renamed()
+#
+# 2. Reverse and repeat
+#    - _REVERSE_OP
+#    - reversed_change()
+#    - repeated_change()
+#    - _fresh_copy()
+
 import copy
 
 from backend.identity import new_change_id
+
+# 1. Records
 
 
 def added(parent_id: str | None, index: int, nodes: list[dict]) -> dict:
@@ -65,6 +81,8 @@ def renamed(node_id: str, old: str, new: str) -> dict:
         "to": new,
     }
 
+
+# 2. Reverse and repeat
 
 # Each op and the op that reverses it.
 _REVERSE_OP = {"add": "remove", "remove": "add", "move": "move", "rename": "rename"}

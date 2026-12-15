@@ -40,7 +40,14 @@ One item at a time.
        checks and `COLLABORATION.md` § Tools. A script of its own, as
        solidopals', agreed 2026-12-15.
     iii. The files that fail it fixed, folder by folder, one commit
-       each: a. `app/backend/`, b. `app/ui/src/`, c. `app/ui/css/`.
+       each.
+       a. Done: `app/backend/` (tests included), `app/server.py` and
+          `workflow/tools/`; old blocks rewritten one name per line,
+          the rest given a block and numbered sections; in
+          `test_demo.py` and `test_http_api.py` the setup became
+          section 1 and the existing sections moved up by one.
+       b. `app/ui/src/`.
+       c. `app/ui/css/`.
     iv. Checks (pytest, `tsc --noEmit`, build, `project_check`) and the
        review (`REVIEW.md`), with the whole-project look.
 

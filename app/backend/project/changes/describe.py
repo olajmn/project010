@@ -6,8 +6,20 @@ path is where the node was when the change was made. A long list of names is cut
 note. Logs keeps its own short sentences (timeline.py).
 """
 
+# Contents
+#
+# 1. Describing changes
+#    - MAX_NAMES
+#    - _VERB
+#    - describe_changes()
+#    - _describe()
+#    - _place()
+#    - _names()
+
 from backend.project.changes.replay import apply_change, children_of
 from backend.project.node import count_nodes, find_path
+
+# 1. Describing changes
 
 # Names listed for one change before the rest is counted instead.
 MAX_NAMES = 40

@@ -2,6 +2,13 @@
 The routes for a project's changes: undo and redo of map changes.
 """
 
+# Contents
+#
+# 1. Routes
+#    - router
+#    - post_undo()
+#    - post_redo()
+
 from typing import Annotated
 
 from fastapi import APIRouter, Body
@@ -9,6 +16,8 @@ from fastapi import APIRouter, Body
 from backend.api.request_bodies import UndoRedo
 from backend.api.routes.common import load_project, map_change
 from backend.project.changes.undo import redo_map_change, undo_map_change
+
+# 1. Routes
 
 router = APIRouter()
 

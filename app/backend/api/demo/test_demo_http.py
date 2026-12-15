@@ -1,8 +1,25 @@
 """Demo mode over HTTP: the checks of test_demo.py through the running
 app (conftest.py), middleware included."""
 
+# Contents
+#
+# 1. Setup
+#    - login()
+#
+# 2. Tests
+#    - test_without_a_session()
+#    - test_login()
+#    - test_each_session_has_its_own_sandbox()
+#    - test_logout()
+#    - test_server_routes_are_blocked()
+#    - test_chat_limits()
+#    - test_sandbox_deleted_on_logout()
+#    - test_start_project_is_found_by_name()
+
 from backend.api.demo import check
 from backend.project.chat import reply as reply_module
+
+# 1. Setup
 
 
 def login(api, password="secret") -> int:
@@ -12,6 +29,9 @@ def login(api, password="secret") -> int:
     if status == 200:
         api.cookie = api.headers["Set-Cookie"].split(";")[0]
     return status
+
+
+# 2. Tests
 
 
 def test_without_a_session(demo_api) -> None:

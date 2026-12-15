@@ -5,9 +5,16 @@ A rename is saved as its own line (event "renamed"), so the project's
 timeline keeps every name it has had. The chat does not show it.
 """
 
+# Contents
+#
+# 1. Renaming
+#    - rename_project()
+
 from backend.project.node import nodes_of
 from backend.project.record.resolver import get_latest_for_project
 from backend.storage.project_persistence import save_project
+
+# 1. Renaming
 
 
 def rename_project(project_id: str, name: str) -> dict | None:

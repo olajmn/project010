@@ -7,9 +7,18 @@ folder is the root node, not a flat list of its contents.
 What gets left out, and when the walk stops, is `rules.py`.
 """
 
+# Contents
+#
+# 1. Walking
+#    - folder_tree()
+#    - _node()
+#    - _entries()
+
 from pathlib import Path
 
 from backend.api.folder.rules import MAX_NODES, skipped
+
+# 1. Walking
 
 
 def folder_tree(folder: str) -> list[dict]:

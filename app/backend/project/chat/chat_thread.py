@@ -11,7 +11,17 @@ project's first record belong in Current state, not here — same rule as
 conversation.past_turns().
 """
 
+# Contents
+#
+# 1. The thread
+#    - thread_messages()
+#    - _contexts()
+#    - _rename_note()
+#    - _at()
+
 from backend.project.node import find_path, path_label
+
+# 1. The thread
 
 
 def thread_messages(history: list[dict], tree: list | None = None) -> list[dict]:

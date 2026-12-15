@@ -14,14 +14,20 @@ saved like any map edit (tree/edit_map.py). No model call.
 """
 
 # Contents
-#  1. The stack
-#      - next_undo(), next_redo(), undo_state(), base_feedback()
 #
-#  2. Undo and redo on the map
-#      - undo_map_change(), redo_map_change()
+# 1. The stack
+#    - next_undo()
+#    - next_redo()
+#    - undo_state()
+#    - base_feedback()
 #
-#  3. Reading the log
-#      - _stacks()
+# 2. Undo and redo on the map
+#    - undo_map_change()
+#    - redo_map_change()
+#    - _save()
+#
+# 3. Reading the log
+#    - _stacks()
 
 import copy
 

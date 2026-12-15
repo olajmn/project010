@@ -1,8 +1,16 @@
 """Checks for folder_tree()."""
 
+# Contents
+#
+# 1. Tests
+#    - test_folder_tree()
+#    - test_missing_folder_fails()
+
 import pytest
 
 from backend.api.folder.walk import folder_tree
+
+# 1. Tests
 
 
 def test_folder_tree(tmp_path) -> None:

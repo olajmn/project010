@@ -5,6 +5,15 @@ these and does nothing else: it does not read file contents, and it
 does not follow symlinks. There is no depth cap.
 """
 
+# Contents
+#
+# 1. Rules
+#    - MAX_NODES
+#    - SKIP_DIR_NAMES
+#    - skipped()
+
+# 1. Rules
+
 MAX_NODES = 400
 
 # Left out entirely, in addition to any name that starts with ".".

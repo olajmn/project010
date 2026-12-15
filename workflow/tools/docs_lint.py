@@ -20,20 +20,22 @@ Exit code 0 if no CONFIRMED hits (REVIEW alone doesn't fail unless
 """
 
 # Contents
-#  1. Configuration
-#      - ROOT
-#      - DEFAULT_TARGETS
-#      - ARCHIVE
-#      - SCANNED_SUFFIXES
-#      - CONFIRMED_PATTERNS
-#      - REVIEW_PATTERN
 #
-#  2. Helpers
-#      - _iter_files()
-#      - _scan_file()
+# 1. Configuration
+#    - ROOT
+#    - DEFAULT_TARGETS
+#    - ARCHIVE
+#    - SCANNED_SUFFIXES
+#    - _CONFIRMED_PATTERNS
+#    - CONFIRMED_PATTERNS
+#    - REVIEW_PATTERN
 #
-#  3. Entry Point
-#      - main()
+# 2. Helpers
+#    - _iter_files()
+#    - _scan_file()
+#
+# 3. Entry Point
+#    - main()
 
 import argparse
 import re

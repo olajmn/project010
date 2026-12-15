@@ -4,7 +4,33 @@ starts (workflow/docs/demo.md). None of them matter unless
 DEMO_MODE is set.
 """
 
+# Contents
+#
+# 1. Reading the environment
+#    - _flag()
+#    - _number()
+#
+# 2. Settings
+#    - ENABLED
+#    - PASSWORD
+#    - IDLE_SECONDS
+#    - MAX_SECONDS
+#    - MAX_SESSIONS
+#    - MAP_START_DEPTH
+#    - START_PROJECT
+#    - SECURE_COOKIE
+#    - CLIENT_IP_HEADER
+#    - BODY_MAX_BYTES
+#    - CHAT_BODY_MAX_BYTES
+#    - LOGIN_BODY_MAX_BYTES
+#    - LOGIN_FAILURES_PER_IP
+#    - CHAT_PER_SESSION
+#    - CHAT_PER_IP
+#    - CHAT_PER_DAY
+
 import os
+
+# 1. Reading the environment
 
 
 def _flag(name: str) -> bool:
@@ -14,6 +40,8 @@ def _flag(name: str) -> bool:
 def _number(name: str, default: int) -> int:
     return int(os.environ.get(name, "").strip() or default)
 
+
+# 2. Settings
 
 ENABLED = _flag("DEMO_MODE")
 PASSWORD = os.environ.get("DEMO_PASSWORD", "")

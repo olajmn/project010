@@ -1,7 +1,14 @@
 """Command result: reply text, optional saved record, optional UI select
 or map display toggle."""
 
+# Contents
+#
+# 1. The result
+#    - CommandResult
+
 from typing import NamedTuple
+
+# 1. The result
 
 
 class CommandResult(NamedTuple):

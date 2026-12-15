@@ -6,12 +6,20 @@ gives it one built from the request and turns what it answered into a
 response.
 """
 
+# Contents
+#
+# 1. The guard
+#    - _GuardRequest
+#    - demo_guard()
+
 import io
 from http import HTTPStatus
 
 from fastapi import Request, Response
 
 from backend.api.demo import check
+
+# 1. The guard
 
 
 class _GuardRequest:

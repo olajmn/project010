@@ -1,8 +1,26 @@
 """Checks for slash-command dispatch — no model call."""
 
+# Contents
+#
+# 1. Setup
+#    - EMPTY
+#    - TREE
+#
+# 2. Tests
+#    - test_plain_text_is_not_a_command()
+#    - test_unknown_command_answers_without_the_model()
+#    - test_add_without_place_saves_nothing()
+#    - test_add_resolves_parent_and_child()
+#    - test_malformed_path_is_refused()
+#    - test_select_by_path()
+#    - test_id_shows_selected_node_or_toggles_map()
+#    - test_clashing_sibling_label_is_numbered()
+
 import backend.project.tree.edit_map as edit_map
 from backend.project.chat.commands import add as add_mod
 from backend.project.chat.commands import try_command
+
+# 1. Setup
 
 EMPTY = {
     "name": "Empty",
@@ -27,6 +45,9 @@ TREE = {
         }
     ],
 }
+
+
+# 2. Tests
 
 
 def test_plain_text_is_not_a_command() -> None:

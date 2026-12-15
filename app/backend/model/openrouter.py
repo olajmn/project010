@@ -9,10 +9,23 @@ never logged or put in an error: errors carry a status or an error type
 only, because the API layer prints them to the server terminal.
 """
 
+# Contents
+#
+# 1. Settings
+#    - URL
+#    - MAX_TOKENS
+#    - TIMEOUT_SECONDS
+#
+# 2. The call
+#    - OpenRouterError
+#    - chat()
+
 import json
 import os
 import urllib.error
 import urllib.request
+
+# 1. Settings
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
 
@@ -22,6 +35,9 @@ MAX_TOKENS = 400
 
 # A hung call must not hold a server thread forever.
 TIMEOUT_SECONDS = 60
+
+
+# 2. The call
 
 
 class OpenRouterError(RuntimeError):

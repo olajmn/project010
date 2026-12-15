@@ -2,6 +2,24 @@
 model.
 """
 
+# Contents
+#
+# 1. Setup
+#    - _local_day()
+#    - NOW
+#    - line()
+#    - TAPE
+#
+# 2. Tests
+#    - test_build_current_state()
+#    - test_quiet_days_count_as_zero()
+#    - test_old_timestamps_without_offset()
+#    - test_created_only()
+#    - test_empty_history()
+#    - test_changes_text()
+#    - test_changes_text_holds_the_whole_record()
+#    - test_changes_on_selected_day()
+
 from datetime import UTC, datetime
 
 from backend.project.current_state.build_current_state import (
@@ -11,6 +29,8 @@ from backend.project.current_state.build_current_state import (
     current_state_text,
     day_name,
 )
+
+# 1. Setup
 
 
 def _local_day(at: str) -> str:
@@ -55,6 +75,9 @@ TAPE = [
         "created_at": "2026-09-20T12:00:00",
     },
 ]
+
+
+# 2. Tests
 
 
 def test_build_current_state() -> None:

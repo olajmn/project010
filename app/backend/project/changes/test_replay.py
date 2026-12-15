@@ -1,10 +1,23 @@
 """Checks for replay: change records rebuild the tree, and a record
 that does not fit the tree is refused."""
 
+# Contents
+#
+# 1. Setup
+#    - _node()
+#    - _line()
+#
+# 2. Tests
+#    - test_every_kind_of_change_replays()
+#    - test_a_map_edit_without_a_record_cannot_replay()
+#    - test_a_record_that_does_not_fit_is_refused()
+
 import pytest
 
 from backend.project.changes import records
 from backend.project.changes.replay import replay
+
+# 1. Setup
 
 
 def _node(node_id: str, label: str, children: list | None = None) -> dict:
@@ -13,6 +26,9 @@ def _node(node_id: str, label: str, children: list | None = None) -> dict:
 
 def _line(change: dict) -> dict:
     return {"event": "pasted", "change": change}
+
+
+# 2. Tests
 
 
 def test_every_kind_of_change_replays() -> None:

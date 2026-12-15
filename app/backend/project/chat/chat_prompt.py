@@ -10,6 +10,17 @@ is given, and the reply should talk about the project's parts by name,
 not about how the screen draws them.
 """
 
+# Contents
+#
+# 1. Slots
+#    - ROLE
+#    - TASK
+#    - BEHAVIOR
+#    - LIMITS
+#    - EXAMPLES
+
+# 1. Slots
+
 ROLE = (
     "You are the assistant in a workspace where the user organises a "
     "project into named parts, each of which can contain smaller parts. "

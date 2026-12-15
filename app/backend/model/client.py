@@ -19,11 +19,28 @@ model is for the public demo only (workflow/docs/05-decisions.md #70), so it is
 never chosen by default.
 """
 
+# Contents
+#
+# 1. Settings
+#    - MODEL
+#    - OPENROUTER_MODEL
+#    - TEMPERATURE
+#    - CONTEXT_TOKENS
+#    - PROMPT_TOKENS
+#    - PROVIDERS
+#    - PROVIDER
+#    - MODEL_IN_USE
+#
+# 2. Sending
+#    - send_chat()
+
 import os
 
 import ollama
 
 from backend.model import openrouter
+
+# 1. Settings
 
 MODEL = "qwen3.5:9b"
 
@@ -49,6 +66,9 @@ if PROVIDER not in PROVIDERS:
     raise ValueError(f"CHAT_PROVIDER must be one of {PROVIDERS}, not {PROVIDER!r}")
 
 MODEL_IN_USE = OPENROUTER_MODEL if PROVIDER == "openrouter" else MODEL
+
+
+# 2. Sending
 
 
 def send_chat(messages: list[dict]) -> str:
