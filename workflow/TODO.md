@@ -11,13 +11,75 @@ at the end.
 
 One item at a time.
 
+115. **`app/` by role, tried in a worktree**
+    - Kind: Step
+    - Status: agreed
+    - From: the conversation of 2026-12-15; takes in the idea
+      "`app/backend/` grouped by role"
+    - Open: whether the chat is part of the hall or a faculty (in
+      `project010-rust-core` it is a faculty; here the brief makes the
+      project reachable through the chat, so the sketch keeps it in
+      the hall)
+
+    `app/` grouped by the principle's roles as `project010-rust-core`'s
+    `crates/` is, to see the project with the same clarity before
+    choosing it. Grouping only: no new code, no `domains/` or
+    `routing/`, since there is one domain. Tried on a branch of its own
+    in a git worktree, outside `stellata-form`; kept as a Step of its
+    own if chosen, removed if not. Done when the worktree's tree can be
+    opened and read, its checks pass, and the user has chosen. The
+    sketch, from the files as they are:
+
+    - `center/` (the hall): `node/`, `tree/` (`edit_map.py`),
+      `changes/`, `record/`, `timeline.py`, `current_state/`, `chat/`,
+      `identity/`
+    - `desk/` (who is looking, and what they hold): `accounts/`,
+      `saved_trees/`
+    - `faculties/` (rules the hall uses, naming no door): tree as text
+      both ways (`tree_as_text.py`, `text_to_tree.py`), `clock.py`,
+      `budget.py`
+    - `doors/` (the porticos): `browser/` (today's `api/` without
+      `folder/` and `demo/`), `disk/` (`storage/`), `model/`,
+      `folders/` (`api/folder/`)
+    - `screen/` (the front): `ui/` (today's `app/ui/`), `demo/`
+      (`api/demo/` and `ui/src/demo/` together)
+    - `tools/` (serves the work): `seed/`
+
+    i. The worktree and its branch; the backend and `ui/` moved,
+       imports rewritten, pytest, mypy and `project_check` passing.
+       `ui/src/demo/` stays inside `ui/`: moved into `screen/demo/` it
+       would lie outside `tsconfig.json`'s root and break the build.
+       a. The worktree `../project010-by-role` on branch
+          `app-by-role`, from `stellata-form`; `app/.venv` linked;
+          this item in Active.
+       b. Files moved with `git mv` as the sketch says; an
+          `__init__.py` per role folder; the readmes of `backend/`,
+          `project/` and `api/` removed, to return as cards in iii.
+       c. Imports, `parents[...]` paths and `conftest.py` rewritten.
+       d. `server.py`, `pyproject.toml`, `Dockerfile`, `.gitignore`.
+       e. `workflow/tools/`: `project_check.py`,
+          `check_code_structure.py`, `docs_lint.py`, `docs_check.py`.
+       f. Old paths in docstrings, readmes, `app/README.md`,
+          `docs/04-current-state.md`; `05-decisions.md` kept as
+          history, `03-architecture.md` left to iii.
+       g. pytest, ruff, mypy, `project_check`, `tsc`, and the server
+          started once.
+       h. Checked against this plan; the files changed beyond import
+          lines reviewed (`REVIEW.md`).
+    ii. A test of the import direction: the doors and the screen use
+        the center, the center uses only the faculties, nothing uses
+        the tools.
+    iii. A readme card per role folder, as `project010-rust-core`'s;
+         `docs/03-architecture.md` § 1 in the worktree.
+    iv. Shown to the user; chosen or dropped.
+
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 115 — `app/` by role, tried in a worktree
+- 115 — `app/` by role, tried in a worktree (active)
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -130,49 +192,6 @@ waits until it is chosen.
     gone.
 
 ### Backend and code
-
-115. **`app/` by role, tried in a worktree**
-    - Kind: Step
-    - Status: agreed
-    - From: the conversation of 2026-12-15; takes in the idea
-      "`app/backend/` grouped by role"
-    - Open: whether the chat is part of the hall or a faculty (in
-      `project010-rust-core` it is a faculty; here the brief makes the
-      project reachable through the chat, so the sketch keeps it in
-      the hall)
-
-    `app/` grouped by the principle's roles as `project010-rust-core`'s
-    `crates/` is, to see the project with the same clarity before
-    choosing it. Grouping only: no new code, no `domains/` or
-    `routing/`, since there is one domain. Tried on a branch of its own
-    in a git worktree, outside `stellata-form`; kept as a Step of its
-    own if chosen, removed if not. Done when the worktree's tree can be
-    opened and read, its checks pass, and the user has chosen. The
-    sketch, from the files as they are:
-
-    - `center/` (the hall): `node/`, `tree/` (`edit_map.py`),
-      `changes/`, `record/`, `timeline.py`, `current_state/`, `chat/`,
-      `identity/`
-    - `desk/` (who is looking, and what they hold): `accounts/`,
-      `saved_trees/`
-    - `faculties/` (rules the hall uses, naming no door): tree as text
-      both ways (`tree_as_text.py`, `text_to_tree.py`), `clock.py`,
-      `budget.py`
-    - `doors/` (the porticos): `browser/` (today's `api/` without
-      `folder/` and `demo/`), `disk/` (`storage/`), `model/`,
-      `folders/` (`api/folder/`)
-    - `screen/` (the front): `ui/` (today's `app/ui/`), `demo/`
-      (`api/demo/` and `ui/src/demo/` together)
-    - `tools/` (serves the work): `seed/`
-
-    i. The worktree and its branch; the backend moved, imports
-       rewritten, pytest, mypy and `project_check` passing.
-    ii. A test of the import direction: the doors and the screen use
-        the center, the center uses only the faculties, nothing uses
-        the tools.
-    iii. A readme card per role folder, as `project010-rust-core`'s;
-         `docs/03-architecture.md` § 1 in the worktree.
-    iv. Shown to the user; chosen or dropped.
 
 77. **Everything is held, and projects are nodes** (Step, **parked**
     2026-10-26 for the user-experience pass; next large step) — a
