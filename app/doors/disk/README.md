@@ -19,7 +19,7 @@ What it needs: Identity for a new project's or account's id, and the disk. What 
 
 ## Rules
 
-- Nothing here imports the hall or the API; the only part it imports is Identity.
+- Nothing here imports the API; it imports only `center/identity/` and `faculties/clock.py`.
 - Every file under `data/` is written here and nowhere else.
 
 ## In the principle's words

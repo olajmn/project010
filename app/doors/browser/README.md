@@ -15,7 +15,7 @@ What it needs: the hall for everything done to a project, the demo's checks (`sc
 ## Rules
 
 - No product rules here; those are in the hall. A route reads the request, calls the hall, and shapes the answer.
-- The API reaches Storage and Model only through the hall, except for the setting: `screen/demo/check.py` points Storage at a visitor's sandbox (`workflow/docs/05-decisions.md` #98), and `routes/setting.py` reads the provider, model and temperature from `doors/model/client.py` (#99).
+- The API reaches Storage and Model only through the hall, except for the setting: the demo's check, which it runs (`screen/demo/check.py`), points Storage at a visitor's sandbox (`workflow/docs/05-decisions.md` #98), and `routes/setting.py` reads the provider, model and temperature from `doors/model/client.py` (#99).
 - Nothing in the hall imports from here.
 
 ## In the principle's words

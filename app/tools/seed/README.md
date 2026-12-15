@@ -7,7 +7,7 @@ Tools that build and check a data folder, run by hand from `app/`.
 - `build.py` builds the demo's data (`app/demo_seed/`) from the written history in `story.py`, by running each action through the hall's own functions with a clock set to the action's time (`workflow/docs/05-decisions.md` #83).
 - `replay_check.py` checks that each project's log, replayed, gives exactly the tree in its `current.json`. The build runs it on each project it makes, and `workflow/tools/project_check.py` runs it on `data/` and `demo_seed/`.
 
-What they need: the hall (`center/`) for every read and write, and Storage (`doors/disk/`) only for the setting they run in: the folder storage uses (`use_folder()` in `doors/disk/sandboxes.py`) and, for the build, the clock every reader reads (`use()` in `faculties/clock.py`), whose `as_text()` also writes a chat message's own time. What they give: a data folder, and a report on one.
+What they need: the hall (`center/`) for every read and write, and Storage (`doors/disk/`) only for the setting they run in: the folder storage uses (`use_folder()` in `doors/disk/sandboxes.py`). The build also sets the clock every reader reads (`use()` in `faculties/clock.py`), whose `as_text()` also writes a chat message's own time. What they give: a data folder, and a report on one.
 
 ## Rules
 
