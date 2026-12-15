@@ -6,47 +6,58 @@ facts: git status, files newer than docs/04-current-state.md, app/'s
 actual backend/ tree, whether the core modules still import,
 code-level hygiene (Ruff, mypy, stale backend/ path mentions, modules
 with no inbound import), whether each project's log replays to its
-tree, and this same tools/'s docs_check.py/
-docs_lint.py findings.
+tree, and this same tools/'s docs_check.py, docs_lint.py and
+check_code_structure.py findings.
 
 Interprets nothing about content or correctness - every finding is
 left for a human/Claude to judge. See ../COLLABORATION.md for how a
-session is expected to use this output. Wraps docs_check.py and
-docs_lint.py (this same directory - one shared tools/ for the whole
-project, not a per-project copy), Ruff, and mypy as sub-checks rather
-than duplicating their logic.
+session is expected to use this output. Wraps docs_check.py,
+docs_lint.py and check_code_structure.py (this same directory - one
+shared tools/ for the whole project, not a per-project copy), Ruff,
+and mypy as sub-checks rather than duplicating their logic.
 
 Run from the project root, but against app/'s own venv (this is the
 only project this script's backend/import checks target):
     app/.venv/bin/python3 -m workflow.tools.project_check
 
-Exit code 0 if docs_check.py, docs_lint.py, Ruff, mypy, the import
-smoke test, and the replay check all pass; 1 if any of them found something. Every other
-section is pure information and never affects the exit code.
+Exit code 0 if docs_check.py, docs_lint.py, check_code_structure.py,
+Ruff, mypy, the import smoke test, and the replay check all pass; 1 if
+any of them found something. Every other section is pure information
+and never affects the exit code.
 """
 
 # Contents
-#  1. Configuration
-#      - PROJECT_ROOT / APP_ROOT / DOCS_ROOT / CURRENT_STATE / PYTHON
-#      - RELEVANT_AREAS
-#      - PY_SCAN_AREAS / PY_SCAN_FILES
-#      - SMOKE_IMPORT_MODULES
 #
-#  2. Checks
-#      - _run()
-#      - git_status()
-#      - files_newer_than_current_state()
-#      - directory_tree()
-#      - import_smoke_test()
-#      - run_tool()
-#      - run_ruff() / run_mypy()
-#      - CODE_PATH_RE / STALE_PATH_SCAN_TARGETS
-#      - _is_history() / stale_code_path_mentions()
-#      - modules_with_no_inbound_import()
-#      - REPLAY_DATA / replay_check()
+# 1. Configuration
+#    - PROJECT_ROOT
+#    - APP_ROOT
+#    - DOCS_ROOT
+#    - CURRENT_STATE
+#    - PYTHON
+#    - RELEVANT_AREAS
+#    - PY_SCAN_AREAS
+#    - PY_SCAN_FILES
+#    - SMOKE_IMPORT_MODULES
 #
-#  3. Entry Point
-#      - main()
+# 2. Checks
+#    - _run()
+#    - git_status()
+#    - files_newer_than_current_state()
+#    - directory_tree()
+#    - import_smoke_test()
+#    - run_tool()
+#    - run_ruff()
+#    - run_mypy()
+#    - CODE_PATH_RE
+#    - STALE_PATH_SCAN_TARGETS
+#    - _is_history()
+#    - stale_code_path_mentions()
+#    - modules_with_no_inbound_import()
+#    - REPLAY_DATA
+#    - replay_check()
+#
+# 3. Entry Point
+#    - main()
 
 import re
 import subprocess
@@ -163,7 +174,7 @@ def import_smoke_test() -> list[str]:
 
 def run_tool(module: str) -> tuple[int, str]:
     """Run another script in this same tools/ package as a subprocess
-    (docs_check.py, docs_lint.py)."""
+    (docs_check.py, docs_lint.py, check_code_structure.py)."""
     return _run([str(PYTHON), "-m", f"workflow.tools.{module}"], cwd=PROJECT_ROOT)
 
 
@@ -401,6 +412,13 @@ def main() -> int:
     print()
     print("=== docs_lint.py ===")
     code, output = run_tool("docs_lint")
+    print(output if output else "  (no output)")
+    if code != 0:
+        exit_code = 1
+
+    print()
+    print("=== check_code_structure.py ===")
+    code, output = run_tool("check_code_structure")
     print(output if output else "  (no output)")
     if code != 0:
         exit_code = 1

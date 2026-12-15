@@ -54,6 +54,7 @@ See `docs/04-current-state.md` for which directories actually exist today and wh
 ## Code checks
 
 - Python under `app/` is formatted with `ruff format` and passes `ruff check` and `mypy`; their settings are in `app/pyproject.toml`. `tools/project_check.py` runs all three, so it reports a file that does not pass. Tests are not type-checked.
+- Every source file follows `global-standards/_CODE_STRUCTURE.md`: each `.py` file in `app/backend/` (tests included), `app/server.py` and `workflow/tools/`, each `.ts` file in `app/ui/src/`, and each `.css` file in `app/ui/css/` (sections only). A Contents block lists one name per line (`#    - name()`), in the form `tools/check_code_structure.py`'s docstring shows; that script checks it, and `tools/project_check.py` runs it.
 
 ## Security & privacy
 

@@ -11,12 +11,46 @@ at the end.
 
 One item at a time.
 
+113. **`_CODE_STRUCTURE.md` taken in**
+    - Kind: Step
+    - Status: agreed
+    - From: the conversation of 2026-12-14
+    - After: 107
+
+    `global-standards/_CODE_STRUCTURE.md` is the one standard from the
+    `wf-workflow` template not in this project; [[05-decisions]] #93
+    left it out, since it means a Contents block in every source file.
+    Taking it in reopens that choice. `tools/before_writing.py` already
+    names it and gives it once the file exists. Done when every source
+    file in `app/backend/` (tests included) and `app/ui/src/`, and every
+    file in `app/ui/css/` (sections only, `_CODE_STRUCTURE.md` § 1),
+    follows it and a check fails when one does not. 107 found seven CSS
+    files whose Contents names differ from their sections (`map.css`,
+    `agent-chat.css`, `currentState.css`, `settings/chrome.css`,
+    `settings/rows.css`, `shared/popover.css`, `tokens.css`).
+
+    i. Done: the file copied unchanged from `wf-workflow`; `CLAUDE.md`
+       and `REVIEW.md` name it with the code guide, and
+       [[05-decisions]] #104 reopens #93.
+    ii. Done: `tools/check_code_structure.py` (stdlib, `--self-test`;
+       Python by `ast` and `tokenize`, TypeScript by line, CSS sections
+       only; one name per line in a block), also checking
+       `app/server.py` and `workflow/tools/`; run by
+       `tools/project_check.py`, named in `CONVENTIONS.md` § Code
+       checks and `COLLABORATION.md` § Tools. A script of its own, as
+       solidopals', agreed 2026-12-15.
+    iii. The files that fail it fixed, folder by folder, one commit
+       each: a. `app/backend/`, b. `app/ui/src/`, c. `app/ui/css/`.
+    iv. Checks (pytest, `tsc --noEmit`, build, `project_check`) and the
+       review (`REVIEW.md`), with the whole-project look.
+
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
+- 113 — `_CODE_STRUCTURE.md` taken in (active)
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -224,32 +258,6 @@ waits until it is chosen.
     `ui/src/api/` repeats the fetch and turns an error into a message
     in one of three ways (U1). Done when the guard answers as FastAPI
     does, and the UI has one fetch helper.
-113. **`_CODE_STRUCTURE.md` taken in**
-    - Kind: Step
-    - Status: agreed
-    - From: the conversation of 2026-12-14
-    - After: 107
-    - Open: whether the check is a script of its own, as solidopals'
-      `check_code_structure.py`, or a sub-check of `project_check.py`.
-
-    `global-standards/_CODE_STRUCTURE.md` is the one standard from the
-    `wf-workflow` template not in this project; [[05-decisions]] #93
-    left it out, since it means a Contents block in every source file.
-    Taking it in reopens that choice. `tools/before_writing.py` already
-    names it and gives it once the file exists. Done when every source
-    file in `app/backend/` and `app/ui/src/`, and every file in
-    `app/ui/css/` (sections only, `_CODE_STRUCTURE.md` § 1), follows it
-    and a check fails when one does not. 107 found seven CSS files
-    whose Contents names differ from their sections (`map.css`,
-    `agent-chat.css`, `currentState.css`, `settings/chrome.css`,
-    `settings/rows.css`, `shared/popover.css`, `tokens.css`).
-
-    i. Done: the file copied unchanged from `wf-workflow`; `CLAUDE.md`
-       and `REVIEW.md` name it with the code guide, and
-       [[05-decisions]] #104 reopens #93.
-    ii. A check for Python, TypeScript and CSS, named in `CONVENTIONS.md`
-       and `COLLABORATION.md`.
-    iii. The files that fail it fixed, folder by folder.
 
 ### Map and nodes
 
