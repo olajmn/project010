@@ -49,14 +49,19 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 # Default scan targets - same scope CONVENTIONS.md's rule names, and
 # the same curated-areas reasoning as tools/docs_check.py's
 # REFERENCE_SCAN_TARGETS (avoids walking into app/.venv and
-# app/ui/node_modules).
+# app/screen/ui/node_modules).
 DEFAULT_TARGETS = [
     "workflow/docs",
     "workflow/CONVENTIONS.md",
     "workflow/COLLABORATION.md",
-    "app/backend",
+    "app/center",
+    "app/desk",
+    "app/faculties",
+    "app/doors",
+    "app/screen/demo",
+    "app/screen/ui/src",
+    "app/tools",
     "app/server.py",
-    "app/ui/src",
 ]
 
 # Not walked: optional and unmaintained, same as tools/docs_check.py's
@@ -143,7 +148,7 @@ def main() -> int:
         "paths",
         nargs="*",
         default=DEFAULT_TARGETS,
-        help="Files/directories to scan, relative to the project root (default: docs/, app/backend, app/server.py, app/ui/src, CONVENTIONS.md, COLLABORATION.md)",
+        help="Files/directories to scan, relative to the project root (default: docs/, CONVENTIONS.md, COLLABORATION.md, and app/'s source: the role folders, app/screen/ui/src, app/server.py)",
     )
     parser.add_argument(
         "--strict",

@@ -3,8 +3,8 @@ Cheap, deterministic repository orientation - meant to run at the start
 of a session, so it doesn't have to trust its own memory or
 docs/04-current-state.md's prose at face value. Reports observable
 facts: git status, files newer than docs/04-current-state.md, app/'s
-actual backend/ tree, whether the core modules still import,
-code-level hygiene (Ruff, mypy, stale backend/ path mentions, modules
+actual role folders, whether the core modules still import,
+code-level hygiene (Ruff, mypy, stale .py path mentions, modules
 with no inbound import), whether each project's log replays to its
 tree, and this same tools/'s docs_check.py, docs_lint.py and
 check_code_structure.py findings.
@@ -17,7 +17,7 @@ shared tools/ for the whole project, not a per-project copy), Ruff,
 and mypy as sub-checks rather than duplicating their logic.
 
 Run from the project root, but against app/'s own venv (this is the
-only project this script's backend/import checks target):
+only project this script's code and import checks target):
     app/.venv/bin/python3 -m workflow.tools.project_check
 
 Exit code 0 if docs_check.py, docs_lint.py, check_code_structure.py,
@@ -34,8 +34,9 @@ and never affects the exit code.
 #    - DOCS_ROOT
 #    - CURRENT_STATE
 #    - PYTHON
+#    - ROLE_FOLDERS
+#    - SKIPPED_PARTS
 #    - RELEVANT_AREAS
-#    - PY_SCAN_AREAS
 #    - PY_SCAN_FILES
 #    - SMOKE_IMPORT_MODULES
 #
@@ -72,26 +73,30 @@ DOCS_ROOT = PROJECT_ROOT / "workflow" / "docs"
 CURRENT_STATE = DOCS_ROOT / "04-current-state.md"
 PYTHON = APP_ROOT / ".venv" / "bin" / "python3"
 
-# Areas docs/04-current-state.md actually describes, each an absolute
-# path since docs/ lives in workflow/ while backend/ lives under app/.
-RELEVANT_AREAS = [APP_ROOT / "backend", DOCS_ROOT]
+# app/'s source, by role: each a Python package under app/.
+ROLE_FOLDERS = ["center", "desk", "faculties", "doors", "screen", "tools"]
 
-# .py corpus for stale-path and orphan-import scanning: backend/
-# recursively, plus the top-level HTTP entry that imports from it.
-# (cli.py removed 2026-09-20 with free conversation — #31.)
-PY_SCAN_AREAS = ["backend"]
+# Folders never walked: caches, and the UI's packages and build.
+SKIPPED_PARTS = {"__pycache__", "node_modules", "dist", ".obsidian"}
+
+# Areas docs/04-current-state.md describes, each an absolute path since
+# docs/ lives in workflow/ while the role folders live under app/.
+RELEVANT_AREAS = [APP_ROOT / folder for folder in ROLE_FOLDERS] + [DOCS_ROOT]
+
+# .py corpus for stale-path and orphan-import scanning: the role
+# folders recursively, plus the top-level HTTP entry that imports them.
 PY_SCAN_FILES = ["server.py"]
 
 # Real entry points worth confirming still import - not dynamically
 # discovered.
 SMOKE_IMPORT_MODULES = [
-    "backend.project.chat.reply",
-    "backend.project.record.lifecycle",
-    "backend.project.record.resolver",
-    "backend.storage.paths",
-    "backend.storage.project_persistence",
-    "backend.storage.accounts_persistence",
-    "backend.api.answers_to_browser",
+    "center.chat.reply",
+    "center.record.lifecycle",
+    "center.record.resolver",
+    "doors.disk.paths",
+    "doors.disk.project_persistence",
+    "doors.disk.accounts_persistence",
+    "doors.browser.answers_to_browser",
     "server",
 ]
 
@@ -138,7 +143,7 @@ def files_newer_than_current_state() -> list[str]:
         for path in area_path.rglob("*"):
             if not path.is_file() or path == CURRENT_STATE:
                 continue
-            if "__pycache__" in path.parts or ".obsidian" in path.parts:
+            if SKIPPED_PARTS.intersection(path.parts):
                 continue
             if path.stat().st_mtime > reference:
                 newer.append(str(path.relative_to(PROJECT_ROOT)))
@@ -147,20 +152,20 @@ def files_newer_than_current_state() -> list[str]:
 
 def directory_tree(area_path: Path) -> list[str]:
     """Directory tree for `area_path`, to compare against
-    docs/04-current-state.md's "Project Structure" section."""
+    docs/03-architecture.md § 1."""
     if not area_path.exists():
         return []
     return sorted(
         str(p.relative_to(PROJECT_ROOT)) + "/"
         for p in area_path.rglob("*")
-        if p.is_dir() and "__pycache__" not in p.parts
+        if p.is_dir() and not SKIPPED_PARTS.intersection(p.parts)
     )
 
 
 def import_smoke_test() -> list[str]:
     """Imports each module in SMOKE_IMPORT_MODULES in its own
-    subprocess (cwd=app/, so both `backend.*` and the top-level
-    `cli`/`server` resolve), so one bad import can't take down the
+    subprocess (cwd=app/, so both the role packages and the top-level
+    `server` resolve), so one bad import can't take down the
     rest. Reports failures only. Confirms importability, not runtime
     behavior."""
     failures = []
@@ -192,22 +197,17 @@ def run_mypy() -> tuple[int, str]:
     return code, output
 
 
-# A backend/...-looking .py path mentioned in a comment, docstring, or
-# docs/ prose - either the current "backend/..." prefix, or "goals/...",
-# a former backend/ subpackage name (pre-2026-09-11 rename to
-# backend/project/) still mentioned bare, without "backend/", in some
-# historical text - found via a real miss: reasoning/model_client.py's
-# own docstring said "goals/plan/model_client.py", which the original,
-# backend/-only pattern couldn't see at all, not even in principle -
-# rerunning this same check would never have caught it, only widening
-# the pattern does. No "frontend/" branch yet - see PY_SCAN_AREAS
-# above.
-CODE_PATH_RE = re.compile(r"\b(?:backend/|goals/)[A-Za-z0-9_/().-]+\.py\b")
+# A .py path mentioned in a comment, docstring, or docs/ prose that
+# starts at a role folder, or at a former top folder ("backend/", and
+# "goals/", an old subpackage name) so leftovers of those show up too.
+CODE_PATH_RE = re.compile(
+    r"\b(?:" + "|".join([*ROLE_FOLDERS, "backend", "goals"]) + r")/[A-Za-z0-9_/().-]+\.py\b"
+)
 
-# Where to scan for CODE_PATH_RE mentions: .py under app/backend/ and
-# its top-level entry points, .md under the shared docs/.
+# Where to scan for CODE_PATH_RE mentions: .py under the role folders
+# and the top-level entry point, .md under the shared docs/.
 STALE_PATH_SCAN_TARGETS: list[tuple[Path, str]] = [
-    (APP_ROOT / "backend", "*.py"),
+    *((APP_ROOT / folder, "*.py") for folder in ROLE_FOLDERS),
     (APP_ROOT, "server.py"),
     (DOCS_ROOT, "*.md"),
 ]
@@ -220,13 +220,10 @@ def _is_history(path: Path) -> bool:
 
 
 def stale_code_path_mentions() -> list[str]:
-    """Every backend/...-looking (or bare goals/...-looking - see
-    CODE_PATH_RE) .py path mentioned anywhere under app/backend/,
-    app/server.py, or the shared docs/ that doesn't
-    resolve to a real file under app/backend/ (a docs/ mention of
-    `backend/...` or `goals/...` means app/backend/... specifically -
-    current/backend/ uses the same relative shape but a different tree
-    entirely).
+    """Every CODE_PATH_RE .py path mentioned under the role folders,
+    app/server.py, or the shared docs/ that resolves to a real file
+    neither under app/ nor under workflow/ (where `tools/...` means
+    workflow/tools/).
 
     History is skipped: docs/05-decisions.md and docs/archive/ describe
     the project as it was on their dates, so old paths there are
@@ -238,44 +235,34 @@ def stale_code_path_mentions() -> list[str]:
             continue
         paths = [area_path] if area_path.is_file() and area_path.match(pattern) else sorted(area_path.rglob(pattern))
         for path in paths:
-            if "__pycache__" in path.parts or _is_history(path):
+            if SKIPPED_PARTS.intersection(path.parts) or _is_history(path):
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
             for line_number, line in enumerate(text.splitlines(), start=1):
                 for match in CODE_PATH_RE.finditer(line):
                     referenced = match.group(0)
-                    # Both recognized prefixes always resolve under
-                    # app/backend/ - "backend/" is already rooted
-                    # there once stripped, and a bare "goals/..." match
-                    # always lived directly under backend/goals/, never
-                    # at the project root.
-                    normalized = referenced.removeprefix("backend/")
-                    if not (APP_ROOT / "backend" / normalized).exists():
+                    if not any((root / referenced).exists() for root in (APP_ROOT, PROJECT_ROOT / "workflow")):
                         stale.append(f"{path.relative_to(PROJECT_ROOT)}:{line_number}: {referenced}")
     return stale
 
 
 def modules_with_no_inbound_import() -> list[str]:
-    """Backend modules (excluding __init__.py) that no other .py file
-    in PY_SCAN_AREAS/PY_SCAN_FILES appears to mention by dotted path or
-    bare filename. A plain text search, not real import-graph analysis
-    - many hits here are legitimate entry points (see
-    SMOKE_IMPORT_MODULES) rather than dead code."""
-    py_files = [
+    """Modules in the role folders (excluding __init__.py) that no
+    other .py file there or in PY_SCAN_FILES appears to mention by
+    dotted path or bare filename. A plain text search, not real
+    import-graph analysis - many hits here are legitimate entry points
+    (see SMOKE_IMPORT_MODULES) rather than dead code."""
+    role_modules = [
         p
-        for area in PY_SCAN_AREAS
-        for p in (APP_ROOT / area).rglob("*.py")
-        if "__pycache__" not in p.parts
-    ] + [APP_ROOT / f for f in PY_SCAN_FILES if (APP_ROOT / f).exists()]
-    contents = {p: p.read_text(encoding="utf-8", errors="replace") for p in py_files}
-    backend_modules = [
-        p
-        for p in (APP_ROOT / "backend").rglob("*.py")
-        if "__pycache__" not in p.parts and p.name != "__init__.py"
+        for folder in ROLE_FOLDERS
+        for p in (APP_ROOT / folder).rglob("*.py")
+        if not SKIPPED_PARTS.intersection(p.parts)
     ]
+    py_files = role_modules + [APP_ROOT / f for f in PY_SCAN_FILES if (APP_ROOT / f).exists()]
+    contents = {p: p.read_text(encoding="utf-8", errors="replace") for p in py_files}
 
     orphans = []
-    for module_path in backend_modules:
+    for module_path in (p for p in role_modules if p.name != "__init__.py"):
         dotted = ".".join(module_path.relative_to(APP_ROOT).with_suffix("").parts)
         base = module_path.stem
         referenced = any(
@@ -294,12 +281,12 @@ REPLAY_DATA = ["data", "demo_seed"]
 
 def replay_check() -> list[str]:
     """Projects whose log does not rebuild their current.json
-    (backend/seed/replay_check.py), per data folder that exists."""
+    (tools/seed/replay_check.py), per data folder that exists."""
     problems = []
     for folder in REPLAY_DATA:
         if not (APP_ROOT / folder / "projects").is_dir():
             continue
-        code, output = _run([str(PYTHON), "-m", "backend.seed.replay_check", folder])
+        code, output = _run([str(PYTHON), "-m", "tools.seed.replay_check", folder])
         if code != 0:
             problems += [f"{folder}/projects/{line.strip()}" for line in output.splitlines()]
     return problems
@@ -334,9 +321,11 @@ def main() -> int:
         print("  touched file among the areas it describes")
 
     print()
-    print("=== app/backend/ tree (compare against docs/03-architecture.md § 1) ===")
-    for line in directory_tree(APP_ROOT / "backend"):
-        print(f"  {line}")
+    print("=== app/ role folders (compare against docs/03-architecture.md § 1) ===")
+    for folder in ROLE_FOLDERS:
+        print(f"  app/{folder}/")
+        for line in directory_tree(APP_ROOT / folder):
+            print(f"  {line}")
 
     print()
     print("=== import smoke test ===")
@@ -363,7 +352,7 @@ def main() -> int:
         exit_code = 1
 
     print()
-    print("=== stale app/backend/ .py path mentions ===")
+    print("=== stale .py path mentions ===")
     stale_paths = stale_code_path_mentions()
     if stale_paths:
         for line in stale_paths:
@@ -377,7 +366,7 @@ def main() -> int:
         print("  none")
 
     print()
-    print("=== app/backend/ modules with no detected inbound import ===")
+    print("=== app/ role modules with no detected inbound import ===")
     orphans = modules_with_no_inbound_import()
     if orphans:
         for path in orphans:

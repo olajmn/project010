@@ -74,10 +74,15 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 # Checked recursively: (folder or file, from the project root; suffixes).
 CHECKED = [
-    ("app/backend", {".py"}),
+    ("app/center", {".py"}),
+    ("app/desk", {".py"}),
+    ("app/faculties", {".py"}),
+    ("app/doors", {".py"}),
+    ("app/screen", {".py"}),
+    ("app/tools", {".py"}),
     ("app/server.py", {".py"}),
-    ("app/ui/src", {".ts"}),
-    ("app/ui/css", {".css"}),
+    ("app/screen/ui/src", {".ts"}),
+    ("app/screen/ui/css", {".css"}),
     ("workflow/tools", {".py"}),
 ]
 

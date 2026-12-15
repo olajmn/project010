@@ -86,7 +86,7 @@ EXPECTED_DOCS = [
 # references (docs/ itself included, for cross-references between
 # docs). A curated list of real source areas, not a wildcard project-
 # root walk - current/ and app/ each carry their own .venv/ and
-# (app/ui) node_modules/, which would otherwise flood this with
+# (app/screen/ui) node_modules/, which would otherwise flood this with
 # irrelevant .py hits from third-party packages.
 REFERENCE_SCAN_TARGETS = [
     "workflow",
@@ -98,9 +98,14 @@ REFERENCE_SCAN_TARGETS = [
     "current/COLLABORATION.md",
     "current/SESSION-TODO.md",
     "current/README.md",
-    "app/backend",
+    "app/center",
+    "app/desk",
+    "app/faculties",
+    "app/doors",
+    "app/screen/demo",
+    "app/screen/ui/src",
+    "app/tools",
     "app/server.py",
-    "app/ui/src",
     "app/README.md",
 ]
 SCANNED_SUFFIXES = {".md", ".py"}
