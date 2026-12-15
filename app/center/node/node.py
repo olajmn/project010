@@ -3,7 +3,7 @@ One project node: the recursive Node shape at every depth of the
 family tree (parent/child). The atom the rest of the system builds from.
 
 Depth is data, not type — where a node sits in the tree, not what
-class it is (project/node/README.md).
+class it is (center/node/README.md).
 
 Pure shape — no model call, no persistence. Stored as the record's
 `nodes`. Canvas/chat are faces of nodes; they do not own the shape.

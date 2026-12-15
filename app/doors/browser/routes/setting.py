@@ -1,7 +1,7 @@
 """
 The routes for the setting the hall runs in: whether it runs as the public
 demo, which model answers, and the folder dialog on the server's machine.
-Not the hall's; read from api/demo/, model/client.py and api/folder/
+Not the hall's; read from screen/demo/, doors/model/client.py and doors/folders/
 (workflow/docs/03-architecture.md § 1).
 """
 

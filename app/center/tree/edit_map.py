@@ -107,7 +107,7 @@ def import_map_outline(
 
     `unwrap` (default True) matches parse_outline()'s own parameter -
     the caller should offer this as a user choice (see
-    post_outline_preview() in api/routes/tree.py) rather than always
+    post_outline_preview() in doors/browser/routes/tree.py) rather than always
     accepting the default guess.
 
     Exactly one of `text` or `forest` is used: `text` is parsed fresh
@@ -115,7 +115,7 @@ def import_map_outline(
     `forest` is an already-built {"label", "children"} tree the caller
     supplies directly - ui/'s preview builds one of these by toggling
     individual nodes in/out (see applyExclusions() in
-    ui/src/panes/canvas/pasteForm.ts), so what gets imported matches
+    screen/ui/src/panes/canvas/pasteForm.ts), so what gets imported matches
     exactly what the user saw and chose, not a fresh, unedited
     re-parse of the raw text. `unwrap`/`parse_outline()` do not apply
     to a supplied `forest` - it's already the user's final shape.
@@ -284,7 +284,7 @@ def save_map_edit(
     focus_node_id: str | None = None,
 ) -> dict:
     """Save one map edit: the new tree, its line for Logs and the chat
-    (`feedback`), and its full record (`change`, project/changes/). Every
+    (`feedback`), and its full record (`change`, center/changes/). Every
     edit here and every undo and redo (changes/undo.py) saves through this."""
     return save_project(
         latest["name"],

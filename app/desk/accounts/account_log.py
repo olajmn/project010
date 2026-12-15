@@ -3,7 +3,7 @@ An account's own log: one line each time a project it holds is made,
 archived, brought back, or deleted for good, and on both accounts when a
 project is sent from one to the other. What happens inside a project is
 that project's log. Where the lines are kept is
-storage/account_log_persistence.py.
+doors/disk/account_log_persistence.py.
 """
 
 # Contents

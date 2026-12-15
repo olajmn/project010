@@ -56,7 +56,7 @@ TEMPERATURE = 0.2
 # 32,768 costs about 0.6 GB more memory than the default (measured
 # 2026-10-24, workflow/docs/05-decisions.md #77).
 CONTEXT_TOKENS = 32_768
-# What a prompt may use, leaving room for the reply (model/budget.py).
+# What a prompt may use, leaving room for the reply (faculties/budget.py).
 PROMPT_TOKENS = CONTEXT_TOKENS - 2_048
 
 PROVIDERS = ("ollama", "openrouter")

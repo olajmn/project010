@@ -1,6 +1,6 @@
 # API
 
-The way in from the browser: each request is read, passed to the hall (`backend/project/`), and answered as JSON, and the page's own files are sent.
+The way in from the browser: each request is read, passed to the hall (`center/`), and answered as JSON, and the page's own files are sent.
 
 ## What belongs here
 
@@ -9,21 +9,19 @@ The way in from the browser: each request is read, passed to the hall (`backend/
 - `request_bodies.py`: the JSON each POST sends, one model per kind of request.
 - `answers_to_browser.py`: the data sent back for the screen: a project, its map tree, the chat.
 - `files_to_browser.py`: the app's own HTML, JavaScript and CSS, found for `app.py` to send; not data.
-- `demo/`: the public demo's password, sessions and limits, in front of every request (`workflow/docs/demo.md`).
-- `folder/`: a folder on the server's machine, chosen and walked for Add folder.
 
-What it needs: the hall for everything done to a project. What it gives: the app `app/server.py` serves, and every answer `app/ui/src/api/` reads.
+What it needs: the hall for everything done to a project, the demo's checks (`screen/demo/`) and the folder walk (`doors/folders/`). What it gives: the app `app/server.py` serves, and every answer `app/screen/ui/src/api/` reads.
 
 ## Rules
 
 - No product rules here; those are in the hall. A route reads the request, calls the hall, and shapes the answer.
-- The API reaches Storage and Model only through the hall, except for the setting: `demo/check.py` points Storage at a visitor's sandbox (`workflow/docs/05-decisions.md` #98), and `routes/setting.py` reads the provider, model and temperature from `model/client.py` (#99).
+- The API reaches Storage and Model only through the hall, except for the setting: `screen/demo/check.py` points Storage at a visitor's sandbox (`workflow/docs/05-decisions.md` #98), and `routes/setting.py` reads the provider, model and temperature from `doors/model/client.py` (#99).
 - Nothing in the hall imports from here.
 
 ## In the principle's words
 
 - **Word:** a portico
-- **Relative to:** `app/backend/`, where it is a six
+- **Relative to:** `doors/`, where it is a six
 - **Test:** the browser reaches the hall only through it (A portico)
-- **Held by:** `app/backend/`
-- **Holds:** relative to itself it is the nine: three sixes, `routes/`, `demo/` and `folder/`, and four threes directly, `app.py`, `request_bodies.py`, `answers_to_browser.py` and `files_to_browser.py`, which the Nine test does not allow; they stay, as `project/timeline.py` does in the hall.
+- **Held by:** `doors/`
+- **Holds:** relative to itself it is the nine: one six, `routes/`, and four threes directly, `app.py`, `request_bodies.py`, `answers_to_browser.py` and `files_to_browser.py`, which the Nine test does not allow; they stay, as `center/timeline.py` does in the hall.

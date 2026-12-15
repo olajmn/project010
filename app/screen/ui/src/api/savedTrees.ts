@@ -1,4 +1,4 @@
-// The calls for saved trees (backend/api/routes/saved_trees.py): saving a
+// The calls for saved trees (doors/browser/routes/saved_trees.py): saving a
 // node's tree, listing them, inserting one, and deleting one.
 
 // Contents

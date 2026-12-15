@@ -1,6 +1,6 @@
 /**
  * Create pane — naming and minting a project. Mirrors
- * backend/project/record/, which owns the same concern server side.
+ * center/record/, which owns the same concern server side.
  *
  * The panel renders in the middle column, but it is not the canvas: the
  * column shows Create when there is no canvas to show, or when the

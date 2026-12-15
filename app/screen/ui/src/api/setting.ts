@@ -1,4 +1,4 @@
-// The calls for the setting (backend/api/routes/setting.py and the demo's
+// The calls for the setting (doors/browser/routes/setting.py and the demo's
 // login): whether the server runs as the public demo, logging in and
 // out, which model answers, and the folder dialog on the server's machine.
 

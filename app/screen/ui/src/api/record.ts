@@ -1,4 +1,4 @@
-// The calls for a project's record (backend/api/routes/record.py):
+// The calls for a project's record (doors/browser/routes/record.py):
 // listing projects, creating, renaming, laying away, restoring and
 // deleting one, and its timeline.
 

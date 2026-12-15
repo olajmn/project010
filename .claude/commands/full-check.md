@@ -7,13 +7,13 @@ report, then offer fixes.
    already known, so known items are not reported as new.
 2. **`project_check`**: `app/.venv/bin/python3 -m workflow.tools.project_check`
    from the project root — git status, whether `workflow/docs/04-current-state.md`
-   is stale, the `app/backend/` tree, an import smoke test, Ruff, mypy,
+   is stale, `app/`'s role folders, an import smoke test, Ruff, mypy,
    stale code-path mentions, modules with no inbound import, and
    `docs_check.py` / `docs_lint.py`.
 3. **Tests**: `.venv/bin/python -m pytest -q` from `app/` — runs every
-   `test_*` function under `app/backend/` (`app/pyproject.toml`).
-4. **UI type check**: `npx tsc --noEmit` from `app/ui/` (no output means
-   no type errors; nothing is written to `ui/dist/`).
+   `test_*` function under `app/`'s role folders (`app/pyproject.toml`).
+4. **UI type check**: `npx tsc --noEmit` from `app/screen/ui/` (no output means
+   no type errors; nothing is written to `screen/ui/dist/`).
 5. **Review** — look for what the scripts cannot see. Spot-check with
    grep and targeted reads; this is a sweep, not a full audit:
    - **Dead code:** the no-inbound-import modules from step 2; functions,

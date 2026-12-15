@@ -42,5 +42,5 @@ def as_text(moment: datetime) -> str:
 
 def use(clock: Callable[[], datetime] | None) -> None:
     """Read the time from `clock` (None: the real time). For the tools in
-    backend/seed/; the server never sets it."""
+    tools/seed/; the server never sets it."""
     _current.set(clock)

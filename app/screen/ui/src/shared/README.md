@@ -20,7 +20,7 @@ What it needs: `ids.ts` and `dataShapes.ts`. What it gives: the above, to the ar
 ## In the principle's words
 
 - **Word:** a six; no role word fits: it serves the hall
-- **Relative to:** `app/ui/`
+- **Relative to:** `app/screen/ui/`
 - **Test:** the files it holds are made and checked without it (Six)
-- **Held by:** `app/ui/`
+- **Held by:** `app/screen/ui/`
 - **Holds:** its files, as threes; the popover box is one part in three files

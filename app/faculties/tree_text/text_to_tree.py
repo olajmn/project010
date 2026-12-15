@@ -61,7 +61,7 @@ def parse_outline(text: str, unwrap: bool = True) -> list[dict]:
     meaning. `unwrap=False` returns the raw parse, title line included,
     for a caller that wants to show the user both and let them choose
     (see edit_map.import_map_outline()'s own `unwrap` parameter and
-    post_outline_preview() in api/routes/tree.py) rather than this parser
+    post_outline_preview() in doors/browser/routes/tree.py) rather than this parser
     silently guessing for them.
     """
     stack: list[tuple[int, dict]] = []

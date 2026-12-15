@@ -10,10 +10,10 @@ The app at https://demo-one.fly.dev behind one shared password. Each login gets 
 
 | Part | File |
 |---|---|
-| Login, sessions, blocked routes, limits | `app/backend/api/demo/` (`check.py`, `settings.py`) |
-| One data folder per visitor | `app/backend/storage/sandboxes.py` |
-| The chat via OpenRouter | `app/backend/model/openrouter.py`, switch in `client.py` |
-| Login page, Log out | `app/ui/demo/login.html`, `app/ui/src/demo/` |
+| Login, sessions, blocked routes, limits | `app/screen/demo/` (`check.py`, `settings.py`) |
+| One data folder per visitor | `app/doors/disk/sandboxes.py` |
+| The chat via OpenRouter | `app/doors/model/openrouter.py`, switch in `client.py` |
+| Login page, Log out | `app/screen/ui/demo/login.html`, `app/screen/ui/src/demo/` |
 | What every visitor starts with | `app/demo_seed/` |
 | Hosting | `app/Dockerfile`, `app/.dockerignore`, `app/fly.toml` |
 
@@ -45,7 +45,7 @@ The demo also caps the chat at 500 messages a day (`settings.py`). Chat messages
 - Locally, from `app/`: `DEMO_MODE=1 DEMO_PASSWORD=test DEMO_INSECURE_COOKIE=1 .venv/bin/python -m server`
 - Publish a change: commit, then `fly deploy` from `app/`. A deploy restarts the server and logs everyone out.
 - New password: change the `DEMO_PASSWORD` secret on Fly.io, then deploy.
-- New demo content or newer dates: edit `app/backend/seed/story.py` if needed, then from `app/` run `.venv/bin/python -m backend.seed.build demo_seed.new`, replace `demo_seed/` with it, and deploy.
+- New demo content or newer dates: edit `app/tools/seed/story.py` if needed, then from `app/` run `.venv/bin/python -m tools.seed.build demo_seed.new`, replace `demo_seed/` with it, and deploy.
 - Stop it (no cost): `fly scale count 0`; start again with `fly scale count 1`.
 
 ## See also

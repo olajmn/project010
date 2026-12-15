@@ -3,7 +3,7 @@ A project's timeline: every saved change, in order, as plain events —
 created, chat, node added, renamed, archived, ...
 
 Every change is already saved as one timestamped line in
-data/projects/{id}/events.jsonl (storage/project_persistence.py). This file only reads
+data/projects/{id}/events.jsonl (doors/disk/project_persistence.py). This file only reads
 those lines back as events; it writes nothing. Used by the project
 timeline address (/api/projects/<id>/timeline), which a project's
 Details page in Settings shows. See workflow/docs/04-current-state.md § 2.

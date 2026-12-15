@@ -4,7 +4,7 @@ Every id the app makes, made in one place (`ids.py`) and kept apart from the res
 
 ## What an id is
 
-An id is a random UUIDv4 and nothing else: `3f9c2a71-8b4e-4d10-a6f2-91c0e7b45d38`. It does not say what it belongs to; that is known from where it is kept (a node's id in `nodes`, an account's in `accounts.json`), and the code that makes it says what it makes (`new_node_id()`, `new_project_id()`, …). People see its first 8 characters (`3f9c2a71`), the way git shows a commit (`short_id()`; in the UI, `ui/src/ids.ts`); a view that shows an id names its kind from where it was opened.
+An id is a random UUIDv4 and nothing else: `3f9c2a71-8b4e-4d10-a6f2-91c0e7b45d38`. It does not say what it belongs to; that is known from where it is kept (a node's id in `nodes`, an account's in `accounts.json`), and the code that makes it says what it makes (`new_node_id()`, `new_project_id()`, …). People see its first 8 characters (`3f9c2a71`), the way git shows a commit (`short_id()`; in the UI, `screen/ui/src/ids.ts`); a view that shows an id names its kind from where it was opened.
 
 The rest of the app treats an id as an opaque string. Nothing reads meaning from it, compares ids by size, or counts them; it only needs ids to be unique. That is why ids are made here and nowhere else: what an id looks like is decided in one file, and the system works the same whatever that is.
 
@@ -12,10 +12,10 @@ The rest of the app treats an id as an opaque string. Nothing reads meaning from
 
 | For | Made by | Where it is kept | Who reads it |
 |---|---|---|---|
-| `node` | `new_node_id()`, called by `project/tree/edit_map.py` for every new node | each node's `id` in `current.json`; `focus_node_id` on log lines; `source.node_id` of saved trees | the map, the chat, saved trees |
-| `change` | `new_change_id()`, called by `project/changes/records.py` | `change.id` on a map edit's line in `events.jsonl` | undo (`workflow/docs/05-decisions.md` #84) |
-| `project` | `new_project_id()`, called by `save_project()` in `storage/project_persistence.py` for a new project | the folder name `data/projects/{id}/`; `project_id` in `current.json` and on log lines; the map's top row | API paths (`/api/projects/{id}/…`), the UI, logs |
-| `account` | `new_account_id()`, called by `storage/accounts_persistence.py` | `accounts.json`; `account_id` on projects, log lines, and saved trees | the UI, Settings, saved trees |
+| `node` | `new_node_id()`, called by `center/tree/edit_map.py` for every new node | each node's `id` in `current.json`; `focus_node_id` on log lines; `source.node_id` of saved trees | the map, the chat, saved trees |
+| `change` | `new_change_id()`, called by `center/changes/records.py` | `change.id` on a map edit's line in `events.jsonl` | undo (`workflow/docs/05-decisions.md` #84) |
+| `project` | `new_project_id()`, called by `save_project()` in `doors/disk/project_persistence.py` for a new project | the folder name `data/projects/{id}/`; `project_id` in `current.json` and on log lines; the map's top row | API paths (`/api/projects/{id}/…`), the UI, logs |
+| `account` | `new_account_id()`, called by `doors/disk/accounts_persistence.py` | `accounts.json`; `account_id` on projects, log lines, and saved trees | the UI, Settings, saved trees |
 
 Projects are listed by `created_at`, not by id.
 

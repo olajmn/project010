@@ -12,7 +12,7 @@ import { dateText } from "../shared/dateText.js";
 // 1. Formatting
 
 /** "28 Sep 2026" for a saved time, or "" when there is none — the same
- *  shape as Current state (backend/project/current_state/build_current_state.py). */
+ *  shape as Current state (center/current_state/build_current_state.py). */
 export function shortDate(iso: string | null | undefined): string {
   if (!iso) return "";
   const when = new Date(iso);

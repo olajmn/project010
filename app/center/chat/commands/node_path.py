@@ -1,5 +1,5 @@
 """Reading a label path from a slash-command's text (/add, /select, …).
-The id at a path is node/tree_as_text.id_at_path()."""
+The id at a path is faculties/tree_text/tree_as_text.id_at_path()."""
 
 # Contents
 #

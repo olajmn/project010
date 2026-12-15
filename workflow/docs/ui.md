@@ -112,7 +112,7 @@ card-style nodes.
 
 ## 4. Where the code lives
 
-- **Mirror rule:** `app/ui/src/<area>/` ↔ `app/ui/css/<area>/`, same
+- **Mirror rule:** `app/screen/ui/src/<area>/` ↔ `app/screen/ui/css/<area>/`, same
   names on both sides — behavior in `src/`, look in `css/`. A new
   surface gets or extends a pair, not a dump into `style.css`.
 - **Areas:** `shell/` (column widths, collapse, busy state — glue, not a
@@ -121,7 +121,7 @@ card-style nodes.
   demo only), and `shared/` (what more than one area uses: the popover
   box, the error line, dates and times, project order), whose CSS is pulled in before the
   areas so an area's rule adds to it. What belongs in each, and what
-  may import what: `app/ui/README.md`.
+  may import what: `app/screen/ui/README.md`.
 - **Settings** is three tabs (General, Directory, Archive) in
   `settings/<tab>/`. A project's or account's details page
   (`settings/details/`) sits a level below a tab: no tabs, only the way

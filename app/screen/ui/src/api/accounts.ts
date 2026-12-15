@@ -1,4 +1,4 @@
-// The calls for accounts (backend/api/routes/accounts.py): listing,
+// The calls for accounts (doors/browser/routes/accounts.py): listing,
 // creating, renaming, laying away, restoring and deleting one, its log,
 // and which account holds a project.
 

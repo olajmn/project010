@@ -13,7 +13,7 @@ One file for each kind of record:
 
 What they share: `paths.py`, the data folder's roots; `json_file.py`, whole JSON files, rewritten through a temporary file; and `jsonl.py`, the log files, one JSON object per line, appended and never rewritten.
 
-The setting the hall runs in: `sandboxes.py`, which folder is used (`data/`, a demo visitor's sandbox, or a folder a tool chose), and `clock.py`, the time every save is stamped with (`workflow/docs/05-decisions.md` #98, #101).
+The setting the hall runs in: `sandboxes.py`, which folder is used (`data/`, a demo visitor's sandbox, or a folder a tool chose) (`workflow/docs/05-decisions.md` #98). The time every save is stamped with is `faculties/clock.py` (#101).
 
 What it needs: Identity for a new project's or account's id, and the disk. What it gives: the hall's records, saved and read.
 
@@ -25,7 +25,7 @@ What it needs: Identity for a new project's or account's id, and the disk. What 
 ## In the principle's words
 
 - **Word:** a portico
-- **Relative to:** `app/backend/`, where it is a six
+- **Relative to:** `doors/`, where it is a six
 - **Test:** `data/` reaches the hall only through it (A portico)
-- **Held by:** `app/backend/`
+- **Held by:** `doors/`
 - **Holds:** its files, as threes

@@ -1,5 +1,5 @@
 // How the UI shows an id. Ids are made by the backend
-// (backend/identity/ids.py) as bare UUIDs; the UI treats them as opaque
+// (center/identity/ids.py) as bare UUIDs; the UI treats them as opaque
 // strings and only shortens them for display.
 
 // Contents

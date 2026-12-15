@@ -1,6 +1,6 @@
 # Routes
 
-The HTTP routes, one file per part of the hall (`backend/project/`) they call.
+The HTTP routes, one file per part of the hall (`center/`) they call.
 
 ## What belongs here
 
@@ -18,12 +18,12 @@ What it needs: the hall, `request_bodies.py` for each body's shape, and `answers
 ## Rules
 
 - A route only reads the request, calls the hall, and answers (`workflow/docs/03-architecture.md` § 4).
-- A new route goes in the file of the part of the hall it calls; a new part of the hall gets a new file here and in `app/ui/src/api/`.
+- A new route goes in the file of the part of the hall it calls; a new part of the hall gets a new file here and in `app/screen/ui/src/api/`.
 
 ## In the principle's words
 
 - **Word:** a six
-- **Relative to:** `backend/api/`
+- **Relative to:** `doors/browser/`
 - **Test:** the files it holds are made and checked without it (Six)
-- **Held by:** `backend/api/`
+- **Held by:** `doors/browser/`
 - **Holds:** its files, as threes

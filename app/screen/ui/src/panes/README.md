@@ -17,7 +17,7 @@ What it needs: `api/`, `user/`, `shared/` and `shell/`. What it gives: the three
 ## In the principle's words
 
 - **Word:** the hall
-- **Relative to:** `app/ui/`, where it is a six
+- **Relative to:** `app/screen/ui/`, where it is a six
 - **Test:** it is said in one sentence, the first line above (The hall)
-- **Held by:** `app/ui/`
+- **Held by:** `app/screen/ui/`
 - **Holds:** the three columns, as sixes

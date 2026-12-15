@@ -34,8 +34,8 @@ CONTENT_TYPES = {
 
 
 def find_file(requested: str) -> Path | None:
-    """Map an address to a real file under app/ui/ (e.g. /settings/details.html
-    → ui/settings/details.html). Refuses anything outside app/ui/."""
+    """Map an address to a real file under app/screen/ui/ (e.g. /settings/details.html
+    → screen/ui/settings/details.html). Refuses anything outside app/screen/ui/."""
     name = requested.lstrip("/")
     if not name or ".." in name.split("/"):
         return None

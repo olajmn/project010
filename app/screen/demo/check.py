@@ -4,7 +4,7 @@ middleware.py calls guard() first, with a handler-shaped view of the
 request; when it returns True, the request has been answered here
 (login, logout, 401, 403, 413, 429, or a redirect to the login page)
 and the API does nothing more. When it returns False, storage has been pointed at the
-visitor's sandbox (backend/storage/sandboxes.py), or at nothing for a
+visitor's sandbox (doors/disk/sandboxes.py), or at nothing for a
 request without a session, which never reaches storage. The sandbox is
 the setting, which the hall does not name, so this calls Storage
 directly (workflow/docs/05-decisions.md #98).

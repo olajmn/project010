@@ -26,7 +26,7 @@ From the project root:
 
 - `app/.venv/bin/python3 -m workflow.tools.project_check`
 - From `app/`: `.venv/bin/python -m pytest -q`, when Python under `app/` changed
-- From `app/ui/`: `npx tsc --noEmit`, when TypeScript under `app/ui/` changed
+- From `app/screen/ui/`: `npx tsc --noEmit`, when TypeScript under `app/screen/ui/` changed
 
 Report only the result, or the failure with its message. Retry a failing test once before reporting it.
 

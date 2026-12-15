@@ -10,7 +10,7 @@ The public demo's checks in front of the API: one shared password, sessions, and
 - `limits.py`: rate limits, in memory, per IP, per session, and for the whole demo.
 - `settings.py`: the demo's settings, read once from the environment.
 
-What it needs: Storage's sandboxes (`storage/sandboxes.py`). What it gives: `demo_guard` to `app.py`, and the settings `routes/setting.py` reads.
+What it needs: Storage's sandboxes (`doors/disk/sandboxes.py`). What it gives: `demo_guard` to `doors/browser/app.py`, and the settings `doors/browser/routes/setting.py` reads.
 
 ## Rules
 
@@ -20,7 +20,7 @@ What it needs: Storage's sandboxes (`storage/sandboxes.py`). What it gives: `dem
 ## In the principle's words
 
 - **Word:** a six; no role word fits: it is a setting the hall can stand in, not a part of the hall (The front)
-- **Relative to:** `backend/api/`
+- **Relative to:** `screen/`
 - **Test:** the hall names no setting (The front)
-- **Held by:** `backend/api/`
+- **Held by:** `screen/`
 - **Holds:** its files, as threes; `check.py` and `middleware.py` are one part in two files

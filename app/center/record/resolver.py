@@ -29,7 +29,7 @@ from doors.disk.project_persistence import (
 def created_at_key(record: dict) -> datetime:
     """A record's `created_at` as a datetime, to sort by. Every record
     holds UTC with its offset (clock.now_utc()). Public because
-    api/answers_to_browser.py sorts by it."""
+    doors/browser/answers_to_browser.py sorts by it."""
     return datetime.fromisoformat(record["created_at"])
 
 

@@ -20,7 +20,7 @@ What it needs: nothing outside itself. What it gives: the frame to `index.ts`, a
 ## In the principle's words
 
 - **Word:** a six; no role word fits: it serves the hall
-- **Relative to:** `app/ui/`
+- **Relative to:** `app/screen/ui/`
 - **Test:** the files it holds are made and checked without it (Six)
-- **Held by:** `app/ui/`
+- **Held by:** `app/screen/ui/`
 - **Holds:** its files, as threes

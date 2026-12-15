@@ -9,8 +9,8 @@ From `app/`, with its own `.venv/` (`ollama` is only installed there):
 | What | Command |
 |---|---|
 | Start the app | `.venv/bin/python -m server` → http://localhost:8000/ (every API route: `/docs`) |
-| Tests | `.venv/bin/python -m pytest` (one file: add its path, e.g. `backend/project/test_timeline.py`) |
-| Build the UI | `cd ui && npm run build` (TypeScript → `ui/dist/`) |
+| Tests | `.venv/bin/python -m pytest` (one file: add its path, e.g. `center/test_timeline.py`) |
+| Build the UI | `cd screen/ui && npm run build` (TypeScript → `screen/ui/dist/`) |
 | Lint, format, types | `.venv/bin/ruff check`, `.venv/bin/ruff format`, `.venv/bin/mypy` (settings in `pyproject.toml`) |
 | Project checks | from the root: `app/.venv/bin/python3 -m workflow.tools.project_check` (runs the three above too) |
 | Code structure | from the root: `python3 -m workflow.tools.check_code_structure` (every source file against `_CODE_STRUCTURE.md`; `project_check` runs it too) |
@@ -29,7 +29,7 @@ environment; locally neither is needed.
 Overview, settings, and how to deploy: [[demo]].
 
 Set `DEMO_MODE=1` and `DEMO_PASSWORD` to put the public-demo checks in
-front of every request (`backend/api/demo/`, [[05-decisions]] #70). Off by
+front of every request (`screen/demo/`, [[05-decisions]] #70). Off by
 default, and then nothing changes. On:
 
 - One shared password; `POST /api/login` gives an in-memory session
@@ -37,22 +37,22 @@ default, and then nothing changes. On:
   demo the link is shown but does nothing), after
   30 minutes idle, or after 8 hours. A restart logs everyone out.
 - Without a session, `/api/*` answers 401 and pages redirect to
-  `ui/demo/login.html`.
+  `screen/ui/demo/login.html`.
 - Add folder and the folder chooser answer 403; bodies over 256 KB (chat
   8 KB) answer 413; the chat is limited per session, per IP, and per day
   (429); at most 50 sessions at once.
 - Each login gets its own sandbox: a copy of `app/demo_seed/` (the
   account John Doe with Building Project, Training, and Character A,
-  built by `backend/seed/build.py`, below) in its own folder under `DEMO_SANDBOX_DIR`
+  built by `tools/seed/build.py`, below) in its own folder under `DEMO_SANDBOX_DIR`
   (default: the system temp directory), never `app/data/`. Storage reads
   and writes there for that session's requests
-  (`backend/storage/sandboxes.py`); the folder is deleted when the
+  (`doors/disk/sandboxes.py`); the folder is deleted when the
   session ends, and all are cleared at start.
 - Every login opens the active project named by `DEMO_START_PROJECT`, and
   maps open 3 levels deep at normal size instead of shrinking the whole
-  tree to fit (`GET /api/session`, `ui/src/demo/mapStartDepth.ts`); the
+  tree to fit (`GET /api/session`, `screen/ui/src/demo/mapStartDepth.ts`); the
   login page clears the browser's last project, map depth, and Current
-  state panel height (`ui/src/demo/login.ts`). Outside the demo the map still picks a depth
+  state panel height (`screen/ui/src/demo/login.ts`). Outside the demo the map still picks a depth
   that fits.
 - Trying it on `http://localhost` needs `DEMO_INSECURE_COOKIE=1`.
 - Deployed at https://demo-one.fly.dev (Fly.io app `demo-one`, one machine in
@@ -66,30 +66,30 @@ The parts in the principle's words (§ 1 Form), the layers and their rules are i
 
 | Feature | Backend | UI |
 |---|---|---|
-| Create, rename, archive, restore projects | `project/record/` (`lifecycle.py`, `rename.py`) | `ui/src/panes/create/` |
-| Accounts and which one holds a project (always one; archiving an account keeps its projects with it; Send… on a project row moves it to another) | `project/accounts/` (`accounts.py`, `project_account.py`; see its `README.md`) | `panes/create/accounts/`, `settings/directory/`, `settings/sendTo.ts` |
-| What a node is; ids; sibling names | `project/node/` (see its `README.md`) | — |
-| Add, remove, move, rename, paste, folder | `project/tree/` (`edit_map.py`, `text_to_tree.py`) | `panes/canvas/` |
-| Add folder: the macOS dialog and the walk of a folder on the server's machine ([[05-decisions]] #102) | `api/folder/` | `panes/canvas/folderForm.ts`, `panes/create/projectFromFolder.ts` |
-| Undo and redo of map edits (arrows in the map's top bar, Ctrl+Z / Ctrl+Shift+Z) | `project/changes/undo.py` | `panes/canvas/undo.ts` |
-| Saved trees | `project/saved_trees/`, `storage/saved_trees_persistence.py` | `panes/canvas/savedTrees/` |
-| The map as drawn | `api/answers_to_browser.py` (`map_tree()`) | `panes/canvas/drawNodes.ts`, `lines/`, `zoomAndPan/` |
-| A chat message | `project/chat/reply.py`, `conversation.py`, `chat_prompt.py` | `panes/chat/` |
-| Slash commands | `project/chat/commands/` | `panes/chat/commands/` |
-| The chat thread and its About frames (node by id, or day); rename notes | `project/chat/chat_thread.py` | `panes/chat/showOnlyThis.ts`, `currentState/` |
-| Current state panel | `project/current_state/` | `panes/chat/currentState/` |
-| A project's or account's details page and its log (a project's saved changes; an account's own log, empty until something happens after 2026-10-25) | `project/timeline.py`, `project/accounts/account_log.py` | `settings/details/` |
-| Archive (restore / delete; an archived account's projects listed under it, to send or delete; an account that holds projects is not deleted) | `project/record/lifecycle.py`, `project/accounts/` | `settings/archive/` |
+| Create, rename, archive, restore projects | `center/record/` (`lifecycle.py`, `rename.py`) | `panes/create/` |
+| Accounts and which one holds a project (always one; archiving an account keeps its projects with it; Send… on a project row moves it to another) | `desk/accounts/` (`accounts.py`, `project_account.py`; see its `README.md`) | `panes/create/accounts/`, `settings/directory/`, `settings/sendTo.ts` |
+| What a node is; ids; sibling names | `center/node/` (see its `README.md`) | — |
+| Add, remove, move, rename, paste, folder | `center/tree/` (`edit_map.py`), `faculties/tree_text/text_to_tree.py` | `panes/canvas/` |
+| Add folder: the macOS dialog and the walk of a folder on the server's machine ([[05-decisions]] #102) | `doors/folders/` | `panes/canvas/folderForm.ts`, `panes/create/projectFromFolder.ts` |
+| Undo and redo of map edits (arrows in the map's top bar, Ctrl+Z / Ctrl+Shift+Z) | `center/changes/undo.py` | `panes/canvas/undo.ts` |
+| Saved trees | `desk/saved_trees/`, `doors/disk/saved_trees_persistence.py` | `panes/canvas/savedTrees/` |
+| The map as drawn | `doors/browser/answers_to_browser.py` (`map_tree()`) | `panes/canvas/drawNodes.ts`, `lines/`, `zoomAndPan/` |
+| A chat message | `center/chat/reply.py`, `conversation.py`, `chat_prompt.py` | `panes/chat/` |
+| Slash commands | `center/chat/commands/` | `panes/chat/commands/` |
+| The chat thread and its About frames (node by id, or day); rename notes | `center/chat/chat_thread.py` | `panes/chat/showOnlyThis.ts`, `currentState/` |
+| Current state panel | `center/current_state/` | `panes/chat/currentState/` |
+| A project's or account's details page and its log (a project's saved changes; an account's own log, empty until something happens after 2026-10-25) | `center/timeline.py`, `desk/accounts/account_log.py` | `settings/details/` |
+| Archive (restore / delete; an archived account's projects listed under it, to send or delete; an account that holds projects is not deleted) | `center/record/lifecycle.py`, `desk/accounts/` | `settings/archive/` |
 | Column widths: the sidebar keeps pixels, the chat a share of the window and lies over the map past the map's floor ([[ui]] § 1) | — | `shell/columnWidths.ts`, `shell/chatCurtain.ts`, `shell/chatColumn.ts` |
-| Every HTTP route, one file per part of the hall | `api/app.py` (FastAPI), `api/routes/` | `api/` |
-| Demo mode: login, sessions, limits | `api/demo/` | `demo/`, `ui/demo/login.html` |
+| Every HTTP route, one file per part of the hall | `doors/browser/app.py` (FastAPI), `doors/browser/routes/` | `api/` |
+| Demo mode: login, sessions, limits | `screen/demo/` | `demo/`, `app/screen/ui/demo/login.html` |
 
-Backend paths are under `app/backend/`, UI paths under `app/ui/src/`.
+Backend paths are under `app/`, UI paths under `app/screen/ui/src/`.
 What more than one UI area uses (the popover box, the error line,
 dates and times, project order)
-is in `app/ui/src/shared/`, with its CSS in
-`app/ui/css/shared/`; the areas and their import rules are in
-`app/ui/README.md`. The backend and the UI each have their hall, ways in
+is in `app/screen/ui/src/shared/`, with its CSS in
+`app/screen/ui/css/shared/`; the areas and their import rules are in
+`app/screen/ui/README.md`. The backend and the UI each have their hall, ways in
 and parts in [[03-architecture]] § 1, which also lists every folder
 readme ([[05-decisions]] #103).
 
@@ -100,34 +100,34 @@ Everything lives in `app/data/` as plain JSON:
 | File | Holds |
 |---|---|
 | `projects/{id}/current.json` | The project now: name, account, and `nodes` (the top-level nodes, each with its children) |
-| `projects/{id}/events.jsonl` | One slim line per saved change: event, feedback (a chat turn: `message` and `reply` instead), times, focus; a map edit since 2026-10-24 also its full `change` record (`project/changes/records.py`) — the source for chat history, status, and logs |
+| `projects/{id}/events.jsonl` | One slim line per saved change: event, feedback (a chat turn: `message` and `reply` instead), times, focus; a map edit since 2026-10-24 also its full `change` record (`center/changes/records.py`) — the source for chat history, status, and logs |
 | `accounts.json` | Accounts; a deleted one leaves a tombstone so its id is never reused |
-| `accounts/{id}/events.jsonl` | An account's own log: one line when a project it holds is made, archived, restored, or deleted, and on both accounts when one is sent (`storage/account_log_persistence.py`); erased with the account |
+| `accounts/{id}/events.jsonl` | An account's own log: one line when a project it holds is made, archived, restored, or deleted, and on both accounts when one is sent (`doors/disk/account_log_persistence.py`); erased with the account |
 | `saved_trees.json` | Saved trees per account, with `id_hi` |
 
-- Ids are made only in `backend/identity/` (`ids.py`): a bare random
+- Ids are made only in `center/identity/` (`ids.py`): a bare random
   UUIDv4 (`3f9c2a71-…`), with nothing in front; what an id belongs to
   is known from where it is kept. Shown as 8 characters; unique beyond
   a project and never reused ([[05-decisions]] #78, #81, #82, #87;
-  `backend/identity/README.md`). Projects are listed by when they were
+  `center/identity/README.md`). Projects are listed by when they were
   made (`started_at`, the first log line; `created_at` is the latest).
 - Saved-tree ids (`t1`, `t2`, …) are a counter, never reused.
-- `app/demo_seed/` is built by `backend/seed/build.py` from a written
-  history (`backend/seed/story.py`): each project grows from empty
+- `app/demo_seed/` is built by `tools/seed/build.py` from a written
+  history (`tools/seed/story.py`): each project grows from empty
   through the app's own edits, on working days from its start date
   (Building Project 3 Aug, Training 14 Sep, Character A 5 Oct) to the
   last Friday, with its chat turns where they belong. Run from `app/`:
-  `python -m backend.seed.build <new folder>`; dates shift by whole
+  `python -m tools.seed.build <new folder>`; dates shift by whole
   weeks to the day it runs, ids are new each time ([[05-decisions]] #83).
 - Every saved time and every "Today" in text is read from one clock,
-  `backend/storage/clock.py`; the build sets it to the story's time with
+  `faculties/clock.py`; the build sets it to the story's time with
   its `use()` ([[05-decisions]] #101). Times are saved in UTC; text made
   on the server uses the server's time zone (`TODO.md` 76).
 - `app/data/` is a copy of that build since 2026-10-24; the data before
   it is archived outside the repository. Every log line of a map edit
   has its `change` record, and replaying a project's log from empty
-  gives exactly its `current.json` (`project/changes/replay.py`). The
-  tool `backend/seed/replay_check.py` checks this through Storage; the
+  gives exactly its `current.json` (`center/changes/replay.py`). The
+  tool `tools/seed/replay_check.py` checks this through Storage; the
   build runs it on each project, and `tools/project_check.py` on
   `data/` and `demo_seed/`.
 - Undo and redo are new lines (`undone`, `redone`) whose record
@@ -135,7 +135,7 @@ Everything lives in `app/data/` as plain JSON:
   only changes after the log line the page opened at (`since`,
   [[05-decisions]] #84).
 - The chat's model reads each change from its record, by node names
-  and paths at that moment (`project/changes/describe.py`, #85); a
+  and paths at that moment (`center/changes/describe.py`, #85); a
   details page's log keeps the short sentence saved with the line.
 
 ## 4. The model
@@ -143,15 +143,15 @@ Everything lives in `app/data/` as plain JSON:
 How a message is built and sent, and its rules: [[chat]].
 
 - Local **Ollama**, model `qwen3.5:9b`, temperature 0.2
-  (`backend/model/client.py`), used for chat replies only. A failed
+  (`doors/model/client.py`), used for chat replies only. A failed
   reply is not retried; the chat shows the error.
 - `CHAT_PROVIDER=openrouter` sends the chat to the same model hosted on
   OpenRouter (`qwen/qwen3.5-9b`, reasoning off, at most 400 output
-  tokens; `backend/model/openrouter.py`), with the key from
+  tokens; `doors/model/openrouter.py`), with the key from
   `OPENROUTER_API_KEY`. Meant for the public demo only ([[05-decisions]]
   #70); unset, the chat uses Ollama. An unknown value stops the server at
   start. `GET /api/model` shows the provider in use.
-- A chat message sends: fixed instructions (`project/chat/chat_prompt.py`:
+- A chat message sends: fixed instructions (`center/chat/chat_prompt.py`:
   role, task, behavior, limits), the project's status, every change
   saved in it (`changes_text()`), every label on the map, the
   selected node's path or every change on the selected day
@@ -168,7 +168,7 @@ How a message is built and sent, and its rules: [[chat]].
   the removed part, and the model is told it is gone.
 - Locally the model is asked for a 32,768-token context
   (`CONTEXT_TOKENS`); Ollama's default of 4,096 dropped old turns
-  silently. Before sending, `model/budget.py` leaves out the
+  silently. Before sending, `faculties/budget.py` leaves out the
   oldest turns if a prompt would not fit, and says so in the system
   text; the instructions and background are never cut ([[05-decisions]]
   #77). The structure has no fixed cap: it may use a third of the

@@ -180,7 +180,7 @@ def test_new_nodes_get_random_ids_and_no_counter(saved) -> None:
 
 # 2. Change records
 
-# What each edit did, saved with it (project/changes/).
+# What each edit did, saved with it (center/changes/).
 
 
 def _record(saved: dict) -> dict:

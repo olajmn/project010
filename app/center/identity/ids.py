@@ -30,7 +30,7 @@ def new_node_id() -> str:
 
 
 def new_change_id() -> str:
-    """A change record's id (project/changes/records.py)."""
+    """A change record's id (center/changes/records.py)."""
     return _new()
 
 

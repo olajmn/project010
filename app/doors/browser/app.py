@@ -96,7 +96,7 @@ for _routes in (record, tree, changes, saved_trees, chat, accounts, setting):
 
 @app.get("/{path:path}", include_in_schema=False)
 def get_page_file(path: str) -> FileResponse:
-    """The UI's own files from app/ui/; "/" opens index.html. Fetched
+    """The UI's own files from app/screen/ui/; "/" opens index.html. Fetched
     again every time, so a rebuilt ui/dist/ module is never stale."""
     file_path = find_file(path or "index.html")
     if file_path is None:

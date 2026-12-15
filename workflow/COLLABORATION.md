@@ -41,7 +41,7 @@ Four scripts keep the mapping above honest — against itself and against the ac
 - **`tools/docs_check.py`** — structural integrity of `docs/`: expected files present, `[[wikilinks]]` and `docs/<name>.md` references resolve, each doc's own heading number matches its filename.
 - **`tools/docs_lint.py`** — this project's documentation-neutrality style rule (`CONVENTIONS.md`), on `docs/` and code comments/docstrings.
 - **`tools/check_code_structure.py`** — every source file against `global-standards/_CODE_STRUCTURE.md` (`CONVENTIONS.md` § Code checks): its first line, its Contents block, and sections that match it. `--self-test` checks the checker.
-- **`tools/project_check.py`** — broader repository orientation: wraps the three above as sub-checks, plus git status, whether `docs/04-current-state.md` is older than the areas it describes, `app/`'s actual `backend/` tree, an import smoke test, Ruff (lint and format) and mypy, whether each project's log replays to its tree, and a few repo-hygiene checks nothing else covers.
+- **`tools/project_check.py`** — broader repository orientation: wraps the three above as sub-checks, plus git status, whether `docs/04-current-state.md` is older than the areas it describes, `app/`'s actual role folders, an import smoke test, Ruff (lint and format) and mypy, whether each project's log replays to its tree, and a few repo-hygiene checks nothing else covers.
 
 At the start of a session, run (from the project root, against `app/`'s own venv - the only project this script's code checks target):
 

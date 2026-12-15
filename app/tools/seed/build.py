@@ -7,7 +7,7 @@ it would in use, and the log replays to each tree (replay_check.py).
 Everything else goes through the hall too. As a tool, it touches
 Storage itself only for the setting it runs in: the folder storage
 writes to (sandboxes.use_folder()) and the clock every reader reads
-(use() in storage/clock.py), whose as_text() also writes a message's
+(use() in faculties/clock.py), whose as_text() also writes a message's
 own time.
 
 Dates move forward by whole weeks so the story ends on the last working

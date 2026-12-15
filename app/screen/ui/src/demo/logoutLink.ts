@@ -1,4 +1,4 @@
-// The sidebar's "Log out" link (ui/index.html): logs out in the public
+// The sidebar's "Log out" link (screen/ui/index.html): logs out in the public
 // demo (workflow/docs/demo.md); outside it the link is a placeholder that does
 // nothing.
 

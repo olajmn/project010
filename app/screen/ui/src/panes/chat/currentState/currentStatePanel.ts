@@ -1,5 +1,5 @@
 // The Current state panel above the chat: where the project stands now
-// and what has happened (backend/project/current_state/). The chat's model gets
+// and what has happened (center/current_state/). The chat's model gets
 // the same summary rows and the changes themselves, not the per-day
 // counts; a selected day gives it that day's changes.
 //

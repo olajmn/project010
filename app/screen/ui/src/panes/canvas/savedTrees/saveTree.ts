@@ -1,5 +1,5 @@
 // ⋯ menu "Save as tree": store the node's subtree in the account's
-// saved-tree library (backend project/saved_trees/). Only structure is
+// saved-tree library (desk/saved_trees/). Only structure is
 // kept — the nodes on the map are not linked to it afterwards.
 
 // Contents

@@ -4,7 +4,7 @@ its account's log.
 
 create_project() makes a name and an empty tree. Renaming is
 rename.py. The account is given when the project is made; changing it
-later is set_project_user() in project/accounts/project_account.py.
+later is set_project_user() in desk/accounts/project_account.py.
 """
 
 # Contents

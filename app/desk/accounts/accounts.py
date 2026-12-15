@@ -1,7 +1,7 @@
 """
 Accounts: make, list, read, rename, archive, restore and delete the
 holders of projects. Where they are kept is
-storage/accounts_persistence.py; their log is account_log.py.
+doors/disk/accounts_persistence.py; their log is account_log.py.
 """
 
 # Contents

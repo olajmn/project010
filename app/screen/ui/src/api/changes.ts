@@ -1,4 +1,4 @@
-// The call for a project's changes (backend/api/routes/changes.py): undo
+// The call for a project's changes (doors/browser/routes/changes.py): undo
 // and redo of map changes.
 
 // Contents

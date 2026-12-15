@@ -1,4 +1,4 @@
-// The call for the chat (backend/api/routes/chat.py): one message in, the
+// The call for the chat (doors/browser/routes/chat.py): one message in, the
 // project with the reply out.
 
 // Contents

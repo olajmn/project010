@@ -1,6 +1,6 @@
 # Settings
 
-The Settings pages (`ui/settings/*.html`): accounts, projects and the app's setting, apart from the workspace.
+The Settings pages (`screen/ui/settings/*.html`): accounts, projects and the app's setting, apart from the workspace.
 
 ## What belongs here
 
@@ -19,7 +19,7 @@ What it needs: `api/`, `user/`, `shared/` and `shell/`. What it gives: the four 
 ## In the principle's words
 
 - **Word:** a six; no role word fits: it serves the hall, choosing which accounts and projects it shows
-- **Relative to:** `app/ui/`
+- **Relative to:** `app/screen/ui/`
 - **Test:** the files it holds are made and checked without it (Six)
-- **Held by:** `app/ui/`
+- **Held by:** `app/screen/ui/`
 - **Holds:** a six per tab, and `rows.ts`, `formatting.ts`, `sendTo.ts` and `busyAction.ts` as threes directly

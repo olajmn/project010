@@ -34,7 +34,7 @@ Technical standards for this codebase. Applies going forward.
 **Prefer** giving a **new capability** (feature, helper, pane behavior, policy with its own surface) its **own file** — or a small folder when several closely related files belong together — rather than appending the bulk of it into an existing “nearby” module. This is a default bias for reviewability, not a mandate to split every change.
 
 - Existing files may gain a short import and a thin call site; they should not absorb a large new concern by default.
-- Prefer a named home that matches the concern (`project/saved_trees/`, `panes/canvas/savedTrees/`) when the boundary is real.
+- Prefer a named home that matches the concern (`desk/saved_trees/`, `panes/canvas/savedTrees/`) when the boundary is real.
 - Stay in the existing file when the change is clearly the same concern (bugfix, rename, small extension) or would only create a micro-file without a clear boundary.
 - Goal: avoid +500-line dumps into a random open file; do not invent files for ceremony.
 
@@ -47,14 +47,14 @@ See `docs/04-current-state.md` for which directories actually exist today and wh
 ## Environment
 
 - Each project here is self-contained: its own `.venv/`, its own `requirements.txt`, its own `data/` (see root `README.md`). For `app/`, that means `app/.venv/` and `app/requirements.txt` — there is no shared, repository-root virtual environment to activate instead.
-- `app/backend/` is a Python package (`app/ui/` is a separate TypeScript prototype, not part of this package). Because its modules import from each other, project scripts must be run from `app/`'s own root using `-m` rather than as file paths — a plain file path will not work, since the imports rely on Python treating them as package members. `cd app/` first, then activate its environment once per terminal session (`source .venv/bin/activate`) to run things as plain `python -m ...` instead of `.venv/bin/python -m ...` each time. See `docs/04-current-state.md` for which modules actually exist and how to run them today.
+- Each role folder in `app/` (`center/`, `desk/`, `faculties/`, `doors/`, `screen/`, `tools/`) is a Python package (`app/screen/ui/` is a separate TypeScript prototype, not part of them). Because their modules import from each other, project scripts must be run from `app/`'s own root using `-m` rather than as file paths — a plain file path will not work, since the imports rely on Python treating them as package members. `cd app/` first, then activate its environment once per terminal session (`source .venv/bin/activate`) to run things as plain `python -m ...` instead of `.venv/bin/python -m ...` each time. See `docs/04-current-state.md` for which modules actually exist and how to run them today.
 - New dependencies: from within `app/`, install into its `.venv` (`.venv/bin/pip install <package>`), then add it to `requirements.txt` as `<package>==<version>`, sorted. The file lists only what the project uses directly; what those packages need themselves is installed with them.
 - Every project's own `.venv/` is git-ignored — never commit it.
 
 ## Code checks
 
 - Python under `app/` is formatted with `ruff format` and passes `ruff check` and `mypy`; their settings are in `app/pyproject.toml`. `tools/project_check.py` runs all three, so it reports a file that does not pass. Tests are not type-checked.
-- Every source file follows `global-standards/_CODE_STRUCTURE.md`: each `.py` file in `app/backend/` (tests included), `app/server.py` and `workflow/tools/`, each `.ts` file in `app/ui/src/`, and each `.css` file in `app/ui/css/` (sections only). A Contents block lists one name per line (`#    - name()`), in the form `tools/check_code_structure.py`'s docstring shows; that script checks it, and `tools/project_check.py` runs it.
+- Every source file follows `global-standards/_CODE_STRUCTURE.md`: each `.py` file in `app/`'s role folders (tests included), `app/server.py` and `workflow/tools/`, each `.ts` file in `app/screen/ui/src/`, and each `.css` file in `app/screen/ui/css/` (sections only). A Contents block lists one name per line (`#    - name()`), in the form `tools/check_code_structure.py`'s docstring shows; that script checks it, and `tools/project_check.py` runs it.
 
 ## Security & privacy
 

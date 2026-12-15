@@ -44,13 +44,13 @@ Three different things (`workflow/docs/05-decisions.md` #52):
 
 To see ids: the chat's `/id` with a node selected replies with its short
 id and path; with none selected it switches the map between showing
-short ids and labels (display only — `ui/src/panes/canvas/idView.ts`).
+short ids and labels (display only — `screen/ui/src/panes/canvas/idView.ts`).
 
 ## How an id is made
 
-Node ids, like every id in the app, are made in `backend/identity/`
+Node ids, like every id in the app, are made in `center/identity/`
 (`new_node_id()`); what an id is, its kinds, and what it promises:
-`backend/identity/README.md`.
+`center/identity/README.md`.
 
 ## Rules
 - **Sibling labels stay unique**, as an addressing and readability rule,

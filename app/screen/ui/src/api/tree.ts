@@ -1,4 +1,4 @@
-// The calls for a project's tree (backend/api/routes/tree.py): adding,
+// The calls for a project's tree (doors/browser/routes/tree.py): adding,
 // importing, removing, moving and renaming nodes, the paste preview, and
 // a folder walked into nodes.
 

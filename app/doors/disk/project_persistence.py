@@ -167,7 +167,7 @@ def save_project(
     `focus_day` (YYYY-MM-DD) marks a chat turn about one day's changes
     instead, the same way.
     `message` / `reply` are a chat turn's two sides, each in its own field.
-    `change` is a map edit's full record (project/changes/records.py); it
+    `change` is a map edit's full record (center/changes/records.py); it
     goes to the events line only, not to current.json.
 
     Returns the current record that was saved.

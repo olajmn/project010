@@ -1,6 +1,6 @@
 """
 A tool that checks a data folder: each project's log, replayed
-(project/changes/replay.py), gives exactly the tree in its current.json
+(center/changes/replay.py), gives exactly the tree in its current.json
 (workflow/docs/05-decisions.md #83). Reads through the hall.
 
 Run from app/ to check every project under a data folder:

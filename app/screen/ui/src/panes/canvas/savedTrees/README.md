@@ -1,6 +1,6 @@
 # Saved trees
 
-The map's two ways to use an account's saved trees (`backend/project/saved_trees/`).
+The map's two ways to use an account's saved trees (`desk/saved_trees/`).
 
 ## What belongs here
 

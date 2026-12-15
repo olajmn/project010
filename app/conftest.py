@@ -1,5 +1,5 @@
-"""Shared fixtures for the HTTP tests under backend/api/: the app's server
-(uvicorn with backend/api/app.py) on a free port, with storage in a
+"""Shared fixtures for the HTTP tests (doors/browser/, screen/demo/): the app's server
+(uvicorn with doors/browser/app.py) on a free port, with storage in a
 temporary folder.
 """
 

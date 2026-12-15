@@ -1,6 +1,6 @@
 // The shapes of the data the server sends back, so TypeScript can catch
 // mistakes. Only descriptions, no code that does anything. Matches what
-// backend/api/answers_to_browser.py sends (project_view(), map_tree()).
+// doors/browser/answers_to_browser.py sends (project_view(), map_tree()).
 
 // Contents
 //
@@ -61,7 +61,7 @@ export interface ChatMessage {
   focus_path?: string;
 }
 
-/** A project's current state (backend/project/current_state/build_current_state.py): the
+/** A project's current state (center/current_state/build_current_state.py): the
  * summary on top, then a day-by-day change pulse (newest first; chat
  * excluded). */
 export interface CurrentState {
@@ -133,8 +133,8 @@ export interface ModelView {
 // 6. Logs (Settings → Details)
 
 /** One line of a details page's log: a project's saved change
- * (backend/project/timeline.py, /api/projects/<id>/timeline), or a line
- * of an account's own log (backend/project/accounts/account_log.py,
+ * (center/timeline.py, /api/projects/<id>/timeline), or a line
+ * of an account's own log (desk/accounts/account_log.py,
  * /api/accounts/<id>/log). `event` is what happened ("node_added",
  * "project_sent", …); `kind` is its group, shown before it; `focus` is
  * the map node a chat was about; `account` is the other account in a
