@@ -19,7 +19,10 @@ One item at a time.
     - Open: whether the chat is part of the hall or a faculty (in
       `project010-rust-core` it is a faculty; here the brief makes the
       project reachable through the chat, so the sketch keeps it in
-      the hall)
+      the hall); whether ii only lists the imports against the
+      direction as known exceptions (8 files in `center/` importing
+      `doors/` or `desk/`, and `doors/browser/` importing
+      `screen/demo/`) or also removes them, which is new code
 
     `app/` grouped by the principle's roles as `project010-rust-core`'s
     `crates/` is, to see the project with the same clarity before
