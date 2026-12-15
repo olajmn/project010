@@ -55,6 +55,7 @@ See `docs/04-current-state.md` for which directories actually exist today and wh
 
 - Python under `app/` is formatted with `ruff format` and passes `ruff check` and `mypy`; their settings are in `app/pyproject.toml`. `tools/project_check.py` runs all three, so it reports a file that does not pass. Tests are not type-checked.
 - Every source file follows `global-standards/_CODE_STRUCTURE.md`: each `.py` file in `app/`'s role folders (tests included), `app/server.py` and `workflow/tools/`, each `.ts` file in `app/screen/ui/src/`, and each `.css` file in `app/screen/ui/css/` (sections only). A Contents block lists one name per line (`#    - name()`), in the form `tools/check_code_structure.py`'s docstring shows; that script checks it, and `tools/project_check.py` runs it.
+- A section comment stands alone: no rule lines (`# =====`, `// -----`) or other decoration directly above or below it. The rule is this project's, not `_CODE_STRUCTURE.md`'s; `tools/check_code_structure.py` checks it.
 - A Python file's module docstring opens and closes with `"""` alone on its line, also when its text is one line. The rule is this project's, not `_CODE_STRUCTURE.md`'s, since it is Python's; `tools/check_code_structure.py` checks it too.
 
 ## Security & privacy

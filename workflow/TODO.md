@@ -41,18 +41,21 @@ One item at a time.
          the closing (22 of 22 pass). The 51 files rewritten, the
          docstring lines only; the check finds 0 problems, Ruff and
          mypy pass, pytest 188 passed.
-    iv. `docs/auth-plan.md`: `backend/auth/` to `desk/auth/`,
-        `backend/storage/users_persistence.py` to
-        `doors/disk/users_persistence.py`; to be widened to its other
-        old paths (`backend/api/`, `api/demo/`, `app/ui/src/auth/`,
-        `backend.auth.create_user`) when the step is planned.
-    v. `global-standards/_CODE_STRUCTURE.md` back to the file as taken
-       in (`be7cc2c`), since a global standard stays unchanged: the two
-       lines i. added (§ 2, a section comment stands alone; § 4, a rule
-       line beside one fails) taken out, and the rule moved to
-       `CONVENTIONS.md` § Code checks, beside the docstring rule; the
-       checker's docstring then names `CONVENTIONS.md` for both.
-       Decided 2026-12-15; not yet planned in small steps.
+    iv. Done: `docs/auth-plan.md`'s old paths, relative to `app/` as
+        its others are: `backend/auth/` to `desk/auth/` (also
+        `backend.auth.create_user`), `backend/storage/` to
+        `doors/disk/`, `backend/api/` to `doors/browser/`,
+        `api/demo/middleware.py` to `screen/demo/middleware.py`, and
+        `app/ui/src/auth/` to `screen/ui/src/auth/` (agreed
+        2026-12-15). The dated records in `05-decisions.md` and here
+        keep theirs. `docs_check.py` and `docs_lint.py` find nothing.
+    v. Done: `global-standards/_CODE_STRUCTURE.md` back to the file as
+       taken in (`be7cc2c`), since a global standard stays unchanged:
+       the two lines i. added (§ 2, a section comment stands alone; § 4,
+       a rule line beside one fails) taken out, and the diff against
+       `be7cc2c` is empty. The rule is in `CONVENTIONS.md` § Code
+       checks, beside the docstring rule, and the checker's docstring
+       names `CONVENTIONS.md` for both; its code is unchanged.
     vi. Checks and review (`REVIEW.md`).
 
 ## Priority

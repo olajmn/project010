@@ -12,10 +12,10 @@ Python is read with ast and tokenize, so text inside a string is never
 taken for code. TypeScript is read line by line: a declaration is one
 written at the start of a line. CSS has no declarations, so only its
 sections are checked; a CSS file of only @import rules needs no block.
-A section comment stands alone: a rule line, such as `# =====`, directly
-above or below it is reported. A Python module docstring's opening and
-closing quotes each stand alone on their line, a rule of this project's
-CONVENTIONS.md § Code checks rather than of _CODE_STRUCTURE.md.
+A section comment stands alone, with no rule line such as `# =====`
+directly above or below it, and a Python module docstring's opening and
+closing quotes each stand alone on their line: two rules of this
+project's CONVENTIONS.md § Code checks rather than of _CODE_STRUCTURE.md.
 
 The block's form, in each language's own comment (CSS: `/* Contents`,
 then ` * ` lines, closed by ` */`):
