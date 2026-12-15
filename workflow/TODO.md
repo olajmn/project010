@@ -90,6 +90,7 @@ first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
 - 115 — `app/` by role, tried in a worktree (active)
+- 116 — Every source file the same to look at
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -264,6 +265,30 @@ waits until it is chosen.
 68. **Frontend framework** (Question) — React or Svelte
     (stays web and TypeScript), or Flutter as a new project on the same
     API. Either way the frontend is rewritten.
+116. **Every source file the same to look at**
+    - Kind: Step
+    - Status: agreed
+    - From: the conversation of 2026-12-15, after 115 i. h.
+    - After: 115, since the paths below are its role folders
+
+    `check_code_structure.py` finds nothing, yet the files differ in
+    two ways the standard does not settle: 18 Python files frame each
+    section comment with `# =====` lines, and a module docstring opens
+    with `"""` alone on its line in 57 files and `"""Text` in 51.
+    `docs/auth-plan.md` still plans `backend/auth/` and
+    `backend/storage/users_persistence.py`. Done when one form is the
+    rule, the checker holds it, and every file follows it.
+
+    i. `_CODE_STRUCTURE.md`: a section starts with its comment alone,
+       no rule lines; `check_code_structure.py` checks it, with
+       `--self-test`.
+    ii. The frames taken out of the 18 files.
+    iii. One opening for a module docstring, `"""` alone on its line,
+         as a rule the checker holds; the files that differ rewritten.
+    iv. `docs/auth-plan.md`: `backend/auth/` to `desk/auth/`,
+        `backend/storage/users_persistence.py` to
+        `doors/disk/users_persistence.py`.
+    v. Checks and review (`REVIEW.md`).
 108. **The event names in one place**
     - Kind: Step
     - Status: raised
