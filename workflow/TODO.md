@@ -11,61 +11,12 @@ at the end.
 
 One item at a time.
 
-113. **`_CODE_STRUCTURE.md` taken in**
-    - Kind: Step
-    - Status: agreed
-    - From: the conversation of 2026-12-14
-    - After: 107
-
-    `global-standards/_CODE_STRUCTURE.md` is the one standard from the
-    `wf-workflow` template not in this project; [[05-decisions]] #93
-    left it out, since it means a Contents block in every source file.
-    Taking it in reopens that choice. `tools/before_writing.py` already
-    names it and gives it once the file exists. Done when every source
-    file in `app/backend/` (tests included) and `app/ui/src/`, and every
-    file in `app/ui/css/` (sections only, `_CODE_STRUCTURE.md` § 1),
-    follows it and a check fails when one does not. 107 found seven CSS
-    files whose Contents names differ from their sections (`map.css`,
-    `agent-chat.css`, `currentState.css`, `settings/chrome.css`,
-    `settings/rows.css`, `shared/popover.css`, `tokens.css`).
-
-    i. Done: the file copied unchanged from `wf-workflow`; `CLAUDE.md`
-       and `REVIEW.md` name it with the code guide, and
-       [[05-decisions]] #104 reopens #93.
-    ii. Done: `tools/check_code_structure.py` (stdlib, `--self-test`;
-       Python by `ast` and `tokenize`, TypeScript by line, CSS sections
-       only; one name per line in a block), also checking
-       `app/server.py` and `workflow/tools/`; run by
-       `tools/project_check.py`, named in `CONVENTIONS.md` § Code
-       checks and `COLLABORATION.md` § Tools. A script of its own, as
-       solidopals', agreed 2026-12-15.
-    iii. The files that fail it fixed, folder by folder, one commit
-       each.
-       a. Done: `app/backend/` (tests included), `app/server.py` and
-          `workflow/tools/`; old blocks rewritten one name per line,
-          the rest given a block and numbered sections; in
-          `test_demo.py` and `test_http_api.py` the setup became
-          section 1 and the existing sections moved up by one.
-       b. Done: `app/ui/src/`; Contents blocks in JSDoc made `//`
-          blocks, headings inside a function unnumbered, the rest given
-          a block and numbered sections; a page entry lists its
-          constants.
-       c. Done: `app/ui/css/`; the Contents taken out of each header
-          comment into its own `/* Contents` block, headings made one
-          line with the explanation under them, a single section for a
-          file of one subject. `tokens.css` is two sections, one per
-          theme, with the token groups inside unnumbered; `style.css`,
-          only `@import` rules, needs no block, and the check says so.
-    iv. Checks (pytest, `tsc --noEmit`, build, `project_check`) and the
-       review (`REVIEW.md`), with the whole-project look.
-
 ## Priority
 
 What the user has chosen to come next, one line each, in order: the
 first is taken next. Only the user puts an item here. The item in Active
 is marked `(active)`; when it is done, its line is taken out.
 
-- 113 — `_CODE_STRUCTURE.md` taken in (active)
 - 80 — Settings: rows, Archive, and details pages
 
 ## Queue
@@ -165,6 +116,17 @@ waits until it is chosen.
     stands for no name in `userLabel()` and Settings (U5, U36). Done
     when the code and `ui/css/` use the page's words, and an unnamed
     account is told by something other than its name.
+114. **Message rows styled twice**
+    - Kind: Step
+    - Status: raised
+    - From: 113 iv.
+
+    `css/panes/chat/conversation.css` and § 2 of
+    `css/panes/chat/agent-chat.css` both style `.message`. The rows are
+    drawn only inside `.project-chat`, where `agent-chat.css`'s rules
+    outrank the others, so `conversation.css` is likely dead. Done when
+    the running chat shows which rules apply, and the unused ones are
+    gone.
 
 ### Backend and code
 
@@ -437,6 +399,14 @@ done; when a line is added, the oldest leaves, and older lines are found
 in git. Items finished before 2026-12-13 left this file without a Done
 line; their history is in `docs/05-decisions.md` and git.
 
+- 113 — 2026-12-15 — `_CODE_STRUCTURE.md` taken in. Every source file
+  in `app/backend/` (tests included), `app/server.py`,
+  `workflow/tools/`, `app/ui/src/` and `app/ui/css/` has a Contents
+  block, one name per line, and numbered sections that match it;
+  `tools/check_code_structure.py` checks it, and `project_check.py`
+  runs it ([[05-decisions]] #104). A CSS file of only `@import` rules
+  needs no block. The review moved the doubled message-row styles to
+  114.
 - 107 — 2026-12-14 — The whole codebase at file level. Every source
   file in `app/backend/` and `app/ui/src/` read in full and asked
   `REVIEW.md`'s questions; 40 backend and 40 UI findings (B1-B40,
@@ -571,9 +541,6 @@ line; their history is in `docs/05-decisions.md` and git.
   passed, `docs_lint.py`. The review found "the chat brief" in
   `node/tree_as_text.py` (fixed); the whole-project look waits for the
   end of 93 to 99, with the idea of grouping `app/backend/` by role.
-- 92 — 2026-12-14 — What the model is sent: the hall's or Model's.
-  Answered: the brief is built in the hall, and Model fits and sends
-  it ([[05-decisions]] #100). The move is Step 100.
 
 ## Parallel paths
 

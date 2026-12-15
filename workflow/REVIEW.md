@@ -32,7 +32,7 @@ Report only the result, or the failure with its message. Retry a failing test on
 
 ## 3. Questions for each file
 
-- The seven questions in `global-standards/AI_COLLABORATION_GUIDE.md` §10. Until the check named in `TODO.md` 113 exists, the seventh is answered by reading the file.
+- The seven questions in `global-standards/AI_COLLABORATION_GUIDE.md` §10. The seventh is answered by `tools/check_code_structure.py`, which `project_check` runs.
 - Does it follow `CONVENTIONS.md`?
 - Does it add a second way of doing something that already has one? If so, is it named in `TODO.md` § Parallel paths?
 

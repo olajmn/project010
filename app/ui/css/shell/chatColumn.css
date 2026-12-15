@@ -1,4 +1,4 @@
-/* Chat column collapse and its show / hide button.
+/* Chat column collapse: the edge line left when the chat is closed.
  * Collapsed, the chat is gone (width 0) and leaves one thin line just
  * inside the block's right edge — with the edge, a double line — as the
  * drag handle to pull it back out.

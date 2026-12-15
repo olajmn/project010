@@ -13,6 +13,7 @@ From `app/`, with its own `.venv/` (`ollama` is only installed there):
 | Build the UI | `cd ui && npm run build` (TypeScript → `ui/dist/`) |
 | Lint, format, types | `.venv/bin/ruff check`, `.venv/bin/ruff format`, `.venv/bin/mypy` (settings in `pyproject.toml`) |
 | Project checks | from the root: `app/.venv/bin/python3 -m workflow.tools.project_check` (runs the three above too) |
+| Code structure | from the root: `python3 -m workflow.tools.check_code_structure` (every source file against `_CODE_STRUCTURE.md`; `project_check` runs it too) |
 
 `/full-check` runs the checks and the tests in one go. `/review-step` reviews
 the latest changes (`REVIEW.md`). A hook in `.claude/settings.json` runs

@@ -7,7 +7,7 @@
  *
  * Ownership
  *  - General look → change HERE (and css/base.css for body/forms/buttons).
- *  - Area-only look → css/{shell,sidebar,map,chat,pages}/… using var(--…).
+ *  - Area-only look → css/{panes,settings,shared,shell,demo}/… using var(--…).
  *  - Map has the most unique UI; extra files there are OK. Not “3 files per pane”.
  *
  * Each theme's tokens come in the same order: color, type, space,
