@@ -5,10 +5,13 @@
 // state day should select that day's changes.
 //
 // Contents
-//  1. Types
-//      - ChatPane
-//  2. Public API
-//      - installChatPane()
+//
+// 1. Types
+//    - ChatPane
+//    - ChatPaneOpts
+//
+// 2. Public API
+//    - installChatPane()
 
 import type { ProjectView } from "../../dataShapes.js";
 import {

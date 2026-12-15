@@ -5,7 +5,14 @@
 // away. Open vs closed is drawn by CSS from .workspace.is-chat-collapsed:
 // a filled bubble while the chat is open, a hollow one while collapsed.
 
+// Contents
+//
+// 1. Chat toggle
+//    - installChatToggle()
+
 import { setTip } from "../../shell/tip.js";
+
+// 1. Chat toggle
 
 export function installChatToggle(
   workspace: HTMLElement,

@@ -2,6 +2,15 @@
  * Line-view thresholds. Word-bar floor lives here; paint is in `lines/`.
  */
 
+// Contents
+//
+// 1. Thresholds
+//    - SKELETON_ENTER
+//    - SKELETON_EXIT
+//    - MIN_WORD_PX
+
+// 1. Thresholds
+
 /** Enter Line (auto) at/below this zoom when view is unpinned. */
 export const SKELETON_ENTER = 0.2;
 /** Leave Line (auto) above this — hysteresis when unpinned. */

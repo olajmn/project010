@@ -3,14 +3,18 @@
 // Adding nodes from text is the map's Paste, not this form.
 //
 // Contents
-//  1. Public API
-//      - installSendMessage()
+//
+// 1. Public API
+//    - SendMessageOpts
+//    - installSendMessage()
 
 import { sendChatMessage } from "../../api/chat.js";
 import type { ProjectView } from "../../dataShapes.js";
 import { showErrorLine } from "../../shared/errorLine.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
 import type { RemovedFocus } from "./showOnlyThis.js";
+
+// 1. Public API
 
 type SendMessageOpts = {
   form: HTMLFormElement;
@@ -24,8 +28,6 @@ type SendMessageOpts = {
   getRemovedFocus: () => RemovedFocus | null;
   onUpdated: (updated: ProjectView) => void;
 };
-
-// 1. Public API
 
 export function installSendMessage(opts: SendMessageOpts): void {
   opts.form.addEventListener("submit", async (event) => {

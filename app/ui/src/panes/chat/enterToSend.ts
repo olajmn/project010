@@ -6,6 +6,13 @@
  * message is being sent, so neither needs a check here.
  */
 
+// Contents
+//
+// 1. Enter to send
+//    - installEnterToSend()
+
+// 1. Enter to send
+
 export function installEnterToSend(
   input: HTMLTextAreaElement,
   form: HTMLFormElement,

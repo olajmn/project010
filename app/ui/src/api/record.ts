@@ -2,8 +2,22 @@
 // listing projects, creating, renaming, laying away, restoring and
 // deleting one, and its timeline.
 
+// Contents
+//
+// 1. Calls
+//    - fetchProjects()
+//    - createProject()
+//    - renameProject()
+//    - archiveProject()
+//    - fetchArchivedProjects()
+//    - restoreProject()
+//    - deleteProject()
+//    - fetchProjectTimeline()
+
 import type { LogEntry, ProjectView } from "../dataShapes.js";
 import { fetch, httpErrorMessage } from "./request.js";
+
+// 1. Calls
 
 export async function fetchProjects(): Promise<ProjectView[]> {
   const res = await fetch("/api/projects");

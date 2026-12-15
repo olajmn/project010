@@ -2,8 +2,22 @@
 // creating, renaming, laying away, restoring and deleting one, its log,
 // and which account holds a project.
 
+// Contents
+//
+// 1. Calls
+//    - fetchAccounts()
+//    - createAccount()
+//    - renameAccount()
+//    - archiveAccount()
+//    - restoreAccount()
+//    - deleteAccount()
+//    - fetchAccountLog()
+//    - setProjectUser()
+
 import type { AccountView, LogEntry, ProjectView } from "../dataShapes.js";
 import { fetch, httpErrorMessage } from "./request.js";
+
+// 1. Calls
 
 export async function fetchAccounts(): Promise<AccountView[]> {
   const res = await fetch("/api/accounts");

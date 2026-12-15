@@ -2,9 +2,10 @@
 // then the page repainted, or the button back and the error shown.
 
 // Contents
-//  1. Busy action
-//      - Page
-//      - runBusy()
+//
+// 1. Busy action
+//    - Page
+//    - runBusy()
 
 import { setButtonBusy } from "../shell/busyButton.js";
 

@@ -46,7 +46,10 @@ One item at a time.
           the rest given a block and numbered sections; in
           `test_demo.py` and `test_http_api.py` the setup became
           section 1 and the existing sections moved up by one.
-       b. `app/ui/src/`.
+       b. Done: `app/ui/src/`; Contents blocks in JSDoc made `//`
+          blocks, headings inside a function unnumbered, the rest given
+          a block and numbered sections; a page entry lists its
+          constants.
        c. `app/ui/css/`.
     iv. Checks (pytest, `tsc --noEmit`, build, `project_check`) and the
        review (`REVIEW.md`), with the whole-project look.

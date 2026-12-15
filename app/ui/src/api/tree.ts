@@ -2,8 +2,22 @@
 // importing, removing, moving and renaming nodes, the paste preview, and
 // a folder walked into nodes.
 
+// Contents
+//
+// 1. Calls
+//    - addNode()
+//    - moveNode()
+//    - renameNode()
+//    - removeNode()
+//    - pasteText()
+//    - previewPaste()
+//    - pasteNodes()
+//    - addFolder()
+
 import type { PastedNode, PastePreview, ProjectView } from "../dataShapes.js";
 import { fetch, httpErrorMessage } from "./request.js";
+
+// 1. Calls
 
 export async function addNode(
   projectId: string,

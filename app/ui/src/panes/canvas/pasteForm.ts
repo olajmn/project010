@@ -3,6 +3,18 @@
  * per-node exclude toggles, Import / Cancel.
  */
 
+// Contents
+//
+// 1. Preview
+//    - PreviewNode
+//    - toPreviewNode()
+//    - applyExclusions()
+//    - previewTreeElement()
+//
+// 2. The panel
+//    - PasteTreePanel
+//    - buildPasteTreePanel()
+
 import {
   pasteNodes,
   pasteText,
@@ -10,6 +22,8 @@ import {
 } from "../../api/tree.js";
 import type { PastedNode, ProjectView } from "../../dataShapes.js";
 import { errorLine, showErrorLine } from "../../shared/errorLine.js";
+
+// 1. Preview
 
 /** Preview node: PastedNode + excluded flag for toggle-before-import. */
 export type PreviewNode = {
@@ -64,6 +78,8 @@ export function previewTreeElement(
   }
   return list;
 }
+
+// 2. The panel
 
 export type PasteTreePanel = {
   pasteForm: HTMLFormElement;

@@ -3,7 +3,14 @@
 // chat, and a second click on it, or a click on empty space in the
 // panel, lets it go (the map lets it go the same way, mapPane.ts).
 
+// Contents
+//
+// 1. Current state
+//    - drawCurrentState()
+
 import type { CurrentState } from "../../../dataShapes.js";
+
+// 1. Current state
 
 export function drawCurrentState(
   state: CurrentState,

@@ -2,9 +2,12 @@
 // Rename, Talk about this, Paste structure, Save as tree, Insert saved tree.
 
 // Contents
-//  1. Types
-//  2. Public API
-//      - handleNodeMenuAction()
+//
+// 1. Types
+//    - NodeMenuContext
+//
+// 2. Public API
+//    - handleNodeMenuAction()
 
 import type { ProjectView } from "../../dataShapes.js";
 import type { NodeMenuActionId } from "./drawNodes.js";

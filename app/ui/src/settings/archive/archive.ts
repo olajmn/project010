@@ -4,9 +4,20 @@
 // is one box per account. One row each (../rows.ts).
 
 // Contents
-//  1. Rows
-//      - accountRow() / projectRow() / accountBox()
-//  2. mountArchive()
+//
+// 1. Rows
+//    - ArchivePage
+//    - deleteAction()
+//    - plural()
+//    - accountRow()
+//    - projectRow()
+//    - accountBox()
+//
+// 2. mountArchive()
+//    - ArchiveFilter
+//    - ArchiveOrder
+//    - byTime()
+//    - mountArchive()
 
 import { deleteAccount, fetchAccounts, restoreAccount } from "../../api/accounts.js";
 import {

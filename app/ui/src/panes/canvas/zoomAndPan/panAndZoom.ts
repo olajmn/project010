@@ -8,41 +8,26 @@
  * dead on a tree that already fits the frame.
  */
 
-/*
- * Contents
- *
- * 1. Constants and Types
- *
- * 2. Geometry and Layout Helpers
- *    - frameInner()
- *    - overviewFloor()
- *    - zoomFloor()
- *    - pointerInFrame()
- *    - clampPan()
- *    - layoutSlotForCamera()
- *
- * 3. Paint and Apply
- *    - placeStage()
- *    - paintFrame()
- *    - apply()
- *    - applyPanOnly()
- *    - reapplySoft()
- *    - fitOverview()
- *    - zoomAt()
- *
- * 4. Interaction Handlers
- *    - isInteractive()
- *    - onWheel()
- *    - onPointerDown()
- *    - onPointerMove()
- *    - onPointerUp()
- *    - onDblClick()
- *
- * 5. Event Wiring and Public Handle
- *
- * 6. Utilities
- *    - clamp()
- */
+// Contents
+//
+// 1. Constants and Types
+//    - ABS_MIN_ZOOM
+//    - MAX_ZOOM
+//    - WHEEL_STEP
+//    - ZOOM_PER_PX
+//    - LINE_PX
+//    - WHEEL_SETTLE_MS
+//    - LEFT_PAD
+//    - OUT_PAST_FIT
+//    - CameraPose
+//    - MapCameraHandle
+//    - CameraOpts
+//
+// 2. The camera
+//    - installMapCamera()
+//
+// 3. Utilities
+//    - clamp()
 
 import { installMapLines } from "../lines/addLines.js";
 import { isEmptyMap } from "../lines/svgHelpers.js";
@@ -92,6 +77,8 @@ type CameraOpts = {
   onChange?: () => void;
 };
 
+// 2. The camera
+
 export function installMapCamera(
   viewport: HTMLElement,
   slot: HTMLElement,
@@ -111,7 +98,7 @@ export function installMapCamera(
   let wheelSettle: ReturnType<typeof setTimeout> | undefined;
   const dots = installDotGrid(viewport);
 
-  // 2. Geometry and Layout Helpers
+  // Geometry and Layout Helpers
 
   const frameInner = (): { w: number; h: number; pl: number; pt: number } => {
     const cs = getComputedStyle(viewport);
@@ -170,7 +157,7 @@ export function installMapCamera(
     stage.style.height = `${contentH}px`;
   };
 
-  // 3. Paint and Apply
+  // Paint and Apply
 
   /** Move `stage` to the current pan/zoom, and hand the same numbers to
    *  CSS so the dot grid behind the map (css/panes/canvas/dotGrid.css)
@@ -248,7 +235,7 @@ export function installMapCamera(
     apply();
   };
 
-  // 4. Interaction Handlers
+  // Interaction Handlers
 
   const isInteractive = (target: EventTarget | null): boolean => {
     if (!(target instanceof Element)) return false;
@@ -333,7 +320,7 @@ export function installMapCamera(
     fitOverview();
   };
 
-  // 5. Event Wiring and Public Handle
+  // Event Wiring and Public Handle
 
   viewport.addEventListener("wheel", onWheel, { passive: false });
   viewport.addEventListener("pointerdown", onPointerDown);
@@ -437,7 +424,7 @@ export function installMapCamera(
   };
 }
 
-// 6. Utilities
+// 3. Utilities
 
 function clamp(n: number, lo: number, hi: number): number {
   return Math.min(hi, Math.max(lo, n));

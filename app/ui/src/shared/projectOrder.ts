@@ -1,10 +1,12 @@
 // An account's projects in order, and a project's short id for the map.
 
 // Contents
-//  1. Order
-//      - projectsChronologicalForUser()
-//  2. Labels
-//      - projectShortId()
+//
+// 1. Order
+//    - projectsChronologicalForUser()
+//
+// 2. Labels
+//    - projectShortId()
 
 import type { ProjectView } from "../dataShapes.js";
 import { shortId } from "../ids.js";

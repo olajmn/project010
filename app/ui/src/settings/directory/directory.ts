@@ -4,11 +4,18 @@
 // (../rows.ts).
 
 // Contents
-//  1. Helpers
-//  2. Rows
-//      - newAccountSection()
-//      - accountRows() / childProjectRow()
-//  3. mountDirectory()
+//
+// 1. Helpers
+//    - editableName()
+//    - textInput()
+//
+// 2. Rows
+//    - newAccountSection()
+//    - childProjectRow()
+//    - accountRows()
+//
+// 3. mountDirectory()
+//    - mountDirectory()
 
 import {
   archiveAccount,

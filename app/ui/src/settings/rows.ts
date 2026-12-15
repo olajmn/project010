@@ -4,13 +4,14 @@
 // Styles: css/settings/rows.css
 
 // Contents
-//  1. Builders
-//      - settingsSection()
-//      - settingsGroup()
-//      - settingsRow()
-//      - settingsListRow()
-//      - settingsAction()
-//      - settingsHint()
+//
+// 1. Builders
+//    - settingsSection()
+//    - settingsGroup()
+//    - settingsRow()
+//    - settingsListRow()
+//    - settingsAction()
+//    - settingsHint()
 
 // 1. Builders
 

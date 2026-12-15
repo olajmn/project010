@@ -1,10 +1,24 @@
 // The demo's login page (ui/demo/login.html): one shared password, then on to
 // the app. Only reachable in demo mode (workflow/docs/demo.md).
 
+// Contents
+//
+// 1. Forgetting the last session
+//    - SESSION_KEY_PREFIXES
+//    - forgetLastSession()
+//
+// 2. The form
+//    - form
+//    - input
+//    - button
+//    - error
+
 import { logIn } from "../api/setting.js";
 import { applyTheme } from "../user/theme.js";
 
 applyTheme();
+
+// 1. Forgetting the last session
 
 // Every demo login gets a fresh copy of the data, so it also starts where
 // a first visit does: the browser forgets the last project, each map's
@@ -35,6 +49,8 @@ function forgetLastSession(): void {
     // Storage blocked (private mode on some browsers): nothing to forget.
   }
 }
+
+// 2. The form
 
 const form = document.getElementById("login-form") as HTMLFormElement;
 const input = document.getElementById("login-password") as HTMLInputElement;

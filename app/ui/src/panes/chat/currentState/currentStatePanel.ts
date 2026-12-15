@@ -7,18 +7,27 @@
 // height are remembered across projects (localStorage).
 //
 // Contents
-//  1. Types
-//      - CurrentStatePanel
-//  2. Public API
-//      - createCurrentStatePanel()
+//
+// 1. Settings
+//    - OPEN_KEY
+//
+// 2. Types
+//    - CurrentStatePanel
+//
+// 3. Public API
+//    - createCurrentStatePanel()
+//    - readOpen()
+//    - rememberOpen()
 
 import type { CurrentState } from "../../../dataShapes.js";
 import { applyStoredPanelHeight, installPanelResize } from "./resizePanel.js";
 import { drawCurrentState } from "./drawCurrentState.js";
 
+// 1. Settings
+
 const OPEN_KEY = "projects.statusOpen";
 
-// 1. Types
+// 2. Types
 
 export type CurrentStatePanel = {
   /** Show one project's current state. `onDay` runs when a day is picked
@@ -30,7 +39,7 @@ export type CurrentStatePanel = {
   ) => void;
 };
 
-// 2. Public API
+// 3. Public API
 
 export function createCurrentStatePanel(
   panel: HTMLElement,

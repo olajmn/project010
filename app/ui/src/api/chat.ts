@@ -1,8 +1,15 @@
 // The call for the chat (backend/api/routes/chat.py): one message in, the
 // project with the reply out.
 
+// Contents
+//
+// 1. Calls
+//    - sendChatMessage()
+
 import type { ProjectView } from "../dataShapes.js";
 import { fetch, httpErrorMessage } from "./request.js";
+
+// 1. Calls
 
 export async function sendChatMessage(
   projectId: string,

@@ -4,10 +4,50 @@
 // Right: conversation for that project. Wire: project_id / /api/projects.
 
 // Contents
-//  1. Shell + state
-//  2. Install panes
-//  3. Data (load / replace)
-//  4. Initialization
+//
+// 1. Shell + state
+//    - sidebarBrand
+//    - sidebarAccountsHost
+//    - projectMain
+//    - mainEmpty
+//    - projectChat
+//    - currentStateToggle
+//    - currentStateEl
+//    - currentStateResize
+//    - chatThread
+//    - chatForm
+//    - chatInput
+//    - chatCommandMenuHost
+//    - chatError
+//    - appShell
+//    - workspace
+//    - sidebarResize
+//    - chatResize
+//    - projects
+//    - users
+//    - selection
+//    - openProject()
+//    - selectNode()
+//    - selectDay()
+//    - selected()
+//    - ensureSel()
+//    - markChosenFrame()
+//    - renderAll()
+//
+// 2. Install panes
+//    - chatPane
+//    - sidebarApi
+//    - chatColumn
+//    - afterAccountSwitch()
+//    - accountsPanel
+//    - createPanel
+//    - mapPane
+//
+// 3. Data
+//    - replaceProject()
+//    - load()
+//
+// 4. Initialization
 
 import { fetchAccounts } from "./api/accounts.js";
 import { fetchProjects } from "./api/record.js";

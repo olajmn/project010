@@ -1,10 +1,12 @@
 // A drag on a handle with the pointer: capture, one pointer at a time, and every way a drag can end.
 //
 // Contents
-//  1. Options
-//      - PointerDragOpts
-//  2. Drag
-//      - installPointerDrag()
+//
+// 1. Options
+//    - PointerDragOpts
+//
+// 2. Drag
+//    - installPointerDrag()
 
 // 1. Options
 

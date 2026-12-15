@@ -4,6 +4,15 @@
 // a node from the chat (an About frame) still shows where it is. Runs after
 // a selection and after every depth change.
 
+// Contents
+//
+// 1. Hidden selection
+//    - MARK
+//    - nearestVisibleRow()
+//    - markHiddenSelection()
+
+// 1. Hidden selection
+
 const MARK = "has-hidden-selection";
 
 /** `row` itself when visible, else its nearest visible ancestor, or null. */

@@ -3,6 +3,20 @@
  * Same topology — [[ui]] § 2; geometry from spacing.ts.
  */
 
+// Contents
+//
+// 1. Stroke classes
+//    - LinePaintMode
+//    - SPINE
+//    - LINE_SPINE
+//    - LINE_WORD
+//
+// 2. Painting
+//    - paintNode()
+//    - paintMapNest()
+//    - paintNestDrop()
+//    - paintNestUnder()
+
 import { NEST_INSET_PX } from "../spacing.js";
 import { MIN_WORD_PX } from "../lineView/thresholds.js";
 import {
@@ -13,12 +27,16 @@ import {
   type BeadAnchor,
 } from "./svgHelpers.js";
 
+// 1. Stroke classes
+
 export type LinePaintMode = "text" | "line";
 
 const SPINE = "progress-svg-stroke";
 const LINE_SPINE = "progress-svg-stroke progress-svg-diagram";
 const LINE_WORD =
   "progress-svg-stroke progress-svg-diagram progress-svg-word";
+
+// 2. Painting
 
 /**
  * Tick from spine to bead left (Text), or tick + word-bar (Line).

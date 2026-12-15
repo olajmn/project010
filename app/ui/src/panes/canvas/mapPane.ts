@@ -3,11 +3,18 @@
 // Clicking empty map space deselects; an empty map shows a hint.
 
 // Contents
-//  1. Types
-//  2. Helpers
-//      - countUnder()
-//  3. Public API
-//      - installMapPane()
+//
+// 1. Types
+//    - DEFAULT_CHAT_PLACEHOLDER
+//    - MapPane
+//    - MapPaneOpts
+//
+// 2. Helpers
+//    - beadLabel()
+//    - countUnder()
+//
+// 3. Public API
+//    - installMapPane()
 
 import { undoButtons } from "./undo.js";
 import { renameProject } from "../../api/record.js";

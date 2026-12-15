@@ -5,16 +5,19 @@
 // (workflow/docs/05-decisions.md #87).
 
 // Contents
-//  1. Entry
-//      - mountDetails()
-//      - detailsHref()
-//      - setWayBack()
-//      - detailsAction()
-//  2. A project
-//      - projectDetails()
-//  3. An account
-//      - accountDetails()
-//      - withAccountNames()
+//
+// 1. Entry
+//    - mountDetails()
+//    - detailsHref()
+//    - setWayBack()
+//    - detailsAction()
+//
+// 2. A project
+//    - projectDetails()
+//
+// 3. An account
+//    - accountDetails()
+//    - withAccountNames()
 
 import { fetchAccountLog, fetchAccounts } from "../../api/accounts.js";
 import {

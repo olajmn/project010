@@ -3,6 +3,15 @@
 // in the app's own look, unlike the browser's delayed `title` tooltip,
 // which is not set as well (it would show a second label).
 
+// Contents
+//
+// 1. Tip
+//    - TipPlace
+//    - TipAlign
+//    - setTip()
+
+// 1. Tip
+
 export type TipPlace = "above" | "below";
 export type TipAlign = "start" | "center" | "end";
 

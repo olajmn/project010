@@ -2,7 +2,27 @@
 // account. Wire: account_id. Display: its name, or account <short id>
 // without one (userLabel).
 
+// Contents
+//
+// 1. Active account
+//    - STORAGE_KEY
+//    - getActiveUserId()
+//    - setActiveUserId()
+//    - AccountState
+//    - activeAccount()
+//    - syncActiveAccount()
+//
+// 2. Last project
+//    - LAST_PROJECT_KEY_PREFIX
+//    - getLastProjectId()
+//    - setLastProjectId()
+//
+// 3. Label
+//    - userLabel()
+
 import { shortId } from "../ids.js";
+
+// 1. Active account
 
 const STORAGE_KEY = "activeAccountId";
 
@@ -39,6 +59,8 @@ export function syncActiveAccount(accounts: AccountState[]): string | null {
   return next;
 }
 
+// 2. Last project
+
 const LAST_PROJECT_KEY_PREFIX = "lastProjectId:";
 
 /** Last project viewed under a given account — survives page refresh. */
@@ -54,6 +76,8 @@ export function setLastProjectId(userId: string, projectId: string | null): void
   }
   localStorage.setItem(LAST_PROJECT_KEY_PREFIX + userId, projectId);
 }
+
+// 3. Label
 
 /** Display name for one account — its name, or `account <short id>`
  *  when it has none. */

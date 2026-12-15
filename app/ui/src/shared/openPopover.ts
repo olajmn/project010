@@ -4,8 +4,9 @@
 // outside, scrolling outside it, or resizing.
 //
 // Contents
-//  1. Public API
-//      - openPopover()
+//
+// 1. Public API
+//    - openPopover()
 
 import { placePopover } from "./placePopover.js";
 

@@ -3,6 +3,17 @@
  * so strokes exit box edges and boxes sit on the nest spine.
  */
 
+// Contents
+//
+// 1. Spacing
+//    - NEST_INSET_PX
+//    - NEST_INSET_REM
+//    - TICK_ARM_REM
+//    - NEST_STEP_REM
+//    - indentRem()
+
+// 1. Spacing
+
 /** px from a parent box's left edge to the nest vertical under it. */
 export const NEST_INSET_PX = 22;
 

@@ -3,12 +3,23 @@
  * Built from nodeFamily — same who-under-who as the live map.
  */
 
+// Contents
+//
+// 1. Copy as text
+//    - branch()
+//    - fullStem()
+//    - pushAir()
+//    - parentOf()
+//    - copyAsText()
+
 import type { MapNode } from "../../dataShapes.js";
 import {
   asciiStem,
   layoutFamily,
   type MapFamilyNode,
 } from "./nodeFamily.js";
+
+// 1. Copy as text
 
 function branch(isLast: boolean): string {
   return isLast ? "└── " : "├── ";

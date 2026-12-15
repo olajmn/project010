@@ -4,6 +4,26 @@
  * Who-under-who from nodeFamily; lines from lines/addLines.ts; indent from spacing.ts.
  */
 
+// Contents
+//
+// 1. Handlers and actions
+//    - PlanClickHandler
+//    - AddNodeHandler
+//    - NodeMenuActionId
+//    - NodeMenuHandler
+//    - NODE_MENU_ACTIONS
+//
+// 2. Rows and controls
+//    - familyOf()
+//    - attachAddControl()
+//    - fillBeadUnit()
+//    - attachNodeMenu()
+//    - buildNodeMenu()
+//
+// 3. The map
+//    - appendAsciiDepth()
+//    - treeWordsElement()
+
 import { shortId } from "../../ids.js";
 import type { MapNode } from "../../dataShapes.js";
 import { indentRem, NEST_INSET_REM } from "./spacing.js";
@@ -17,6 +37,8 @@ import {
   layoutFamily,
   type MapFamilyNode,
 } from "./nodeFamily.js";
+
+// 1. Handlers and actions
 
 export type PlanClickHandler = (nodeId: string) => void;
 /** parentId omitted/undefined = add at project root. */
@@ -84,6 +106,8 @@ const NODE_MENU_ACTIONS: {
     detail: "Add one of your saved trees under this node as new nodes.",
   },
 ];
+
+// 2. Rows and controls
 
 /** A drawn node's place in the family; every node under the title has one. */
 function familyOf(
@@ -283,6 +307,8 @@ function buildNodeMenu(
   }
   return menu;
 }
+
+// 3. The map
 
 /**
  * Append nested rows under a trunk parent, each indented by its depth

@@ -4,8 +4,9 @@
 // without showing anything.
 //
 // Contents
-//  1. Public API
-//      - askToConfirm()
+//
+// 1. Public API
+//    - askToConfirm()
 
 import { openPopover } from "./openPopover.js";
 

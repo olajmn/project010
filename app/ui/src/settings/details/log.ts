@@ -2,10 +2,20 @@
 // own log, newest first in day sections (logList.ts), narrowed to a time
 // range picked above it.
 
+// Contents
+//
+// 1. Log section
+//    - RANGES
+//    - OPENS_ON
+//    - logSection()
+//    - startOfRange()
+
 import type { LogEntry } from "../../dataShapes.js";
 import { errorLine } from "../../shared/errorLine.js";
 import { settingsHint } from "../rows.js";
 import { logDaySections } from "./logList.js";
+
+// 1. Log section
 
 /** The ranges to pick from; `days` counts today, null is everything. */
 const RANGES: { label: string; days: number | null }[] = [

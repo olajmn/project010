@@ -4,7 +4,18 @@
  * stamps; none re-derives hierarchy.
  */
 
+// Contents
+//
+// 1. Node family
+//    - MapFamilyNode
+//    - layoutFamily()
+//    - familyById()
+//    - applyFamilyAttrs()
+//    - asciiStem()
+
 import type { MapNode } from "../../dataShapes.js";
+
+// 1. Node family
 
 /** One node as the drawer/exporter needs to understand it. */
 export interface MapFamilyNode {

@@ -3,8 +3,13 @@
 // (log.ts).
 
 // Contents
-//  1. Day labels
-//  2. logDaySections()
+//
+// 1. Day labels
+//    - localDayKey()
+//    - dayLabel()
+//
+// 2. logDaySections()
+//    - logDaySections()
 
 import type { LogEntry } from "../../dataShapes.js";
 import { clockTime, dateText } from "../../shared/dateText.js";

@@ -6,12 +6,16 @@
 // already inserted changes.
 
 // Contents
-//  1. Public API
-//      - openInsertTreePicker()
-//      - openSavedTreesPicker()
-//  2. Picker
-//      - buildRow()
-//      - closePicker()
+//
+// 1. Public API
+//    - PickerTarget
+//    - openInsertTreePicker()
+//    - openSavedTreesPicker()
+//
+// 2. Picker
+//    - closeOpen
+//    - buildRow()
+//    - closePicker()
 
 import {
   deleteSavedTree,

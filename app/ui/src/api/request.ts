@@ -2,6 +2,14 @@
 // sends a demo visitor whose session ended to the login page, and the
 // server's error reason read from a failed answer.
 
+// Contents
+//
+// 1. Requests
+//    - fetch()
+//    - httpErrorMessage()
+
+// 1. Requests
+
 /** Every request in src/api/ goes through here. In demo mode a 401
  *  means the session has ended (workflow/docs/demo.md), so the page
  *  goes to the login screen instead of showing an error. */

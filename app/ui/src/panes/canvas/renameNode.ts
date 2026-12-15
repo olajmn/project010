@@ -2,10 +2,18 @@
 // node keeps its id, so its chat turns stay attached
 // (workflow/docs/05-decisions.md #52, #71).
 
+// Contents
+//
+// 1. Rename
+//    - RenameNodeContext
+//    - startNodeRename()
+
 import type { ProjectView } from "../../dataShapes.js";
 import { renameNode } from "../../api/tree.js";
 import { editInPlace } from "../../shared/editInPlace.js";
 import { errorLine } from "../../shared/errorLine.js";
+
+// 1. Rename
 
 export type RenameNodeContext = {
   project: ProjectView;

@@ -1,7 +1,15 @@
 // General — Appearance: the Light / Dark theme.
 
+// Contents
+//
+// 1. Appearance
+//    - mountAppearance()
+//    - syncPressed()
+
 import { getTheme, setTheme, type Theme } from "../../user/theme.js";
 import { settingsGroup, settingsRow, settingsSection } from "../rows.js";
+
+// 1. Appearance
 
 /** Fill `#appearance` with a Theme row and its Light / Dark control. */
 export function mountAppearance(host: HTMLElement): void {

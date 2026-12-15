@@ -3,7 +3,16 @@
  * selected map node, or a selected day of changes.
  */
 
+// Contents
+//
+// 1. Placeholders and names
+//    - focusPathPlaceholder()
+//    - changesDayName()
+//    - dayFocusPlaceholder()
+
 import { dateText } from "../../shared/dateText.js";
+
+// 1. Placeholders and names
 
 /** Placeholder for the focused node label — e.g. `Talk about 2…`. */
 export function focusPathPlaceholder(label: string): string {

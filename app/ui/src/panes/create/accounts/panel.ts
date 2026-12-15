@@ -4,9 +4,13 @@
 // changed in Settings → Directory.
 
 // Contents
-//  1. Types
-//  2. Public API
-//      - installAccountsPanel()
+//
+// 1. Types
+//    - AccountsPanelOptions
+//    - AccountsPanelApi
+//
+// 2. Public API
+//    - installAccountsPanel()
 
 import { syncActiveAccount } from "../../../user/activeAccount.js";
 import type { AccountView, ProjectView } from "../../../dataShapes.js";

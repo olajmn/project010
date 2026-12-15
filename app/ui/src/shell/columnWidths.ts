@@ -1,13 +1,22 @@
 // The widths of the workspace's three columns, sidebar | map | chat, and their resize handles.
 //
 // Contents
-//  1. Three-column rules (edit here)
-//      - mapFloorPx()
-//  2. Shared column resize
-//      - installColumnResize()
-//  3. Installers
-//      - installSidebarResize()
-//      - installChatResize()
+//
+// 1. Three-column rules (edit here)
+//    - MAP
+//    - mapFloorPx()
+//    - SIDEBAR
+//    - CHAT
+//
+// 2. Shared column resize
+//    - ColumnResizeOpts
+//    - ColumnResizeApi
+//    - maxAllowed()
+//    - installColumnResize()
+//
+// 3. Installers
+//    - installSidebarResize()
+//    - installChatResize()
 
 import { applyChatCurtain } from "./chatCurtain.js";
 import { installChatColumn, type ChatColumnApi } from "./chatColumn.js";

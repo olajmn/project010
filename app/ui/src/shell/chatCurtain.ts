@@ -3,6 +3,14 @@
 // (and, in a window too narrow for both, over the sidebar).
 // Look: css/shell/chatCurtain.css. Numbers: src/shell/columnWidths.ts.
 
+// Contents
+//
+// 1. Curtain
+//    - OVERLAP_VAR
+//    - applyChatCurtain()
+
+// 1. Curtain
+
 /** Overlap past the chat's grid column, read by chatCurtain.css. */
 const OVERLAP_VAR = "--chat-overlap";
 

@@ -7,15 +7,20 @@
  * half-faded between two steps.
  */
 
-/*
- * Contents
- *
- * 1. Constants
- *
- * 2. Dot Grid
- *    - installDotGrid()
- *    - gapAt()
- */
+// Contents
+//
+// 1. Constants
+//    - DOT_GAP
+//    - GAP_MIN
+//    - STAY_MIN
+//    - STAY_MAX
+//    - FADE_MS
+//    - VARS
+//    - DotGridHandle
+//
+// 2. Dot Grid
+//    - installDotGrid()
+//    - gapAt()
 
 // 1. Constants
 

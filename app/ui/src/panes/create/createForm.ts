@@ -10,6 +10,13 @@
  * Add folder mints empty, then walks the same import as the map.
  */
 
+// Contents
+//
+// 1. Create panel
+//    - CreatePanelHandle
+//    - CreatePanelOpts
+//    - installCreatePanel()
+
 import { createProject } from "../../api/record.js";
 import { showErrorLine } from "../../shared/errorLine.js";
 import { setButtonBusy } from "../../shell/busyButton.js";
@@ -17,6 +24,8 @@ import { setTip } from "../../shell/tip.js";
 import { getActiveUserId } from "../../user/activeAccount.js";
 import type { ProjectView } from "../../dataShapes.js";
 import { mintFromFolder } from "./projectFromFolder.js";
+
+// 1. Create panel
 
 export type CreatePanelHandle = {
   /** True while the panel should take the middle pane. */

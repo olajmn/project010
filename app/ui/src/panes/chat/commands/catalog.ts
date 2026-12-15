@@ -4,6 +4,17 @@
  * (canonical names in the menu; aliases count for typing highlight).
  */
 
+// Contents
+//
+// 1. Commands
+//    - ChatCommand
+//    - CHAT_COMMANDS
+//    - COMMAND_ALIASES
+//    - KNOWN
+//    - matchCommandPrefix()
+
+// 1. Commands
+
 export type ChatCommand = {
   /** Canonical slash, e.g. `/select`. */
   slash: string;

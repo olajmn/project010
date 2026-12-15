@@ -1,5 +1,12 @@
 // Mark a button as busy (spinner via .is-loading CSS).
 
+// Contents
+//
+// 1. Busy button
+//    - setButtonBusy()
+
+// 1. Busy button
+
 export function setButtonBusy(
   button: HTMLButtonElement,
   busy: boolean,

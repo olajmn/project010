@@ -1,5 +1,16 @@
 // UI theme preference (light | dark). Wire: html[data-theme] + localStorage.
 
+// Contents
+//
+// 1. Theme
+//    - STORAGE_KEY
+//    - Theme
+//    - getTheme()
+//    - applyTheme()
+//    - setTheme()
+
+// 1. Theme
+
 const STORAGE_KEY = "ui.theme";
 
 export type Theme = "light" | "dark";

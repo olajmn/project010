@@ -2,6 +2,21 @@
  * Shared SVG helpers for map nest strokes.
  */
 
+// Contents
+//
+// 1. SVG helpers
+//    - NS
+//    - BeadAnchor
+//    - svgEl()
+//    - wrapScale()
+//    - midY()
+//    - beadAnchor()
+//    - stroke()
+//    - measureMapContent()
+//    - isEmptyMap()
+
+// 1. SVG helpers
+
 const NS = "http://www.w3.org/2000/svg";
 
 export type BeadAnchor = {

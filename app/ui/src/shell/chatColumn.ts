@@ -3,11 +3,16 @@
 // Hard min while open; edge-trigger collapse/expand so one drag can go both ways.
 
 // Contents
-//  1. Types
-//      - ChatColumnOpts
-//      - ChatColumnApi
-//  2. Public API
-//      - installChatColumn()
+//
+// 1. Types
+//    - ChatColumnOpts
+//    - ChatColumnApi
+//
+// 2. Public API
+//    - installChatColumn()
+//    - readStoredShare()
+//    - roseAcross()
+//    - fellAcross()
 
 import { installPointerDrag } from "./pointerDrag.js";
 

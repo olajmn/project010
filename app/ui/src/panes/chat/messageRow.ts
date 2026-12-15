@@ -3,8 +3,20 @@
 // "note" (e.g. a rename) is a quiet line instead.
 // Used by the thread (showOnlyThis.ts).
 
+// Contents
+//
+// 1. Rows
+//    - messageRow()
+//    - noteRow()
+//
+// 2. Time
+//    - timeElement()
+//    - shortTime()
+
 import type { ChatMessage } from "../../dataShapes.js";
 import { clockTime, dateText } from "../../shared/dateText.js";
+
+// 1. Rows
 
 export function messageRow(
   message: Pick<ChatMessage, "role" | "text" | "at">,
@@ -42,6 +54,8 @@ function noteRow(message: Pick<ChatMessage, "text" | "at">): HTMLDivElement {
   if (time) row.append(time);
   return row;
 }
+
+// 2. Time
 
 /** A message's time after `prefix`, with the full time on hover; null
  *  when it has none. */

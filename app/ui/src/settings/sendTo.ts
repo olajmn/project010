@@ -3,9 +3,10 @@
 // The same box as askToConfirm() (shared/confirmPopover.ts).
 //
 // Contents
-//  1. Public API
-//      - sendAction()
-//      - askWhereToSend()
+//
+// 1. Public API
+//    - sendAction()
+//    - askWhereToSend()
 
 import { setProjectUser } from "../api/accounts.js";
 import { openPopover } from "../shared/openPopover.js";

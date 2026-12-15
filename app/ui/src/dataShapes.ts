@@ -3,14 +3,33 @@
 // backend/api/answers_to_browser.py sends (project_view(), map_tree()).
 
 // Contents
-//  1. Map
-//  2. Projects and chat
-//  3. Simulated users
-//  4. Paste
-//  5. Model (Settings → General)
-//  6. Logs (Settings → Details)
-//  7. Saved trees
-//  8. Demo session
+//
+// 1. Map
+//    - MapNode
+//
+// 2. Projects and chat
+//    - ChatMessage
+//    - CurrentState
+//    - ProjectView
+//
+// 3. Accounts (simulated seats)
+//    - AccountView
+//
+// 4. Paste
+//    - PastedNode
+//    - PastePreview
+//
+// 5. Model (Settings → General)
+//    - ModelView
+//
+// 6. Logs (Settings → Details)
+//    - LogEntry
+//
+// 7. Saved trees
+//    - SavedTreeView
+//
+// 8. Demo session
+//    - SessionView
 
 // 1. Map
 

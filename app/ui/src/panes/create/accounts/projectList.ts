@@ -2,8 +2,9 @@
 // opens one. Drawn by panel.ts under the account switcher.
 
 // Contents
-//  1. Public API
-//      - buildProjectList()
+//
+// 1. Public API
+//    - buildProjectList()
 
 import { projectsChronologicalForUser } from "../../../shared/projectOrder.js";
 import type { ProjectView } from "../../../dataShapes.js";

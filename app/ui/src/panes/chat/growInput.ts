@@ -8,6 +8,13 @@
  * covers those too.
  */
 
+// Contents
+//
+// 1. Input height
+//    - installInputGrow()
+
+// 1. Input height
+
 export function installInputGrow(input: HTMLTextAreaElement): void {
   const fit = (): void => {
     // Measure from zero so scrollHeight is the text's own height, not

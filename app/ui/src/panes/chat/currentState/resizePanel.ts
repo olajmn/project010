@@ -1,20 +1,29 @@
 // Height drag on the Current state panel above the chat, and the height it keeps.
 //
 // Contents
-//  1. Stored height
-//      - applyStoredPanelHeight()
-//  2. Drag
-//      - installPanelResize()
+//
+// 1. Stored height
+//    - HEIGHT_KEY
+//    - MIN_PANEL_HEIGHT
+//    - MIN_THREAD_HEIGHT
+//    - FALLBACK_MAX_HEIGHT
+//    - maxPanelHeight()
+//    - applyPanelHeight()
+//    - storedHeight()
+//    - applyStoredPanelHeight()
+//
+// 2. Drag
+//    - installPanelResize()
 
 import { installPointerDrag } from "../../../shell/pointerDrag.js";
+
+// 1. Stored height
 
 // Key kept from the chart this panel replaced, so a pinned height survives.
 const HEIGHT_KEY = "projects.chartHeightPx";
 const MIN_PANEL_HEIGHT = 0;
 const MIN_THREAD_HEIGHT = 80;
 const FALLBACK_MAX_HEIGHT = 360;
-
-// 1. Stored height
 
 function maxPanelHeight(panel: HTMLElement): number {
   const chat = panel.closest(".project-chat");

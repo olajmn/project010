@@ -2,9 +2,19 @@
  * Install / refresh the SVG nest overlay on a `.progress-line` wrap.
  */
 
+// Contents
+//
+// 1. Map lines
+//    - LinesHost
+//    - paintOnce()
+//    - scheduleMapLines()
+//    - installMapLines()
+
 import { isSkeletonMap } from "../lineView/textOrLine.js";
 import { paintMapNest } from "./drawLines.js";
 import { measureMapContent, svgEl } from "./svgHelpers.js";
+
+// 1. Map lines
 
 type LinesHost = HTMLElement & {
   _mapLinesRo?: ResizeObserver;

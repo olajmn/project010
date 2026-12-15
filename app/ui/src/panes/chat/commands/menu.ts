@@ -1,21 +1,23 @@
 /**
  * `/` menu next to Send — pick a slash-command without typing it.
- *
- * Contents
- *  1. Public API
- *      - installCommandMenu()
  */
+
+// Contents
+//
+// 1. Public API
+//    - CommandMenuOpts
+//    - installCommandMenu()
 
 import { setTip } from "../../../shell/tip.js";
 import { openPopover } from "../../../shared/openPopover.js";
 import { CHAT_COMMANDS } from "./catalog.js";
 
+// 1. Public API
+
 type CommandMenuOpts = {
   host: HTMLElement;
   input: HTMLTextAreaElement;
 };
-
-// 1. Public API
 
 export function installCommandMenu(opts: CommandMenuOpts): void {
   const wrap = document.createElement("div");

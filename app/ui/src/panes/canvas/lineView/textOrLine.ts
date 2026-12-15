@@ -11,7 +11,20 @@
  * overview / empty landing clears the pin).
  */
 
+// Contents
+//
+// 1. Map view
+//    - MapView
+//    - isSkeletonMap()
+//    - getMapView()
+//    - isMapViewPinned()
+//    - setMapView()
+//    - clearMapViewPin()
+//    - syncSkeletonFromZoom()
+
 import { SKELETON_ENTER, SKELETON_EXIT } from "./thresholds.js";
+
+// 1. Map view
 
 export type MapView = "text" | "skeleton";
 

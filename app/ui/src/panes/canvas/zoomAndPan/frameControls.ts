@@ -8,35 +8,22 @@
  *     value when grain is unbounded)
  */
 
-/*
- * Contents
- *
- * 1. Module State and Types
- *    - poseByProject
- *    - readSticky()
- *    - writeSticky()
- *
- * 2. Toolbar and Frame DOM
- *
- * 3. View and Camera Sync
- *    - syncViewChrome()
- *    - remember()
- *
- * 4. Grain and Sizing
- *    - treeMaxDepth()
- *    - syncChrome()
- *    - applyGrain()
- *    - measureNatural()
- *    - anchorRow()
- *    - keepAnchor()
- *    - pickOverviewGrain()
- *
- * 5. Paint Orchestration
- *    - paint()
- *    - bumpGrain()
- *
- * 6. Event Wiring and Public Handle
- */
+// Contents
+//
+// 1. Module State and Types
+//    - Grain
+//    - MAP_GRAIN_ALL
+//    - Sticky
+//    - RowAnchor
+//    - poseByProject
+//    - readSticky()
+//    - writeSticky()
+//    - OVERVIEW_READABLE
+//    - MapScaleHandle
+//    - ScaleOpts
+//
+// 2. The map frame
+//    - installMapScale()
 
 import { setTip } from "../../../shell/tip.js";
 import { mapStartDepth } from "../../../demo/mapStartDepth.js";
@@ -106,6 +93,8 @@ type ScaleOpts = {
   editButtons?: HTMLElement[];
 };
 
+// 2. The map frame
+
 /**
  * Wrap `mapEl` in the map frame + grain/view toolbar.
  * `projectId` remembers grain + view across re-renders and page refresh.
@@ -124,7 +113,7 @@ export function installMapScale(
   let grainReady = sticky !== undefined || startDepth !== null;
   let destroyed = false;
 
-  // 2. Toolbar and Frame DOM
+  // Toolbar and Frame DOM
 
   const toolbar = document.createElement("div");
   toolbar.className = "map-scale-toolbar";
@@ -203,7 +192,7 @@ export function installMapScale(
   slot.appendChild(stage);
   stage.appendChild(mapEl);
 
-  // 3. View and Camera Sync
+  // View and Camera Sync
 
   const syncViewChrome = (): void => {
     const v = getMapView(mapEl);
@@ -244,7 +233,7 @@ export function installMapScale(
     pin: sticky?.viewPinned ?? false,
   });
 
-  // 4. Grain and Sizing
+  // Grain and Sizing
 
   const treeMaxDepth = (): number => {
     let max = 0;
@@ -355,7 +344,7 @@ export function installMapScale(
     return 0;
   };
 
-  // 5. Paint Orchestration
+  // Paint Orchestration
 
   const paint = (mode: "overview" | "keep", anchor?: RowAnchor | null): void => {
     if (destroyed) return;
@@ -395,7 +384,7 @@ export function installMapScale(
     paint("keep", anchor);
   };
 
-  // 6. Event Wiring and Public Handle
+  // Event Wiring and Public Handle
 
   closeBtn.addEventListener("click", () => opts.onClose?.());
 

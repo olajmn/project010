@@ -3,9 +3,11 @@
 // "Sept" in some browsers; they match the backend's "%b".
 
 // Contents
-//  1. Dates and times
-//      - dateText()
-//      - clockTime()
+//
+// 1. Dates and times
+//    - MONTHS
+//    - dateText()
+//    - clockTime()
 
 // 1. Dates and times
 

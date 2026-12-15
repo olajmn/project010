@@ -1,10 +1,12 @@
 // A name edited in place: the element becomes a text field; Enter or leaving the field saves, Escape cancels.
 //
 // Contents
-//  1. Options
-//      - EditInPlaceOpts
-//  2. Edit
-//      - editInPlace()
+//
+// 1. Options
+//    - EditInPlaceOpts
+//
+// 2. Edit
+//    - editInPlace()
 
 // 1. Options
 

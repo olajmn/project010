@@ -1,8 +1,16 @@
 // Settings → Details page entry: one project (?project=<id>) or one
 // account (?account=<id>), opened from Directory or Archive (&from=).
 
+// Contents
+//
+// 1. Page entry
+//    - query
+//    - host
+
 import { applyTheme } from "../../user/theme.js";
 import { mountDetails, setWayBack } from "./details.js";
+
+// 1. Page entry
 
 applyTheme();
 

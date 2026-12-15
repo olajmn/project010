@@ -1,8 +1,18 @@
 // The calls for saved trees (backend/api/routes/saved_trees.py): saving a
 // node's tree, listing them, inserting one, and deleting one.
 
+// Contents
+//
+// 1. Calls
+//    - saveTree()
+//    - fetchSavedTrees()
+//    - insertSavedTree()
+//    - deleteSavedTree()
+
 import type { ProjectView, SavedTreeView } from "../dataShapes.js";
 import { fetch, httpErrorMessage } from "./request.js";
+
+// 1. Calls
 
 /** Store this node and everything under it as structure (no ids). */
 export async function saveTree(

@@ -2,8 +2,19 @@
 // login): whether the server runs as the public demo, logging in and
 // out, which model answers, and the folder dialog on the server's machine.
 
+// Contents
+//
+// 1. Calls
+//    - fetchSession()
+//    - logIn()
+//    - logOut()
+//    - fetchModel()
+//    - chooseFolder()
+
 import type { ModelView, SessionView } from "../dataShapes.js";
 import { fetch, httpErrorMessage } from "./request.js";
+
+// 1. Calls
 
 /** Whether the server runs in demo mode (login, sandboxes). */
 export async function fetchSession(): Promise<SessionView> {

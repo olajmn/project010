@@ -3,6 +3,15 @@
 // the window. Popovers live on <body>: the map stage is CSS-transformed,
 // which would make position: fixed relative to the stage instead.
 
+// Contents
+//
+// 1. Placing
+//    - GAP
+//    - EDGE
+//    - placePopover()
+
+// 1. Placing
+
 const GAP = 4;
 const EDGE = 8;
 

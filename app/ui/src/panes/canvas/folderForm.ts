@@ -2,10 +2,18 @@
  * Add folder: a path field that turns one real folder into map nodes.
  */
 
+// Contents
+//
+// 1. Add folder
+//    - AddFolderPanel
+//    - buildAddFolderPanel()
+
 import { chooseFolder } from "../../api/setting.js";
 import { addFolder } from "../../api/tree.js";
 import { errorLine, showErrorLine } from "../../shared/errorLine.js";
 import type { ProjectView } from "../../dataShapes.js";
+
+// 1. Add folder
 
 export type AddFolderPanel = {
   folderForm: HTMLFormElement;

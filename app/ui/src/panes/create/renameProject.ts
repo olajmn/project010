@@ -4,7 +4,15 @@
  * chat does not call it.
  */
 
+// Contents
+//
+// 1. Rename
+//    - RenameHandler
+//    - installTitleRename()
+
 import { editInPlace } from "../../shared/editInPlace.js";
+
+// 1. Rename
 
 type RenameHandler = (name: string) => Promise<void>;
 

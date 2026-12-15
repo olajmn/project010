@@ -4,9 +4,27 @@
 // the log's last line at that moment is sent as `since`. Opening another
 // project, or reloading, starts again.
 
+// Contents
+//
+// 1. State
+//    - ICONS
+//    - opened
+//    - current
+//    - keysInstalled
+//    - busy
+//
+// 2. Buttons and keys
+//    - undoButtons()
+//    - isAfter()
+//    - arrowButton()
+//    - run()
+//    - onKey()
+
 import { undoMapChange } from "../../api/changes.js";
 import type { ProjectView } from "../../dataShapes.js";
 import { setTip } from "../../shell/tip.js";
+
+// 1. State
 
 const ICONS = {
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
@@ -27,6 +45,8 @@ let current: {
 
 let keysInstalled = false;
 let busy = false;
+
+// 2. Buttons and keys
 
 /** The undo and redo buttons for `project`, grey when there is nothing
  *  to act on; a failure goes to `onError`. Called on every render of the

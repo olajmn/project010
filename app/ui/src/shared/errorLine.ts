@@ -2,9 +2,11 @@
 // Styles: css/shared/chrome.css
 
 // Contents
-//  1. Error line
-//      - errorLine()
-//      - showErrorLine()
+//
+// 1. Error line
+//    - errorLine()
+//    - showErrorLine()
+//    - errorText()
 
 // 1. Error line
 

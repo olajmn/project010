@@ -2,8 +2,9 @@
 // opens the account switcher (accountSwitcher.ts).
 
 // Contents
-//  1. Public API
-//      - renderAccountsBrand()
+//
+// 1. Public API
+//    - renderAccountsBrand()
 
 import { activeAccount, userLabel } from "../../../user/activeAccount.js";
 import type { AccountView } from "../../../dataShapes.js";

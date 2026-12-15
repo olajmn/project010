@@ -4,9 +4,12 @@
 // sidebar to it. Accounts are made and changed in Settings → Directory.
 
 // Contents
-//  1. Types
-//  2. Public API
-//      - installAccountSwitcher()
+//
+// 1. Types
+//    - AccountSwitcherOptions
+//
+// 2. Public API
+//    - installAccountSwitcher()
 
 import { openPopover } from "../../../shared/openPopover.js";
 import {

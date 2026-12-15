@@ -1,10 +1,12 @@
 // Which projects belong to the active account, and which one to open.
 
 // Contents
-//  1. Filter
-//      - projectsForActiveUser()
-//  2. Selection
-//      - projectToOpen()
+//
+// 1. Filter
+//    - projectsForActiveUser()
+//
+// 2. Selection
+//    - projectToOpen()
 
 import { projectsChronologicalForUser } from "../../shared/projectOrder.js";
 import { getActiveUserId, getLastProjectId } from "../../user/activeAccount.js";

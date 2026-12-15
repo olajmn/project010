@@ -8,16 +8,20 @@
 // Framing (About "…") and filter live here — message rows in messageRow.ts.
 
 // Contents
-//  1. Types
-//      - RemovedFocus
-//      - ChosenFocus
-//      - IsolateChat
-//      - IsolateChatOptions
-//  2. Helpers
-//      - frameTitle()
-//      - frameOf()
-//  3. Public API
-//      - createIsolateChat()
+//
+// 1. Types
+//    - RemovedFocus
+//    - ChosenFocus
+//    - IsolateChat
+//    - IsolateChatOptions
+//
+// 2. Helpers
+//    - Frame
+//    - frameTitle()
+//    - frameOf()
+//
+// 3. Public API
+//    - createIsolateChat()
 
 import { changesDayName } from "./focusPath.js";
 import { messageRow } from "./messageRow.js";

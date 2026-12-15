@@ -6,7 +6,14 @@
  * shows the grey token while the real field stays transparent.
  */
 
+// Contents
+//
+// 1. Highlight
+//    - installCommandHighlight()
+
 import { matchCommandPrefix } from "./catalog.js";
+
+// 1. Highlight
 
 export function installCommandHighlight(input: HTMLTextAreaElement): void {
   const parent = input.parentElement;

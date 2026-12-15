@@ -1,8 +1,15 @@
 // The call for a project's changes (backend/api/routes/changes.py): undo
 // and redo of map changes.
 
+// Contents
+//
+// 1. Calls
+//    - undoMapChange()
+
 import type { ProjectView } from "../dataShapes.js";
 import { fetch } from "./request.js";
+
+// 1. Calls
 
 /** Undo (or redo) the latest map change made after log line `since`
  *  (panes/canvas/undo.ts). */

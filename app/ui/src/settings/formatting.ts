@@ -1,6 +1,15 @@
 // How the Settings pages write a date and a project's state in a row.
 
+// Contents
+//
+// 1. Formatting
+//    - shortDate()
+//    - madeAndChanged()
+//    - projectState()
+
 import { dateText } from "../shared/dateText.js";
+
+// 1. Formatting
 
 /** "28 Sep 2026" for a saved time, or "" when there is none — the same
  *  shape as Current state (backend/project/current_state/build_current_state.py). */

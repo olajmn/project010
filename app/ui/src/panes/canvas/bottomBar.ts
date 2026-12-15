@@ -3,11 +3,19 @@
 // Archive as icon buttons on the right.
 
 // Contents
-//  1. Types
-//  2. Public API
-//      - mountBottomBar()
-//  3. Icons
-//      - iconButton() / setIcon()
+//
+// 1. Types
+//    - BottomBar
+//    - BottomBarOpts
+//
+// 2. Public API
+//    - mountBottomBar()
+//
+// 3. Icons
+//    - ICONS
+//    - IconName
+//    - iconButton()
+//    - setIcon()
 
 import { archiveProject } from "../../api/record.js";
 import { errorLine } from "../../shared/errorLine.js";

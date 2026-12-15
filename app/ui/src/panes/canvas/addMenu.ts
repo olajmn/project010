@@ -4,9 +4,12 @@
 // the node ⋯ menu's look (.progress-menu).
 
 // Contents
-//  1. Types
-//  2. Public API
-//      - buildAddMenu()
+//
+// 1. Types
+//    - AddMenuItem
+//
+// 2. Public API
+//    - buildAddMenu()
 
 import { setTip } from "../../shell/tip.js";
 import { openPopover } from "../../shared/openPopover.js";

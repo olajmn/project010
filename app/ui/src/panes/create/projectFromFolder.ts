@@ -6,10 +6,18 @@
  * as top-level nodes. Cancelled picker creates nothing.
  */
 
+// Contents
+//
+// 1. Project from folder
+//    - mintFromFolder()
+//    - folderName()
+
 import { createProject } from "../../api/record.js";
 import { chooseFolder } from "../../api/setting.js";
 import { addFolder } from "../../api/tree.js";
 import type { ProjectView } from "../../dataShapes.js";
+
+// 1. Project from folder
 
 export async function mintFromFolder(opts: {
   typedName: string;
